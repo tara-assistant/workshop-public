@@ -104,6 +104,7 @@ function startIntro(){
   S.mode = 'intro'; S.intro = { t: 0, w: null }; S.warp = null;
   $('skip').classList.add('show'); $('info').classList.add('hide'); $('hint').style.opacity = 0;
   $('list').classList.add('closed');
+  $('listToggle').setAttribute('aria-expanded', 'false');
 }
 function setCaption(t, s){
   const c = $('caption');
@@ -141,8 +142,11 @@ function introUpdate(dt){
 function finishIntro(){
   S.intro = null; S.warpW = 0; setCaption(null);
   const O = S.orbit; O.body = sun; O.yaw = O.yawT = INTRO.fy; O.pitch = O.pitchT = INTRO.fp; O.dist = O.distT = INTRO.fd;
-  S.mode = 'orbit'; S.focus = sun; $('skip').classList.remove('show'); $('list').classList.remove('closed');
-  showHint('Drag to orbit \u00b7 Scroll to zoom \u00b7 WASD to fly \u00b7 Click a world or pick one from the list to warp', 12000);
+  S.mode = 'orbit'; S.focus = sun; $('skip').classList.remove('show');
+  if (window.matchMedia('(max-width: 900px)').matches){ $('list').classList.add('closed'); $('listToggle').setAttribute('aria-expanded', 'false'); }
+  else { $('list').classList.remove('closed'); $('listToggle').setAttribute('aria-expanded', 'true'); }
+  const mobileHint = window.matchMedia('(max-width: 760px)').matches;
+  showHint(mobileHint ? 'Drag to orbit \u00b7 Pinch to zoom \u00b7 Bodies to choose a world' : 'Drag to orbit \u00b7 Scroll to zoom \u00b7 WASD to fly \u00b7 Click a world or pick one from the list to warp', 12000);
 }
 
 /* ---------------- warp ---------------- */
@@ -169,6 +173,7 @@ function startWarp(b, opts){
   const dur = opts.dur || clamp(2.0 + 1.15 * Math.log10(1 + ratio), 2.4, 7.5);
   S.warp = { body: b, t: 0, dur, dir0, dir1, d0, d1, q0: S.camQ.clone(), u: 0, amp: clamp(Math.log(ratio) / 4, 0.3, 1), tp0: tp };
   S.mode = 'warp'; S.focus = b;
+  if (window.matchMedia('(max-width: 900px)').matches){ $('list').classList.add('closed'); $('listToggle').setAttribute('aria-expanded', 'false'); }
   const wb = $('warpBanner'); wb.textContent = 'Warp \u00b7 ' + b.name; wb.classList.add('show');
   document.querySelectorAll('#list button').forEach(el => el.classList.toggle('on', el.dataset.id === b.id));
 }
@@ -189,6 +194,7 @@ function warpUpdate(dt){
     const loc = off.clone().applyQuaternion((b.upQ || new Q()).clone().invert());
     O.dist = O.distT = off.length(); O.pitch = O.pitchT = Math.asin(clamp(loc.y / O.dist, -1, 1)); O.yaw = O.yawT = Math.atan2(loc.x, loc.z);
     O.blend = 0; S.mode = 'orbit'; S.warp = null; S.warpW = 0; $('warpBanner').classList.remove('show');
+    if (window.matchMedia('(max-width: 760px)').matches) showHint('Drag to orbit \u00b7 Pinch to zoom \u00b7 Bodies to choose a world', 12000);
   }
 }
 
@@ -239,15 +245,50 @@ function nearestBody(){ let m = 1e30, nb = sun; for (const b of bodies){ const d
 
 /* ---------------- input ---------------- */
 const drag = { on: false, x: 0, y: 0, sx: 0, sy: 0, moved: 0, id: null };
-canvas.addEventListener('pointerdown', e => { drag.on = true; drag.x = drag.sx = e.clientX; drag.y = drag.sy = e.clientY; drag.moved = 0; drag.id = e.pointerId; canvas.setPointerCapture(e.pointerId); canvas.classList.add('drag'); });
+const touchPoints = new Map();
+let pinchDistance = 0, pinched = false;
+const touchGap = () => {
+  const points = [...touchPoints.values()];
+  return points.length < 2 ? 0 : Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y);
+};
+canvas.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'touch') {
+    touchPoints.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try { canvas.setPointerCapture(e.pointerId); } catch {}
+    if (touchPoints.size > 1) { drag.on = false; canvas.classList.remove('drag'); pinchDistance = touchGap(); pinched = true; return; }
+  }
+  drag.on = true; drag.x = drag.sx = e.clientX; drag.y = drag.sy = e.clientY; drag.moved = 0; drag.id = e.pointerId;
+  try { canvas.setPointerCapture(e.pointerId); } catch {}
+  canvas.classList.add('drag');
+});
 canvas.addEventListener('pointermove', e => {
-  if (!drag.on) return;
+  if (e.pointerType === 'touch' && touchPoints.has(e.pointerId)) {
+    touchPoints.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (touchPoints.size > 1) {
+      const nextDistance = touchGap();
+      if (pinchDistance > 0 && nextDistance > 0 && S.mode === 'orbit') S.orbit.distT = clamp(S.orbit.distT * pinchDistance / nextDistance, orbitMin(S.orbit.body), ORBIT_MAX);
+      pinchDistance = nextDistance; return;
+    }
+    if (pinched) return;
+  }
+  if (!drag.on || drag.id !== e.pointerId) return;
   const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; drag.moved += Math.abs(dx) + Math.abs(dy);
   if (S.mode === 'orbit'){ S.orbit.yawT -= dx * 0.0055; S.orbit.pitchT = clamp(S.orbit.pitchT + dy * 0.0055, -1.5, 1.5); }
   else if (S.mode === 'free'){ S.camQ.multiply(_q.setFromAxisAngle(Y, -dx * 0.0032)).multiply(_q2.setFromAxisAngle(new V3(1, 0, 0), -dy * 0.0032)).normalize(); }
 });
-const endDrag = e => { if (!drag.on) return; drag.on = false; canvas.classList.remove('drag'); if (drag.moved < 5) pick(e.clientX, e.clientY); };
-canvas.addEventListener('pointerup', endDrag); canvas.addEventListener('pointercancel', () => { drag.on = false; canvas.classList.remove('drag'); });
+const endDrag = (e, allowPick = true) => {
+  const wasPinched = pinched;
+  if (e.pointerType === 'touch') {
+    touchPoints.delete(e.pointerId);
+    if (!touchPoints.size) { pinchDistance = 0; pinched = false; }
+    else if (touchPoints.size < 2) pinchDistance = 0;
+  }
+  if (!drag.on || drag.id !== e.pointerId) return;
+  drag.on = false; canvas.classList.remove('drag');
+  if (allowPick && !wasPinched && drag.moved < 5) pick(e.clientX, e.clientY);
+};
+canvas.addEventListener('pointerup', endDrag);
+canvas.addEventListener('pointercancel', e => endDrag(e, false));
 canvas.addEventListener('wheel', e => {
   e.preventDefault();
   if (S.mode === 'orbit'){ S.orbit.distT = clamp(S.orbit.distT * Math.exp(e.deltaY * 0.0013), orbitMin(S.orbit.body), ORBIT_MAX); }
@@ -313,7 +354,11 @@ $('btnReplay').onclick = () => startIntro();
 function skipIntro(){ if (S.mode !== 'intro') return; const dirF = new V3(Math.cos(INTRO.fp) * Math.sin(INTRO.fy), Math.sin(INTRO.fp), Math.cos(INTRO.fp) * Math.cos(INTRO.fy)); startWarp(sun, { dir: dirF, dist: INTRO.fd, dur: 3.2 }); }
 $('skip').onclick = skipIntro;
 setSpeedSlider(361);
-$('listToggle').onclick = () => $('list').classList.toggle('closed');
+$('listToggle').onclick = () => {
+  const closed = $('list').classList.toggle('closed');
+  $('listToggle').setAttribute('aria-expanded', String(!closed));
+  if (!closed && window.matchMedia('(max-width: 900px)').matches) $('info').classList.add('hide');
+};
 
 let hintTimer = 0;
 function showHint(t, ms){ const h = $('hint'); h.textContent = t; h.style.opacity = 1; clearTimeout(hintTimer); hintTimer = setTimeout(() => { h.style.opacity = 0; }, ms || 6000); }
@@ -392,6 +437,7 @@ function subject(sunDist){
 }
 function updateInfo(sunDist){
   const s = S.mode === 'intro' ? null : subject(sunDist); const info = $('info');
+  if (window.matchMedia('(max-width: 900px)').matches && !$('list').classList.contains('closed')) { info.classList.add('hide'); return; }
   if (!s){ info.classList.add('hide'); shownId = null; return; }
   if (shownId !== s.id){
     shownId = s.id; const d = s.def || s;

@@ -180,6 +180,7 @@ function initRenderer() {
   sun.shadow.camera.left = -250; sun.shadow.camera.right = 250; sun.shadow.camera.top = 220; sun.shadow.camera.bottom = -220;
   sun.shadow.camera.near = 1; sun.shadow.camera.far = 820; sun.shadow.bias = -0.0002; sun.shadow.normalBias = 0.025; scene.add(sun);
   const fill = new THREE.DirectionalLight(0x62c9ff, 0.92); fill.position.set(205, 115, -180); scene.add(fill);
+  const overheadFill = new THREE.DirectionalLight(0xb3cfff, 0.38); overheadFill.position.set(0, 220, 12); scene.add(overheadFill);
   cityLight = new THREE.PointLight(0x71cfff, 280, 160, 2); cityLight.position.set(160, 30, -16); scene.add(cityLight);
   raycaster = new THREE.Raycaster(); pointer = new THREE.Vector2();
   groundPicker = new THREE.Mesh(new THREE.PlaneGeometry(366, 224), new THREE.MeshBasicMaterial({ visible: false, side: THREE.DoubleSide }));

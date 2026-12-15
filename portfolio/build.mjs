@@ -39,6 +39,7 @@ const uiAssets = await sharedUiAssets(repositoryRoot, projectDir);
 const page = (await readSafe(repositoryRoot, resolve(projectDir, 'index.html'))).toString('utf8');
 const files = new Map([
   ['index.html', Buffer.from(page)],
+  ['favicon.svg', await readSafe(repositoryRoot, resolve(projectDir, 'favicon.svg'))],
   ['tara/index.html', await readSafe(repositoryRoot, resolve(projectDir, 'tara.html'))],
   ['assets/tara-avatar.jpg', await readSafe(repositoryRoot, resolve(projectDir, 'compat/tara-avatar.jpg'))],
   ['assets/ui-manifest.json', Buffer.from(`${JSON.stringify(uiManifest(uiAssets), null, 2)}

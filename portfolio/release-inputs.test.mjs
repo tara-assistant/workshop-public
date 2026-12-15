@@ -12,7 +12,8 @@ const catalog = JSON.parse(await readFile(resolve(projectDir, 'projects.json'), 
 
 test('catalog has the exact reviewed source roots and content allowlist', () => {
   const files = [...validatePublicCatalog(catalog, repositoryRoot, projectDir)];
-  assert.equal(files.length, 92);
+  assert.equal(files.length, 93);
+  assert(files.includes('favicon.svg'));
   assert.deepEqual(catalog.projects.map(item => item.sourceRoot), [
     'tools/trip-planner', 'demos/photon-foundry', 'demos/mars-roundtrip',
     'demos/solar-explore', 'demos/signalos-demo', 'games/neon-breaker', 'games/voxel-city',
@@ -66,6 +67,14 @@ test('compatibility assets retain content-addressed names and integrity', async 
     assert.equal(asset.integrity, `sha384-${createHash('sha384').update(asset.bytes).digest('base64')}`);
     assert(!asset.bytes.includes(13));
   }
+});
+
+test('portfolio favicon is linked and included in the public allowlist', async () => {
+  const html = await readFile(resolve(projectDir, 'index.html'), 'utf8');
+  const icon = await readFile(resolve(projectDir, 'favicon.svg'), 'utf8');
+  assert(html.includes('<link rel="icon" href="/favicon.svg" type="image/svg+xml">'));
+  assert.match(icon, /<svg[^>]+viewBox="0 0 64 64"/);
+  assert(!icon.includes('href="http:') && !icon.includes('href="https:'));
 });
 
 test('portfolio links to the reviewed project routes and has no private CV', async () => {
