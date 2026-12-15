@@ -1,0 +1,460 @@
+{
+ "mass_kg": 64.8,
+ "nbody": 12,
+ "njnt": 19,
+ "nu": 18,
+ "geoms": [
+  {
+   "name": "floor",
+   "body": "world",
+   "type": "plane",
+   "size": [
+    30.0,
+    30.0,
+    0.1
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rgba": [
+    0.12,
+    0.15,
+    0.2,
+    1.0
+   ]
+  },
+  {
+   "name": "pelvis",
+   "body": "pelvis",
+   "type": "box",
+   "size": [
+    0.07,
+    0.13,
+    0.06
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rgba": [
+    0.78,
+    0.82,
+    0.9,
+    1.0
+   ]
+  },
+  {
+   "name": "torso",
+   "body": "pelvis",
+   "type": "box",
+   "size": [
+    0.09,
+    0.16,
+    0.25
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    0.31
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rgba": [
+    0.78,
+    0.82,
+    0.9,
+    1.0
+   ]
+  },
+  {
+   "name": "head",
+   "body": "pelvis",
+   "type": "sphere",
+   "size": [
+    0.1,
+    0.0,
+    0.0
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    0.66
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rgba": [
+    0.78,
+    0.82,
+    0.9,
+    1.0
+   ]
+  },
+  {
+   "name": "thigh_L",
+   "body": "thigh_L",
+   "type": "capsule",
+   "size": [
+    0.06,
+    0.21,
+    0.0
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    -0.21
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rgba": [
+    0.78,
+    0.82,
+    0.9,
+    1.0
+   ]
+  },
+  {
+   "name": "shin_L",
+   "body": "shin_L",
+   "type": "capsule",
+   "size": [
+    0.05,
+    0.21,
+    0.0
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    -0.21
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rgba": [
+    0.78,
+    0.82,
+    0.9,
+    1.0
+   ]
+  },
+  {
+   "name": "foot_L",
+   "body": "foot_L",
+   "type": "box",
+   "size": [
+    0.12,
+    0.05,
+    0.02
+   ],
+   "pos": [
+    0.05,
+    0.0,
+    -0.05
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rgba": [
+    0.95,
+    0.7,
+    0.25,
+    1.0
+   ]
+  },
+  {
+   "name": "thigh_R",
+   "body": "thigh_R",
+   "type": "capsule",
+   "size": [
+    0.06,
+    0.21,
+    0.0
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    -0.21
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rgba": [
+    0.78,
+    0.82,
+    0.9,
+    1.0
+   ]
+  },
+  {
+   "name": "shin_R",
+   "body": "shin_R",
+   "type": "capsule",
+   "size": [
+    0.05,
+    0.21,
+    0.0
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    -0.21
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rgba": [
+    0.78,
+    0.82,
+    0.9,
+    1.0
+   ]
+  },
+  {
+   "name": "foot_R",
+   "body": "foot_R",
+   "type": "box",
+   "size": [
+    0.12,
+    0.05,
+    0.02
+   ],
+   "pos": [
+    0.05,
+    0.0,
+    -0.05
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rgba": [
+    0.95,
+    0.7,
+    0.25,
+    1.0
+   ]
+  },
+  {
+   "name": "upper_arm_L",
+   "body": "upper_arm_L",
+   "type": "capsule",
+   "size": [
+    0.04,
+    0.14,
+    0.0
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    -0.14
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rgba": [
+    0.78,
+    0.82,
+    0.9,
+    1.0
+   ]
+  },
+  {
+   "name": "forearm_L",
+   "body": "forearm_L",
+   "type": "capsule",
+   "size": [
+    0.035,
+    0.13,
+    0.0
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    -0.13
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rgba": [
+    0.78,
+    0.82,
+    0.9,
+    1.0
+   ]
+  },
+  {
+   "name": "upper_arm_R",
+   "body": "upper_arm_R",
+   "type": "capsule",
+   "size": [
+    0.04,
+    0.14,
+    0.0
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    -0.14
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rgba": [
+    0.78,
+    0.82,
+    0.9,
+    1.0
+   ]
+  },
+  {
+   "name": "forearm_R",
+   "body": "forearm_R",
+   "type": "capsule",
+   "size": [
+    0.035,
+    0.13,
+    0.0
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    -0.13
+   ],
+   "quat": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rgba": [
+    0.78,
+    0.82,
+    0.9,
+    1.0
+   ]
+  }
+ ],
+ "actuators": [
+  {
+   "name": "hip_yaw_L",
+   "limit": 150.0
+  },
+  {
+   "name": "hip_roll_L",
+   "limit": 250.0
+  },
+  {
+   "name": "hip_pitch_L",
+   "limit": 300.0
+  },
+  {
+   "name": "knee_L",
+   "limit": 300.0
+  },
+  {
+   "name": "ankle_pitch_L",
+   "limit": 220.0
+  },
+  {
+   "name": "ankle_roll_L",
+   "limit": 180.0
+  },
+  {
+   "name": "hip_yaw_R",
+   "limit": 150.0
+  },
+  {
+   "name": "hip_roll_R",
+   "limit": 250.0
+  },
+  {
+   "name": "hip_pitch_R",
+   "limit": 300.0
+  },
+  {
+   "name": "knee_R",
+   "limit": 300.0
+  },
+  {
+   "name": "ankle_pitch_R",
+   "limit": 220.0
+  },
+  {
+   "name": "ankle_roll_R",
+   "limit": 180.0
+  },
+  {
+   "name": "shoulder_pitch_L",
+   "limit": 40.0
+  },
+  {
+   "name": "shoulder_roll_L",
+   "limit": 40.0
+  },
+  {
+   "name": "elbow_L",
+   "limit": 40.0
+  },
+  {
+   "name": "shoulder_pitch_R",
+   "limit": 40.0
+  },
+  {
+   "name": "shoulder_roll_R",
+   "limit": 40.0
+  },
+  {
+   "name": "elbow_R",
+   "limit": 40.0
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#070812">
+  <meta name="description" content="Watch Millwater rise as a floating voxel city in a code-generated galaxy.">
+  <title>VOXEL / THE RISING CITY</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <main class="game-shell" id="gameShell">
+    <canvas id="world" aria-label="Interactive three-dimensional voxel city floating in a procedural galaxy"></canvas>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Voxel City home">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span><b>VOXEL</b><small>URBAN SYSTEMS / 01</small></span>
+      </a>
+      <div class="live-state"><span class="live-dot" id="liveDot"></span><span id="statusText">BEFORE THE FIRST BRICK / 1786</span></div>
+      <button class="icon-button restart-button" id="restartButton" type="button" title="Restart the history (R)" aria-label="Restart city history">↻<span>RESET</span></button>
+    </header>
+
+    <section class="build-readout" aria-live="polite" aria-atomic="true">
+      <div class="readout-heading"><span class="eyebrow">A CITY IN FIVE ACTS</span><span class="phase-number" id="phaseNumber">1786 · 2048</span></div>
+      <h1 id="phaseTitle">Before the first brick.</h1>
+      <p id="phaseCaption">Only stars, nebula, and the shape of a city to come.</p>
+      <div class="progress-track"><span id="progressBar"></span></div>
+      <div class="readout-foot"><span id="progressText">0% BUILT</span><span id="buildClock">T+00:00</span></div>
+    </section>
+
+    <section class="city-stats" aria-label="City statistics">
+      <div class="stat"><span class="stat-icon stat-icon-block">▦</span><span><b id="blockCount">0</b><small>VOXELS PLACED</small></span></div>
+      <div class="stat"><span class="stat-icon stat-icon-home">⌂</span><span><b id="buildingCount">0</b><small>BUILDINGS</small></span></div>
+      <div class="stat"><span class="stat-icon stat-icon-people">◌</span><span><b id="residentCount">0</b><small>FUTURE RESIDENTS</small></span></div>
+    </section>
+
+    <section class="intro-card" id="introCard">
+      <div class="intro-kicker"><span class="spark" aria-hidden="true">✳</span> A FLOATING CITY / MILLWATER</div>
+      <h2>Watch a city<br><em>become a world.</em></h2>
+      <p>Start in the cosmic void. Watch 260 years of skyports, engines, spires and a luminous future rise live from code.</p>
+      <button class="primary-button" id="startButton" type="button"><span>Start the timeline</span><kbd>ENTER ↵</kbd></button>
+      <div class="intro-meta"><span>30 × 18 CITY BLOCKS</span><span>CODE-GENERATED / NO CUTSCENES</span></div>
+    </section>
+
+    <section class="history-panel" id="historyPanel" aria-label="Millwater history timeline" hidden>
+      <div class="history-heading">
+        <div class="history-date" id="historyYear">1786</div>
+        <div class="history-copy"><span class="eyebrow" id="historyName">FIRST ASCENT</span><p id="historyCaption">First homes gather around a signal tower above the void.</p></div>
+        <button class="speed-button" id="speedButton" type="button" title="Change simulation speed">1× <small>SPEED</small></button>
+      </div>
+      <div class="timeline-control">
+        <div class="timeline-track"><span id="timelineFill"></span></div>
+        <input id="timelineSlider" type="range" min="0" max="1" value="0" aria-label="Scrub city history" disabled>
+      </div>
+      <div class="era-stops" id="eraStops">
+        <button type="button" data-era="0" class="era-stop active"><i></i><b>1786</b><small>FIRST</small></button>
+        <button type="button" data-era="1" class="era-stop"><i></i><b>1849</b><small>SKYPORT</small></button>
+        <button type="button" data-era="2" class="era-stop"><i></i><b>1912</b><small>ENGINE</small></button>
+        <button type="button" data-era="3" class="era-stop"><i></i><b>1976</b><small>CROWN</small></button>
+        <button type="button" data-era="4" class="era-stop"><i></i><b>2048</b><small>LIVING</small></button>
+      </div>
+    </section>
+
+    <section class="blueprint-panel" id="blueprintPanel" hidden>
+      <div class="panel-head"><div><span class="eyebrow">CITY TOOLKIT / 2048</span><h2>Build what’s next</h2></div><button class="close-button" id="closeBlueprint" type="button" aria-label="Close building mode">×</button></div>
+      <p class="panel-copy">Choose a prefab, then click a clear, outlined plot.</p>
+      <div class="blueprint-grid" id="blueprintGrid">
+        <button class="blueprint active" data-prefab="rowhouse" type="button"><span class="blueprint-icon icon-rowhouse">▥</span><span><b>Rowhouse</b><small>1 / 2 / 3</small></span></button>
+        <button class="blueprint" data-prefab="market" type="button"><span class="blueprint-icon icon-market">▦</span><span><b>Market</b><small>4 / 5 / 6</small></span></button>
+        <button class="blueprint" data-prefab="workshop" type="button"><span class="blueprint-icon icon-workshop">▤</span><span><b>Workshop</b><small>7 / 8 / 9</small></span></button>
+        <button class="blueprint" data-prefab="greenhouse" type="button"><span class="blueprint-icon icon-greenhouse">⌑</span><span><b>Greenhouse</b><small>0</small></span></button>
+      </div>
+      <div class="panel-hint"><span class="hint-dot"></span><span id="toolHint">ROWHOUSE SELECTED</span><kbd>B</kbd><small>TOOLKIT</small></div>
+    </section>
+
+    <section class="inspect-card" id="inspectCard" hidden>
+      <button class="close-button inspect-close" id="closeInspect" type="button" aria-label="Close building details">×</button>
+      <span class="eyebrow" id="inspectDistrict">HARBOR EXCHANGE</span>
+      <h2 id="inspectName">First Beacon</h2>
+      <p id="inspectDescription">A quiet landmark at the heart of the city.</p>
+      <div class="inspect-meta"><span><b id="inspectBlocks">0</b><small>VOXELS</small></span><span><b id="inspectHeight">0</b><small>LEVELS</small></span><span><b id="inspectLife">1786</b><small>BUILT</small></span></div>
+    </section>
+
+    <footer class="bottom-hud">
+      <div class="sequence-controls" id="sequenceControls" hidden>
+        <button class="quiet-button" id="pauseButton" type="button"><span id="pauseGlyph">Ⅱ</span><span id="pauseLabel">Pause</span><kbd>SPACE</kbd></button>
+        <span class="queue-note" id="queueNote">THE CITY IS IN MOTION</span>
+      </div>
+      <div class="world-controls" id="worldControls" hidden>
+        <span><kbd>DRAG</kbd> orbit</span><span><kbd>SCROLL</kbd> zoom</span><span><kbd>W A S D</kbd> pan</span><span><kbd>B</kbd> build</span><span><kbd>R</kbd> restart</span>
+      </div>
+      <div class="bottom-right"><span class="coordinate">MILLWATER / N. 07</span><span class="signal"><i></i> LOCAL SIMULATION</span></div>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="loading-card" id="loadingCard"><span class="loader"></span><span>Building the world model…</span></div>
+  </main>
+</body>
+</html>

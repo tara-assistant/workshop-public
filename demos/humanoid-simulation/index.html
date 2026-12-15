@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humanoid walk and turn: replay of logged MuJoCo physics</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1417'/%3E%3Ccircle cx='16' cy='7' r='3' fill='%23ffb347'/%3E%3Cpath d='M16 10v9M16 19l-5 8M16 19l5 8M16 13l-6 5M16 13l6 5' stroke='%23ffb347' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0b1114; --panel:#111b20; --panel2:#16242b; --line:#24363f; --ink:#d9e6ea; --dim:#7f98a2; --amber:#ffb347; --teal:#46d3c0; --rose:#ff6b7a; --blue:#6aa8ff;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace; --sans:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --r:10px; --gap:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.4 var(--sans);overflow:hidden}
+#app{display:grid;height:100%;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto minmax(0,1fr);gap:var(--gap);padding:var(--gap)}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:2px 4px}
+h1{font-size:16px;margin:0;font-weight:650;letter-spacing:.01em}
+h1 small{font-weight:400;color:var(--dim);margin-left:8px}
+.badge{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:99px;border:1px solid var(--amber);color:var(--amber)}
+.badge.live{border-color:var(--teal);color:var(--teal)}
+.spacer{flex:1}
+select,button{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+select:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+button:hover{border-color:var(--amber)}
+button.on{background:var(--amber);color:#1a1205;border-color:var(--amber);font-weight:650}
+#stage{position:relative;min-width:0;min-height:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#0a1013}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hud{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.chip{font:12px var(--mono);background:rgba(10,16,19,.82);border:1px solid var(--line);border-radius:8px;padding:5px 9px;backdrop-filter:blur(4px)}
+#phase{color:var(--amber);font-weight:700}
+#act{font-weight:700}
+#act.off{color:var(--rose);border-color:var(--rose);animation:blink 1s steps(2) infinite}
+#act.on{color:var(--teal)}
+@keyframes blink{50%{opacity:.45}}
+#cam{position:absolute;right:12px;top:12px;display:flex;gap:6px}
+#transport{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:10px;background:rgba(10,16,19,.86);border:1px solid var(--line);border-radius:var(--r);padding:8px 10px;backdrop-filter:blur(4px)}
+#scrub{flex:1;min-width:80px;accent-color:var(--amber)}
+#tlabel{font:12px var(--mono);min-width:92px;text-align:right;color:var(--dim)}
+aside{display:flex;flex-direction:column;gap:var(--gap);min-height:0;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
+.card h2{margin:0 0 6px;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+canvas.plot{width:100%;height:112px;display:block}
+table{width:100%;border-collapse:collapse;font:12px var(--mono)}
+td{padding:2px 0}td:last-child{text-align:right;color:var(--amber)}
+td.bad{color:var(--rose)}
+.note{font-size:12px;color:var(--dim)}
+.legend{display:flex;gap:12px;font:11px var(--mono);color:var(--dim);margin-top:4px}
+.legend i{display:inline-block;width:10px;height:3px;margin-right:5px;vertical-align:middle}
+@media (max-width:900px){
+  #app{grid-template-columns:1fr;grid-template-rows:auto minmax(260px,46vh) minmax(0,1fr)}
+  aside{overflow:visible}
+  html,body{overflow:auto}
+  #app{height:auto;min-height:100%}
+  #cam{top:auto;bottom:70px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>Humanoid walk and turn <small>free-base biped, MuJoCo 4.0.1</small></h1>
+    <span class="badge" id="badge">Replay of logged physics, not a live simulation</span>
+    <span class="spacer"></span>
+    <label for="run" class="note">Run</label>
+    <select id="run" aria-label="Choose a logged run">
+      <option value="nominal">nominal</option>
+      <option value="var1">variation 1 (+10 mm x, -8 mm y, +2 deg yaw)</option>
+      <option value="var2">variation 2 (-12 mm x, +10 mm y, -2.5 deg yaw)</option>
+      <option value="var3">variation 3 (+6 mm x, +12 mm y, +1.5 deg yaw)</option>
+      <option value="nominal_cut">actuation cut mid-stride</option>
+    </select>
+  </header>
+
+  <section id="stage" aria-label="3D replay of the humanoid">
+    <canvas id="view"></canvas>
+    <div id="hud">
+      <div class="chip">phase <span id="phase">-</span></div>
+      <div class="chip" id="act">actuation ON</div>
+    </div>
+    <div id="cam" role="group" aria-label="Camera">
+      <button data-cam="follow" class="on">Follow</button>
+      <button data-cam="orbit">Orbit</button>
+      <button data-cam="top">Top</button>
+    </div>
+    <div id="transport">
+      <button id="play" aria-label="Play or pause">Pause</button>
+      <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Time">
+      <span id="tlabel">0.00 / 0.00 s</span>
+      <select id="speed" aria-label="Playback speed">
+        <option value="0.25">0.25x</option><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option>
+      </select>
+    </div>
+  </section>
+
+  <aside>
+    <div class="card"><h2>Foot contact force (N)</h2><canvas class="plot" id="pForce"></canvas>
+      <div class="legend"><span><i style="background:var(--teal)"></i>left foot</span><span><i style="background:var(--amber)"></i>right foot</span></div></div>
+    <div class="card"><h2>Pelvis height (m) and heading (deg)</h2><canvas class="plot" id="pBase"></canvas>
+      <div class="legend"><span><i style="background:var(--blue)"></i>height</span><span><i style="background:var(--rose)"></i>heading</span></div></div>
+    <div class="card"><h2>Actuator effort, sum of |torque| (N&middot;m)</h2><canvas class="plot" id="pEffort"></canvas></div>
+    <div class="card"><h2>Logged state at this instant</h2>
+      <table>
+        <tr><td>pelvis x, y, z (m)</td><td id="vpos">-</td></tr>
+        <tr><td>heading / pitch / roll (deg)</td><td id="vang">-</td></tr>
+        <tr><td>foot load L / R (N)</td><td id="vN">-</td></tr>
+        <tr><td>effort sum / peak joint (N&middot;m)</td><td id="vE">-</td></tr>
+        <tr><td>non-foot floor contact</td><td id="vNF">-</td></tr>
+        <tr><td>resets / mocap bodies / external force</td><td id="vRes">-</td></tr>
+        <tr><td>verification</td><td id="vVer">-</td></tr>
+      </table>
+    </div>
+    <div class="card note" id="about">The 3D body is drawn from poses recorded at 50 Hz while MuJoCo stepped at 500 Hz. Nothing here is animated by hand: the walk, the 90 degree turn and the fall after the actuation cut all come from physics and the controller's torque commands.</div>
+  </aside>
+</div>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

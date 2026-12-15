@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cosmos Explorer: from the black hole to the Solar System</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{ --ink:#e8efff; --dim:#8fa0c8; --line:rgba(150,180,255,.20); --glass:rgba(7,11,24,.56); --accent:#8fc2ff; --warm:#ffcf8a; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; height:100%; background:#000; overflow:hidden; color:var(--ink); font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif; -webkit-font-smoothing:antialiased; user-select:none; }
+  canvas#gl{ position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:grab; }
+  canvas#gl.drag{ cursor:grabbing; }
+  .glass{ background:var(--glass); border:1px solid var(--line); border-radius:12px; backdrop-filter:blur(14px) saturate(130%); -webkit-backdrop-filter:blur(14px) saturate(130%); box-shadow:0 8px 30px rgba(0,0,0,.35); }
+  #labels{ position:fixed; inset:0; pointer-events:none; overflow:hidden; }
+  .lbl{ position:absolute; left:0; top:0; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:rgba(220,232,255,.86); text-shadow:0 0 6px #000,0 0 2px #000; pointer-events:auto; cursor:pointer; white-space:nowrap; transition:opacity .25s; padding:2px 6px 2px 14px; will-change:transform; }
+  .lbl::before{ content:''; position:absolute; left:2px; top:50%; width:6px; height:6px; margin-top:-3px; border-radius:50%; border:1px solid rgba(190,215,255,.8); }
+  .lbl:hover{ color:#fff; } .lbl.moon{ font-size:9.5px; color:rgba(190,210,245,.7); } .lbl.sel{ color:var(--warm); }
+  #brand{ position:fixed; left:22px; top:18px; pointer-events:none; }
+  #brand b{ display:block; font-weight:300; letter-spacing:.5em; font-size:15px; }
+  #brand span{ display:block; white-space:nowrap; font-size:10px; letter-spacing:.22em; color:var(--dim); margin-top:4px; text-transform:uppercase; }
+  #list{ position:fixed; left:18px; top:92px; width:206px; max-height:calc(100% - 230px); overflow:auto; padding:10px 8px; transition:transform .35s, opacity .35s; }
+  #list.closed{ transform:translateX(-240px); opacity:0; pointer-events:none; }
+  #list h4{ margin:10px 8px 4px; font-size:9.5px; letter-spacing:.24em; font-weight:500; color:var(--dim); text-transform:uppercase; }
+  #list h4:first-child{ margin-top:2px; }
+  #list button{ display:flex; align-items:center; gap:9px; width:100%; background:none; border:0; color:var(--ink); text-align:left; font:inherit; font-size:13px; padding:5px 8px; border-radius:7px; cursor:pointer; }
+  #list button:hover{ background:rgba(140,180,255,.14); } #list button.on{ background:rgba(140,190,255,.22); }
+  #list button i{ width:9px; height:9px; border-radius:50%; flex:none; box-shadow:0 0 8px currentColor; }
+  #list button.moon{ padding-left:22px; font-size:12px; color:#b6c4e6; }
+  #listToggle{ position:fixed; left:22px; top:66px; z-index:3; font:inherit; font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--dim); background:none; border:0; cursor:pointer; padding:2px 0; }
+  #listToggle:hover{ color:#fff; }
+  #info{ position:fixed; right:20px; top:20px; width:300px; padding:16px 18px 14px; transition:opacity .4s, transform .4s; }
+  #info.hide{ opacity:0; transform:translateY(-8px); pointer-events:none; }
+  #info .type{ font-size:10px; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; }
+  #info h2{ margin:5px 0 8px; font-weight:300; font-size:28px; letter-spacing:.04em; }
+  #info p{ margin:0 0 12px; font-size:12.5px; line-height:1.5; color:#c4d0ee; }
+  #info dl{ margin:0; display:grid; grid-template-columns:1fr 1fr; gap:8px 12px; }
+  #info dt{ font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--dim); } #info dd{ margin:1px 0 0; font-size:13px; }
+  #info .dist{ margin-top:12px; padding-top:10px; border-top:1px solid var(--line); font-size:11.5px; color:var(--dim); display:flex; justify-content:space-between; }
+  #info .dist b{ color:var(--ink); font-weight:500; }
+  #timebar{ position:fixed; left:50%; bottom:20px; transform:translateX(-50%); display:flex; align-items:center; gap:10px; padding:9px 16px; }
+  #timebar button, .tbtn{ background:rgba(140,180,255,.10); border:1px solid var(--line); color:var(--ink); border-radius:8px; font:inherit; font-size:12px; padding:6px 11px; cursor:pointer; transition:background .2s,border-color .2s; letter-spacing:.06em; }
+  #timebar button:hover, .tbtn:hover{ background:rgba(140,190,255,.26); } .tbtn.on, #timebar button.on{ background:rgba(140,190,255,.30); border-color:rgba(160,200,255,.6); }
+  #speed{ width:190px; accent-color:#8fc2ff; }
+  #speedLabel{ min-width:92px; font-size:12px; text-align:center; font-variant-numeric:tabular-nums; }
+  #dateLabel{ font-size:11px; letter-spacing:.14em; color:var(--dim); min-width:88px; text-align:right; font-variant-numeric:tabular-nums; }
+  .sep{ width:1px; height:22px; background:var(--line); }
+  #toggles{ position:fixed; right:20px; bottom:20px; display:flex; gap:8px; }
+  #toggles button{ padding:9px 12px; }
+  #readout{ position:fixed; left:22px; bottom:22px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); line-height:1.8; pointer-events:none; }
+  #readout b{ color:var(--ink); font-weight:500; }
+  #hint{ position:fixed; left:50%; bottom:78px; transform:translateX(-50%); font-size:11px; letter-spacing:.14em; color:rgba(190,205,240,.7); text-transform:uppercase; transition:opacity 1.2s; pointer-events:none; text-align:center; white-space:nowrap; }
+  #caption{ position:fixed; left:0; right:0; bottom:16%; text-align:center; pointer-events:none; opacity:0; transition:opacity 1.4s; }
+  #caption.show{ opacity:1; }
+  #capTitle{ font-weight:200; font-size:clamp(26px,4vw,52px); letter-spacing:.38em; text-transform:uppercase; text-shadow:0 0 28px rgba(120,160,255,.45); padding-left:.38em; }
+  #capSub{ margin-top:10px; font-size:clamp(11px,1.2vw,14px); letter-spacing:.26em; color:var(--dim); text-transform:uppercase; }
+  #warpBanner{ position:fixed; left:50%; top:16%; transform:translateX(-50%); font-size:12px; letter-spacing:.5em; text-transform:uppercase; color:#cfe2ff; opacity:0; transition:opacity .5s; pointer-events:none; padding-left:.5em; text-shadow:0 0 14px rgba(120,170,255,.8); }
+  #warpBanner.show{ opacity:1; }
+  #skip{ position:fixed; right:22px; bottom:70px; opacity:0; pointer-events:none; transition:opacity .5s; } #skip.show{ opacity:1; pointer-events:auto; }
+  #boot{ position:fixed; inset:0; background:#000; display:flex; align-items:center; justify-content:center; font-weight:200; letter-spacing:.6em; font-size:13px; color:#789; transition:opacity 1.6s; z-index:50; text-transform:uppercase; padding-left:.6em; }
+  #boot.gone{ opacity:0; pointer-events:none; }
+  #err{ position:fixed; left:20px; right:20px; top:20px; color:#ff9a9a; font:12px/1.5 monospace; white-space:pre-wrap; z-index:60; }
+  body.nohud #list,body.nohud #info,body.nohud #timebar,body.nohud #toggles,body.nohud #readout,body.nohud #brand,body.nohud #listToggle,body.nohud #hint{ opacity:0; pointer-events:none; }
+  ::-webkit-scrollbar{ width:6px; } ::-webkit-scrollbar-thumb{ background:rgba(150,180,255,.25); border-radius:3px; }
+  @media (max-width:900px){ #info{ width:230px; } #speed{ width:110px; } #list{ display:none; } #listToggle{ display:none; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="labels"></div>
+
+<div id="brand"><b>COSMOS</b><span>Galaxy &amp; Solar System Explorer</span></div>
+<button id="listToggle">&#9776; Bodies</button>
+<div id="list" class="glass"></div>
+
+<div id="info" class="glass hide">
+  <div class="type" id="infoType"></div>
+  <h2 id="infoName"></h2>
+  <p id="infoDesc"></p>
+  <dl id="infoFacts"></dl>
+  <div class="dist"><span id="infoDistLabel">Altitude</span><b id="infoDist"></b></div>
+</div>
+
+<div id="caption"><div id="capTitle"></div><div id="capSub"></div></div>
+<div id="warpBanner"></div>
+<div id="hint"></div>
+
+<div id="readout"></div>
+
+<div id="timebar" class="glass">
+  <button id="btnRev" title="Reverse time">&#9664;&#9664;</button>
+  <button id="btnPause" title="Pause / play (Space)">&#10074;&#10074;</button>
+  <input id="speed" type="range" min="0" max="1000" value="480" title="Time speed">
+  <span id="speedLabel"></span>
+  <span class="sep"></span>
+  <span id="dateLabel"></span>
+</div>
+
+<div id="toggles">
+  <button id="btnOrbits" class="tbtn on">Orbits</button>
+  <button id="btnLabels" class="tbtn on">Labels</button>
+  <button id="btnReplay" class="tbtn">&#8635; Replay opening</button>
+</div>
+<button id="skip" class="tbtn">Skip opening &#9656;</button>
+
+<div id="boot">Cosmos</div>
+<div id="err"></div>
+
+<script type="module">
+  const err = document.getElementById('err');
+  window.addEventListener('error', e => { err.textContent += (e.message || e) + '\n'; });
+  window.addEventListener('unhandledrejection', e => { err.textContent += (e.reason && e.reason.stack || e.reason) + '\n'; });
+  try {
+    const THREE = await import('three');
+    const { EffectComposer } = await import('three/addons/postprocessing/EffectComposer.js');
+    const { UnrealBloomPass } = await import('three/addons/postprocessing/UnrealBloomPass.js');
+    const { ShaderPass } = await import('three/addons/postprocessing/ShaderPass.js');
+    const { OutputPass } = await import('three/addons/postprocessing/OutputPass.js');
+    const { Pass, FullScreenQuad } = await import('three/addons/postprocessing/Pass.js');
+    window.TH = { THREE, EffectComposer, UnrealBloomPass, ShaderPass, OutputPass, Pass, FullScreenQuad };
+    for (const src of ['js/glsl.js', 'js/data.js', 'js/bodies.js', 'js/galaxy.js', 'js/post.js', 'js/main.js']){
+      await new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Could not load ' + src)); document.body.appendChild(s); });
+    }
+  } catch (e) {
+    err.textContent = 'Failed to start: ' + (e && e.stack || e) + '\n\nThis page loads three.js from a CDN, so it needs an internet connection.';
+  }
+</script>
+</body>
+</html>

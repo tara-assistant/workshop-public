@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Jihad Karaki | Engineer, researcher and builder</title>
+  <style>
+* { box-sizing: border-box }
+:root {
+  --night: #171722;
+  --paper: #f4f0e8;
+  --ink: #262640;
+  --rust: #8c422e;
+  --lavender: #ece9f3;
+  --accent: #ffac83;
+  --muted: #c3c2d0;
+  --rule: #ffffff30;
+  --display: Georgia, 'Times New Roman', serif;
+  --gutter: clamp(32px, 7.6vw, 144px);
+}
+[hidden] { display: none !important }
+body { margin: 0; background: var(--night); color: var(--paper); font: 1rem/1.6 'Segoe UI',system-ui,sans-serif; -webkit-font-smoothing: antialiased }
+h1,h2,h3,h4,p,ol,ul { margin: 0 }
+h1,h2 { font: 400 clamp(2.6rem, 4.4vw, 4.2rem)/1.07 var(--display); letter-spacing: -.05em }
+h2 em { color: var(--accent) }
+ul,ol { padding: 0; list-style: none }
+a { color: inherit; text-decoration: none }
+a:hover,button:hover,summary:hover { color: var(--accent) }
+button,summary { font: inherit; color: inherit; background: none; padding: 0; border: 0; cursor: pointer }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+#intro:focus { outline: none }
+svg { display: block }
+.icon { width: 1.12em; height: 1.12em; fill: none; stroke: currentColor; stroke-width: 1.7; flex: none }
+.reverse { transform: rotate(180deg) }
+.sr,.symbols,.skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.skip:focus { position: fixed; top: 1rem; left: 1rem; z-index: 20; background: var(--night); padding: 12px }
+.wrap { width: min(1190px,100% - var(--gutter)*2); margin: auto }
+.label,.timeline h3,.pub { font-size: .73rem; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; line-height: 1.45 }
+.label { color: var(--accent); display: flex; align-items: center; gap: 12px; margin-bottom: 18px }
+.label span { display: inline-flex; align-items: center; gap: 12px; font-variant-numeric: tabular-nums }
+.label span::after { content: ''; width: 26px; height: 1px; background: currentColor; opacity: .7 }
+.inline,.contact-link,.actions a { display: inline-flex; align-items: center; gap: 11px; font-size: .94rem; font-weight: 600; min-height: 44px }
+.inline { color: var(--accent) }
+.inline:hover,.profiles a:hover,.main-links a:hover,.cv:hover,.email:hover { text-decoration: underline; text-underline-offset: .33em }
+
+.mast { background: var(--night); position: relative; z-index: 5 }
+.bar,.main-links,.profiles,.actions,.end,.heading,.records { display: flex; align-items: center }
+.bar { min-height: 83px; border-bottom: 1px solid var(--rule); gap: 4vw }
+.main-links { margin-left: auto; gap: clamp(22px,3vw,54px); font-size: .94rem; font-weight: 500 }
+.main-links a,.profiles a,.brand { display: inline-flex; align-items: center; min-height: 44px }
+.contact-link { border: 1px solid #ffffff59; border-radius: 5px; padding: 0 17px }
+.contact-link .icon { color: var(--accent) }
+.contact-link:hover { border-color: var(--accent) }
+.menu { display: none }
+
+.rail { position: fixed; z-index: 4; right: 1.55vw; top: 50%; transform: translateY(-50%); display: grid }
+.rail a { position: relative; width: 48px; height: clamp(29px,4.2vh,40px); display: flex; align-items: center; justify-content: flex-end; color: #a7a5b6; outline-offset: 0 }
+.rail a::after { content: ''; width: 13px; height: 2px; background: currentColor }
+.rail span { position: absolute; right: 34px; padding: 3px 6px; font-size: .75rem; font-weight: 600; background: var(--night); opacity: 0; pointer-events: none; white-space: nowrap }
+.rail a.light { color: #7d7985; --night: var(--paper); --accent: var(--rust) }
+.rail a.tinted { --night: var(--lavender) }
+.rail a:is(:hover,:focus-visible,[aria-current]) { color: var(--accent) }
+.rail a:is(:hover,:focus-visible,[aria-current])::after { width: 27px }
+.rail a:is(:hover,:focus-visible,[aria-current]) span { opacity: 1 }
+.rail:has(a:is(:hover,:focus-visible)) a:not(:hover,:focus-visible) span { opacity: 0 }
+
+#intro { scroll-margin-top: 85px }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; padding: clamp(40px,4vw,64px) 0 }
+.roles { gap: 13px; margin-bottom: 25px; letter-spacing: .16em }
+.roles b { font-weight: 400; opacity: .7 }
+h1 { font-size: clamp(4.5rem,7.55vw,6.85rem); line-height: 1; letter-spacing: -.055em; word-spacing: .03em; margin-left: -.025em }
+h1 span { color: var(--accent) }
+.lead { font-size: clamp(1.13rem,1.52vw,1.4rem); line-height: 1.55; color: #d3d1db; margin: 25px 0 32px; text-wrap: pretty }
+.actions { gap: 30px; flex-wrap: wrap }
+.actions .primary { background: var(--accent); color: var(--night); border-radius: 5px; min-height: 50px; padding: 0 22px; gap: 20px }
+.primary:hover { background: #ffc2a3 }
+.profiles { flex-wrap: wrap; column-gap: 22px; color: var(--muted); font-size: .88rem; font-weight: 500 }
+.hero .profiles { margin-top: 21px }
+.split { display: grid; grid-template-columns: 42% 51%; justify-content: space-between; border-top: 1px solid var(--rule); padding: clamp(40px,4.2vw,72px) 0 }
+.split > :last-child { font-size: clamp(1.04rem,1.27vw,1.19rem); color: var(--muted); line-height: 1.7; text-wrap: pretty }
+.split .inline { margin-top: 11px }
+.story-copy p + p { margin-top: 14px }
+#story h2 { font-size: clamp(2.45rem,3.8vw,3.8rem); max-width: 16ch; text-wrap: balance }
+.paper,.lavender { color: var(--ink); --accent: var(--rust); --rule: #26264038; --muted: #4a4858; background: var(--paper) }
+.lavender { background: var(--lavender) }
+.note { align-items: start; padding-block: clamp(34px,3.5vw,58px) }
+.note h2 { font-size: clamp(2.1rem,3.55vw,3.55rem) }
+.note .label { margin-bottom: 13px }
+#hub { border: 0 }
+.block { padding-block: clamp(48px,5vw,78px) }
+.heading,.end { justify-content: space-between; flex-wrap: wrap; gap: 16px 30px }
+.heading { margin-bottom: 36px }
+.timeline { display: grid; grid-template-columns: 1.05fr 1fr; gap: 7% }
+.timeline h3 { margin-bottom: 13px }
+.timeline li { display: grid; grid-template-columns: 7rem 1fr; gap: 8px; border-top: 1px solid var(--rule); padding-block: 19px; color: var(--muted); font-size: .96rem }
+.timeline li span { color: var(--accent); font-variant-numeric: tabular-nums; font-size: .88rem; padding-top: 2px }
+.timeline h4 { font-size: 1.07rem; font-weight: 600; color: var(--ink); line-height: 1.4; margin-bottom: 5px }
+.timeline summary { font-size: .91rem; font-weight: 600; color: var(--accent); padding-block: 8px; width: fit-content }
+.timeline summary:hover { text-decoration: underline }
+.filters { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(12px,1.8vw,32px) }
+.filters button { border-block: 2px solid transparent; font-size: .95rem; min-height: 44px; min-width: 36px; font-weight: 600 }
+.filters button[aria-pressed=true] { border-bottom-color: var(--accent); color: var(--accent) }
+.rows li { border-top: 1px solid var(--rule) }
+.rows li:last-child { border-bottom: 1px solid var(--rule) }
+.rows a { display: grid; align-items: center; gap: 3%; padding-block: 24px; color: var(--muted) }
+.rows a:hover,.rows a:focus-visible,.rows li:target { background: #8c422e0b; box-shadow: 12px 0 #8c422e0b,-12px 0 #8c422e0b }
+.rows a:hover h3 { color: var(--accent) }
+.rows h3 { color: var(--ink); font-size: clamp(1.05rem,1.45vw,1.36rem); font-weight: 600; letter-spacing: -.025em; line-height: 1.35 }
+.projects a { grid-template-columns: 29% 1fr auto }
+.destination,.papers a::after { color: var(--accent); font-size: .88rem; font-weight: 600 }
+.destination::after,.papers a::after { content: '↗'; font-size: 1.13rem; margin-left: 9px }
+#work { padding-bottom: 18px }
+.records { gap: 26px }
+.papers a { grid-template-columns: 19% 1fr auto; align-items: start }
+.pub { color: var(--accent); letter-spacing: .08em; font-size: .71rem; padding-top: 3px }
+.pub time { display: block; font-size: .96rem; font-weight: 600; margin-bottom: 7px; color: var(--ink) }
+.papers h3 { font: normal clamp(1.25rem,1.72vw,1.6rem)/1.29 var(--display); letter-spacing: -.015em }
+.papers p { margin-top: 9px; font-size: .92rem }
+#rail-paper { scroll-margin-top: 90px }
+.email { display: inline-block; font-size: clamp(1.15rem,2.4vw,2rem); margin-block: 20px 50px; letter-spacing: -.025em }
+.email .icon { display: inline; vertical-align: middle; color: var(--accent) }
+.end { padding-top: 24px; border-top: 1px solid var(--rule) }
+
+@media (prefers-reduced-motion:no-preference) {
+  .rail a::after { transition: width .18s ease-out }
+  .rail span,.rows a,.primary { transition: opacity .16s,background-color .16s,border-color .16s }
+  .destination::after,.papers a::after { display: inline-block; transition: transform .18s }
+  .projects a:hover .destination::after,.papers a:hover::after { transform: translate(2px,-2px) }
+}
+@media (max-width: 1470px) and (min-width: 961px) {
+  .wrap { margin-left: max(5.2%, (100% - 1190px) / 2 - 30px); width: min(1190px,84%,94.8% - 132px) }
+  .rail { right: 1.25vw }
+  .rail span { font-size: .69rem }
+  .timeline li { grid-template-columns: 1fr; gap: 4px }
+}
+@media (max-width: 960px), (max-height: 430px) {
+  .rail,.main-links { display: none }
+  :root { --gutter: 5.5vw }
+  .enhanced .mast { position: sticky; top: 0 }
+  html.enhanced { scroll-padding-top: 68px }
+  .bar { min-height: 64px; gap: 20px }
+  .brand { margin-right: auto }
+  .brand svg { width: 43px }
+  .menu { display: block }
+  .menu summary { display: flex; align-items: center; min-height: 44px; gap: 10px; font-size: .9rem; font-weight: 600 }
+  .menu summary::-webkit-details-marker { display: none }
+  .menu nav { position: absolute; top: 100%; right: 0; left: 0; background: var(--night); padding: 8px var(--gutter) 18px; max-height: calc(100dvh - 64px); overflow: auto; border-bottom: 1px solid var(--rule); box-shadow: 0 12px 20px #0002 }
+  .menu nav a { display: flex; align-items: center; min-height: 44px; border-top: 1px solid var(--rule); padding: 0 6px }
+  .menu [aria-current] { color: var(--accent) }
+  html:not(.enhanced) .bar { flex-wrap: wrap; padding-block: 8px; gap: 6px }
+  html:not(.enhanced) .menu { width: 100% }
+  html:not(.enhanced) .menu nav { position: static; max-height: none; padding: 0; box-shadow: none }
+  .contact-link { min-height: 40px; padding-inline: 12px; font-size: .88rem }
+  .timeline li { grid-template-columns: 1fr; gap: 4px }
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  h1 { font-size: 7.2vw }
+  .lead { font-size: 1.06rem }
+  .profiles { column-gap: 15px; font-size: .82rem }
+  .split { grid-template-columns: 40% 55% }
+  .projects a { grid-template-columns: 25% 1fr auto }
+  .projects h3 { overflow-wrap: anywhere }
+}
+@media (max-width: 760px) {
+  .split,.timeline,.projects a,.papers a { grid-template-columns: 1fr }
+  .hero { padding-block: 42px 28px; gap: 24px }
+  h1 { font-size: clamp(3rem,15.3vw,6.3rem) }
+  .roles { font-size: .64rem; gap: 9px; margin-bottom: 16px }
+  .lead { line-height: 1.55; margin: 20px 0 23px; font-size: 1.08rem }
+  .actions { gap: 22px  }
+  .actions a { font-size: .88rem }
+  .actions .primary { min-height: 46px; gap: 12px; padding: 0 16px }
+  .profiles { font-size: .82rem; column-gap: 15px }
+  .hero .profiles { margin-top: 12px }
+  .split { gap: 18px }
+  #story h2 { max-width: 19ch; font-size: clamp(2.25rem,9vw,3rem) }
+  .label { margin-bottom: 14px }
+  .note h2 { font-size: clamp(1.95rem,8.75vw,2.75rem) }
+  h2 { font-size: clamp(2.35rem,10vw,3.35rem) }
+  .heading { display: grid; gap: 13px; margin-bottom: 22px; justify-content: stretch }
+  .timeline { gap: 30px }
+  .timeline li { padding-block: 15px }
+  .filters { justify-content: space-between; gap: 8px }
+  .filters button { font-size: .92rem; padding-inline: 5px }
+  .rows a { gap: 10px; padding-block: 21px; font-size: .96rem }
+  .projects h3 { font-size: 1.22rem }
+  .papers a { position: relative }
+  .papers a::after { position: absolute; top: 14px; right: 0 }
+  .pub { display: flex; gap: 12px; align-items: baseline; padding: 0 24px 0 0 }
+  .pub time { font-size: .84rem; margin-bottom: 0 }
+  .papers p { font-size: .88rem }
+  .email { margin-bottom: 30px }
+  .end { gap: 10px }
+}
+@media (max-width: 359px) {
+  .bar { gap: 12px }
+  .contact-link { border: 0; padding: 0 }
+  .actions { gap: 14px }
+  .actions .primary { padding-inline: 12px }
+  .profiles { column-gap: 11px; font-size: .77rem }
+  .roles { gap: 6px; letter-spacing: .12em }
+  .filters button { font-size: .84rem }
+}
+
+/* Keep the grid in one coordinate system, including across colour changes. */
+body { position: relative; isolation: isolate; --pitch: 46px }
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background-image: linear-gradient(90deg, #d6ceff 1px, transparent 1px),
+                    linear-gradient(#d6ceff 1px, transparent 1px);
+  background-size: var(--pitch) var(--pitch);
+  background-position: center;
+  mix-blend-mode: difference;
+  opacity: .074;
+mask-image: radial-gradient(ellipse 62% 66% at 50% 50%, #000 4%, #000c 42%, #0004 75%, transparent 100%);
+}
+.mast { background: transparent }
+#intro, #story, .paper .wrap, .lavender .wrap, footer .wrap {
+  position: relative;
+  z-index: 3;
+}
+.patent { margin-top: 30px; border-left: 1px solid var(--accent); padding-left: 19px; font-size: .92rem; color: var(--muted) }
+.patent summary { color: var(--accent); font-weight: 600; padding-block: 9px }
+.patent p { max-width: 42ch; margin-top: 5px }
+.patent strong { color: var(--paper); font-weight: 600 }
+@media (max-width: 960px), (max-height: 430px) {
+  .mast { background: var(--night) }
+}
+@media (max-width: 760px) {
+  body { --pitch: 34px }
+  .hero { gap: 12px; padding-block: 34px 25px }
+  .patent { margin-top: 16px; padding-left: 14px }
+}
+  </style>
+</head>
+<body id="top">
+<a class="skip" href="#intro">Skip to content</a>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19M4 13l8 8 8-8"/></symbol>
+</svg>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Jihad Karaki, back to top">
+      <svg viewBox="0 0 60 34" width="54" height="32" fill="none" aria-hidden="true">
+        <path stroke="currentColor" stroke-width="5.5" d="M4 20a8 8 0 0 0 16 0V3m10 0v27m21-27L31 18m6-4 13 16"/>
+        <circle cx="56" cy="27.5" r="3.3" fill="var(--accent)"/>
+      </svg>
+    </a>
+    <nav aria-label="Main" class="main-links">
+      <a href="#story">Story</a>
+      <a href="#background">Background</a>
+      <a href="#work">Work</a>
+      <a href="#research">Research</a>
+    </nav>
+    <a href="#contact" class="contact-link">Get in touch <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+    <details class="menu">
+      <summary><span>Sections</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></summary>
+      <nav aria-label="Page sections">
+        <a href="#intro">Introduction</a>
+        <a href="#story">Story</a>
+        <a href="#hub">MetaEngineers Hub</a>
+        <a href="#tara">Tara</a>
+        <a href="#tesseract">TESSERACT</a>
+        <a href="#background">Background</a>
+        <a href="#work">Selected work</a>
+        <a href="#research">Research</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<nav class="rail" aria-label="Page sections">
+  <a href="#intro"><span>Intro</span></a>
+  <a href="#story"><span>Story</span></a>
+  <a href="#hub"><span>Hub</span></a>
+  <a href="#tara"><span>Tara</span></a>
+  <a href="#tesseract"><span>TESSERACT</span></a>
+  <a href="#background"><span>Background</span></a>
+  <a href="#work"><span>Work</span></a>
+  <a href="#research"><span>Research</span></a>
+  <a href="#contact"><span>Contact</span></a>
+</nav>
+<main>
+  <section id="intro" tabindex="-1" aria-labelledby="name">
+    <div class="wrap hero">
+      <div class="hero-copy">
+        <p class="label roles">Engineer <b>/</b> Researcher <b>/</b> Builder</p>
+        <h1 id="name">Jihad <em>Karaki</em><span>.</span></h1>
+        <p class="lead">I’m a mechanical engineer fascinated by how systems change over time and what those changes can tell us about the future. I work in diagnostics, predictive and condition-based maintenance, and applied AI.</p>
+        <div class="actions">
+          <a class="primary" href="#work">Selected work <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+        </div>
+        <nav class="profiles" aria-label="Professional profiles">
+          <a href="https://github.com/karakijihad">GitHub</a>
+          <a href="https://www.linkedin.com/in/jihadkaraki/">LinkedIn</a>
+          <a href="https://scholar.google.com/citations?user=NYAi4hIAAAAJ">Google Scholar</a>
+          <a href="https://orcid.org/0000-0003-2037-5427">ORCID</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+  <section id="story" class="wrap split" aria-labelledby="story-title">
+    <div>
+      <p class="label"><span>01</span> My story</p>
+      <h2 id="story-title">What can a train tell us <em>about the track?</em></h2>
+      <div class="patent">
+        <strong>Railway Wheel Wear Monitoring System</strong>
+        <p>Inventor and lead developer</p>
+        <details>
+          <summary>Italian patent application · November 2025</summary>
+          <p>Politecnico di Milano and ATM Milan filed application No. 102025000030238.</p>
+        </details>
+      </div>
+    </div>
+    <div class="story-copy">
+      <p>At Politecnico di Milano, I studied how vibrations from the metro travel into nearby buildings. I also used measurements from trains in service to study how ripples grow on the rails.</p>
+      <p>At Azienda Trasporti Milanesi, I built onboard and wayside diagnostic systems for predictive and condition-based maintenance. They helped our teams plan repairs earlier and reduce vibrations on Milan’s metro.</p>
+      <p>I wanted to take ideas of my own just as far, from the first question to a system people could use.</p>
+      <a class="inline" href="#rail-paper">Read the rail corrugation study <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+    </div>
+  </section>
+  <div class="paper">
+    <section class="wrap split note" id="hub" aria-labelledby="hub-title">
+      <div>
+        <p class="label"><span>02</span> Independent R&amp;D</p>
+        <h2 id="hub-title">MetaEngineers Hub</h2>
+      </div>
+      <div>
+        <p>That’s why I founded MetaEngineers Hub, my company for independent research and development. It gives me room to follow a question, try a few approaches and build a product when the idea holds up.</p>
+      </div>
+    </section>
+    <section class="wrap split note" id="tara" aria-labelledby="tara-title">
+      <span id="profile" class="sr" aria-hidden="true"></span>
+      <div>
+        <p class="label"><span>03</span> AI collaborator</p>
+        <h2 id="tara-title">Tara</h2>
+      </div>
+      <div>
+        <p>In 2026, I built my own AI agent, Tara. We work together on research, writing, code and testing. I decide what to pursue and what to share.</p>
+        <a class="inline" href="https://github.com/tara-assistant/workshop-public">Visit Tara’s repository <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+    </section>
+    <section class="wrap split note" id="tesseract" aria-labelledby="tesseract-title">
+      <div>
+        <p class="label"><span>04</span> In development</p>
+        <h2 id="tesseract-title">TESSERACT</h2>
+      </div>
+      <div>
+        <p>To keep working with Tara and other AI agents across longer projects, I built TESSERACT. It’s the system I’m developing and testing now.</p>
+        <a class="inline" href="https://tesseract.metaengineershub.com/">Visit TESSERACT <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+    </section>
+  </div>
+  <section id="background" class="lavender" aria-labelledby="background-title">
+    <div class="wrap block">
+      <p class="label"><span>05</span> Background</p>
+      <div class="heading">
+        <h2 id="background-title">Experience <em>&amp; education</em></h2>
+      </div>
+      <div class="timeline">
+        <div>
+          <h3>Experience</h3>
+          <ul>
+            <li><span>Independent</span><div><h4>MetaEngineers Hub</h4>Founder, independent R&amp;D</div></li>
+            <li><span>2022–2026</span><div><h4>Azienda Trasporti Milanesi</h4>Diagnostics Manager
+              <details><summary>Earlier roles</summary>Condition Monitoring Specialist and Lead Developer, and Predictive Maintenance Engineer. I worked on railway diagnostics and condition-based maintenance.</details>
+            </div></li>
+            <li><span>2020–2022</span><div><h4>Politecnico di Milano</h4>Research engineer in vibration, signal processing and anomaly detection</div></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Education</h3>
+          <ul>
+            <li><span>2026</span><div><h4>PhD in Mechanical Engineering</h4>Sustainable Mobility, Politecnico di Milano</div></li>
+            <li><span>2020</span><div><h4>MSc in Mechanical Engineering</h4>Mechanical System Dynamics, Politecnico di Milano</div></li>
+            <li><span>2018</span><div><h4>BEng in Mechanical Engineering</h4>American University of Beirut</div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="paper">
+    <section class="wrap block" id="work" aria-labelledby="work-title">
+      <span id="projects" class="sr" aria-hidden="true"></span>
+      <span id="selected-work" class="sr" aria-hidden="true"></span>
+      <p class="label"><span>06</span> Projects</p>
+      <div class="heading">
+        <h2 id="work-title">Selected <em>work</em></h2>
+        <div class="filters" role="group" aria-label="Filter work by category" hidden>
+          <button type="button" aria-pressed="true" data-filter="all">All</button>
+          <button type="button" aria-pressed="false" data-filter="product">Products</button>
+          <button type="button" aria-pressed="false" data-filter="tool">Tools</button>
+          <button type="button" aria-pressed="false" data-filter="experiment">Experiments</button>
+          <button type="button" aria-pressed="false" data-filter="company">Company</button>
+        </div>
+      </div>
+      <p class="sr" role="status" id="results"></p>
+      <ul class="projects rows">
+        <li data-kind="product"><a href="https://docs.prolifter.app/">
+          <h3>ProLifter</h3><span>A platform for managing strength sports competitions.</span><span class="destination">Documentation</span>
+        </a></li>
+        <li data-kind="product"><a href="https://metaversedocs.metaengineershub.com/">
+          <h3>MetaEngineers Metaverse</h3><span>A 3D space for technical and educational experiences, including experiments with text commands.</span><span class="destination">Documentation</span>
+        </a></li>
+        <li data-kind="tool"><a href="/trip-planner/">
+          <h3>Trip Planner</h3><span>A browser tool for planning and sharing multi-day itineraries.</span><span class="destination">Open tool</span>
+        </a></li>
+        <li data-kind="tool"><a href="https://github.com/karakijihad/trio-cc">
+          <h3>trio-cc</h3><span>A Claude Code plugin that runs parallel reviews with Codex and checks findings against the source.</span><span class="destination">Source code</span>
+        </a></li>
+        <li data-kind="tool"><a href="https://github.com/karakijihad/my-claude-setup">
+          <h3>my-claude-setup</h3><span>My Claude Code setup, including policies, skills and hooks for development.</span><span class="destination">Source code</span>
+        </a></li>
+        <li data-kind="tool"><a href="https://github.com/karakijihad/tesseract-benchmark">
+          <h3>tesseract-benchmark</h3><span>A framework for comparing agent systems on the same tasks. The evaluation and methodology are still in development.</span><span class="destination">Source code</span>
+        </a></li>
+        <li data-kind="company"><a href="https://docs.metaengineershub.com/">
+          <h3>MetaEngineers Hub</h3><span>My early plans for the company and its approach to independent R&amp;D.</span><span class="destination">Company notes</span>
+        </a></li>
+        <li data-kind="experiment"><a href="/camera-lens/">
+          <h3>Lens Lab</h3><span>An interactive 3D camera lens and illustrative ray tracer.</span><span class="destination">Open demo</span>
+        </a></li>
+        <li data-kind="experiment"><a href="/humanoid-simulation/">
+          <h3>Humanoid walk and turn</h3><span>A replay of recorded humanoid walking and turning simulations.</span><span class="destination">Open replay</span>
+        </a></li>
+        <li data-kind="experiment"><a href="/photon-foundry/">
+          <h3>Photon Foundry</h3><span>An illustrative calculator for a speculative photon-sail concept.</span><span class="destination">Open demo</span>
+        </a></li>
+        <li data-kind="experiment"><a href="/mars-roundtrip/">
+          <h3>Earth to Mars</h3><span>An interactive first-order model of a round trip between planets.</span><span class="destination">Open demo</span>
+        </a></li>
+        <li data-kind="experiment"><a href="/solar-explore/">
+          <h3>Solar Explorer</h3><span>A 3D exploration of the Solar System and surrounding space.</span><span class="destination">Open demo</span>
+        </a></li>
+        <li data-kind="experiment"><a href="/signalos-demo/">
+          <h3>SignalOS</h3><span>A revenue diagnostics interface with fictional data.</span><span class="destination">Open demo</span>
+        </a></li>
+        <li data-kind="experiment"><a href="/field-atlas-prototype/">
+          <h3>Field Atlas prototype</h3><span>A map for exploring synthetic asset and vibration readings.</span><span class="destination">Open demo</span>
+        </a></li>
+        <li data-kind="experiment"><a href="/neon-breaker/">
+          <h3>Neon Breaker</h3><span>A browser brick-breaker game.</span><span class="destination">Play game</span>
+        </a></li>
+        <li data-kind="experiment"><a href="/voxel-city/">
+          <h3>Voxel City</h3><span>A procedural floating city that grows through five eras.</span><span class="destination">Play game</span>
+        </a></li>
+        <li data-kind="experiment"><a href="https://github.com/tara-assistant/workshop-public/tree/main/demos/sig-fft-generator">
+          <h3>Signal FFT generator</h3><span>A local Python signal generator and frequency-domain viewer.</span><span class="destination">Source code</span>
+        </a></li>
+      </ul>
+    </section>
+    <section class="wrap block" id="research" aria-labelledby="research-title">
+      <p class="label"><span>07</span> Research</p>
+      <div class="heading">
+        <h2 id="research-title">Papers <em>&amp; thesis</em></h2>
+        <div class="records">
+          <a class="inline" href="https://scholar.google.com/citations?user=NYAi4hIAAAAJ">Google Scholar <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="inline" href="https://orcid.org/0000-0003-2037-5427">ORCID <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </div>
+      <ol class="papers rows">
+        <li><a href="https://doi.org/10.5194/egusphere-2026-145">
+          <div class="pub"><time>2026</time> EGUsphere preprint</div>
+          <div><h3>Tropical forest responses to climate extremes: an analysis using an individual-based demographic vegetation model</h3>
+          <p>Mazen Nakad, Mahmoud Mbarak, Jihad Karaki and co-authors.</p></div>
+        </a></li>
+        <li><a href="https://doi.org/10.14733/cadaps.2024.522-535">
+          <div class="pub"><time>2024</time> Journal article</div>
+          <div><h3>Enhancing Inclusive Education for Young Students with Special Needs through Mixed Reality: Exploring the Potential of CNC Milling Machine Application</h3>
+          <p>Aruanno, Carruba, Mondellini, Paz, Ferrise, Karaki and Covarrubias. Computer-Aided Design and Applications, 21(3), 522–535. Online in 2023, 2024 issue.</p></div>
+        </a></li>
+        <li id="rail-paper"><a href="https://doi.org/10.3390/app13063773">
+          <div class="pub"><time>2023</time> Journal article</div>
+          <div><h3>A Methodology for Continuous Monitoring of Rail Corrugation on Subway Lines Based on Axlebox Acceleration Measurements</h3>
+          <p>Faccini, Karaki, Di Gialleonardo, Somaschini, Bocciolone and Collina. Applied Sciences, 13(6), 3773.</p></div>
+        </a></li>
+        <li><a href="https://doi.org/10.1007/978-3-031-07305-2_17">
+          <div class="pub"><time>2022</time> Proceedings chapter</div>
+          <div><h3>Continuous Monitoring of Rail Corrugation Growth Using an In-Service Vehicle</h3>
+          <p>Karaki, Faccini, Di Gialleonardo, Somaschini, Bocciolone and Collina. Advances in Dynamics of Vehicles on Roads and Tracks II. IAVSD 2021, published in 2022.</p></div>
+        </a></li>
+        <li><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=NYAi4hIAAAAJ&amp;citation_for_view=NYAi4hIAAAAJ:u5HHmVD_uO8C">
+          <div class="pub"><time>2019</time> Master’s thesis</div>
+          <div><h3>A transfer function to analyze and predict vibration propagation to neighboring buildings from underground metro lines</h3>
+          <p>Jihad Karaki. Politecnico di Milano.</p></div>
+        </a></li>
+        <li><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=NYAi4hIAAAAJ&amp;citation_for_view=NYAi4hIAAAAJ:d1gkVwhDpl0C">
+          <div class="pub"><time>2018</time> Conference paper</div>
+          <div><h3>Crowd load prediction on pedestrian bridges using fiber Bragg grating sensors</h3>
+          <p>Hassoun, Karaki, Mustapha and Kassir. Life-Cycle Analysis and Assessment in Civil Engineering, IALCCE 2018.</p></div>
+        </a></li>
+      </ol>
+    </section>
+  </div>
+</main>
+<footer id="contact">
+  <div class="wrap block">
+    <p class="label"><span>08</span> Contact</p>
+    <h2>Get in <em>touch.</em></h2>
+    <a class="email" href="mailto:jihadkaraki@metaengineershub.com">Contact me <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+    <div class="end">
+      <nav aria-label="More from Jihad" class="profiles">
+        <a href="https://blog.metaengineershub.com/">Blog</a>
+        <a href="https://github.com/karakijihad">GitHub</a>
+        <a href="https://www.linkedin.com/in/jihadkaraki/">LinkedIn</a>
+        <a href="https://orcid.org/0000-0003-2037-5427">ORCID</a>
+        <a href="https://scholar.google.com/citations?user=NYAi4hIAAAAJ">Google Scholar</a>
+      </nav>
+      <a class="inline" href="#top">Back to top <svg class="icon reverse" aria-hidden="true"><use href="#down"/></svg></a>
+    </div>
+  </div>
+</footer>
+<script>
+(() => {
+  const menu = document.querySelector('.menu');
+  const summary = menu.querySelector('summary');
+  const links = Array.from(document.querySelectorAll('.rail a'));
+  const mobile = Array.from(menu.querySelectorAll('a'));
+  const sections = links.map(a => document.querySelector(a.hash));
+  const root = document.documentElement;
+  root.classList.add('enhanced');
+
+  function closeMenu() {
+    menu.open = false;
+  }
+  menu.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      closeMenu();
+      summary.focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!summary.contains(event.target)) closeMenu();
+  });
+  document.addEventListener('focusin', event => {
+    if (!menu.contains(event.target)) closeMenu();
+  });
+
+  let pending = false;
+  let previous = -1;
+  function updateGuide() {
+    pending = false;
+    const rects = sections.map(el => el.getBoundingClientRect());
+    const marker = Math.min(innerHeight * .3, 125);
+    let active = 0;
+    rects.forEach(({top}, i) => { if (top <= marker) active = i; });
+    if (innerHeight + scrollY >= root.scrollHeight - 2) active = sections.length - 1;
+    const ticks = links.map(a => a.getBoundingClientRect().top + a.offsetHeight / 2);
+    links.forEach((a,i) => {
+      a.classList.toggle('light',ticks[i] >= rects[2].top && ticks[i] < rects[8].top);
+      a.classList.toggle('tinted',ticks[i] >= rects[5].top && ticks[i] < rects[5].bottom);
+      if (active !== previous) {
+        for (const link of [a,mobile[i]]) {
+          if (i === active) link.setAttribute('aria-current','location');
+          else link.removeAttribute('aria-current');
+        }
+      }
+    });
+    previous = active;
+  }
+  function queue() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(updateGuide);
+  }
+  window.addEventListener('scroll',queue,{passive:true});
+  window.addEventListener('resize',queue);
+  window.addEventListener('pageshow',queue);
+  if ('ResizeObserver' in window) new ResizeObserver(queue).observe(document.body);
+
+  const filters = document.querySelector('.filters');
+  const buttons = filters.querySelectorAll('button');
+  const rows = document.querySelectorAll('.projects li');
+  const results = document.querySelector('#results');
+  buttons.forEach(button => button.addEventListener('click',() => {
+    const kind = button.dataset.filter;
+    let count = 0;
+    rows.forEach(row => {
+      row.hidden = kind !== 'all' && kind !== row.dataset.kind;
+      if (!row.hidden) count++;
+    });
+    buttons.forEach(b => b.setAttribute('aria-pressed',String(b === button)));
+    results.textContent = count + (count === 1 ? ' project shown' : ' projects shown');
+    queue();
+  }));
+  filters.hidden = false;
+  updateGuide();
+})();
+</script>
+</body>
+</html>
