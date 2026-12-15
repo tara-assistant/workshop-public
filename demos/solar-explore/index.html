@@ -28,8 +28,8 @@
   #list button.moon{ padding-left:22px; font-size:12px; color:#b6c4e6; }
   #listToggle{ position:fixed; left:22px; top:66px; z-index:3; font:inherit; font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--dim); background:none; border:0; cursor:pointer; padding:2px 0; }
   #listToggle:hover{ color:#fff; }
-  #info{ position:fixed; right:20px; top:20px; width:300px; padding:16px 18px 14px; transition:opacity .4s, transform .4s; }
-  #info.hide{ opacity:0; transform:translateY(-8px); pointer-events:none; }
+  #info{ position:fixed; right:20px; top:20px; width:300px; padding:16px 18px 14px; transition:opacity .32s ease, transform .32s cubic-bezier(.2,.7,.2,1); }
+  #info.hide{ opacity:0; transform:translateY(-12px); pointer-events:none; }
   #info .type{ font-size:10px; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; }
   #info h2{ margin:5px 0 8px; font-weight:300; font-size:28px; letter-spacing:.04em; }
   #info p{ margin:0 0 12px; font-size:12.5px; line-height:1.5; color:#c4d0ee; }
@@ -61,7 +61,45 @@
   #err{ position:fixed; left:20px; right:20px; top:20px; color:#ff9a9a; font:12px/1.5 monospace; white-space:pre-wrap; z-index:60; }
   body.nohud #list,body.nohud #info,body.nohud #timebar,body.nohud #toggles,body.nohud #readout,body.nohud #brand,body.nohud #listToggle,body.nohud #hint{ opacity:0; pointer-events:none; }
   ::-webkit-scrollbar{ width:6px; } ::-webkit-scrollbar-thumb{ background:rgba(150,180,255,.25); border-radius:3px; }
-  @media (max-width:900px){ #info{ width:230px; } #speed{ width:110px; } #list{ display:none; } #listToggle{ display:none; } }
+  @media (max-width:900px){ #info{ width:min(230px,calc(100vw - 30px)); } #speed{ width:min(110px,30vw); } #list{ display:block; } #listToggle{ display:block; } }
+  @media (max-width:760px){
+    #brand{ left:14px; top:12px; }
+    #brand b{ font-size:13px; letter-spacing:.4em; }
+    #brand span{ font-size:8px; letter-spacing:.14em; }
+    #listToggle{ left:14px; top:56px; z-index:6; min-height:38px; }
+    #list{ left:10px; top:96px; z-index:5; width:min(220px,calc(100vw - 20px)); max-height:calc(100dvh - 230px); }
+    #list button{ min-height:38px; padding-block:7px; }
+    #list.closed{ transform:translateX(calc(-100% - 16px)); }
+    #info{ left:12px; right:12px; top:92px; width:auto; max-height:30dvh; overflow:auto; padding:12px 14px; }
+    #info.hide{ transform:translateY(18px); }
+    #info .type{ font-size:9px; }
+    #info h2{ margin:3px 0 5px; font-size:20px; }
+    #info p{ margin-bottom:8px; font-size:11px; }
+    #info dl{ gap:4px 8px; }
+    #info dt{ font-size:8px; }
+    #info dd{ font-size:11px; }
+    #info .dist{ margin-top:8px; padding-top:7px; font-size:10px; }
+    #timebar{ left:10px; right:10px; bottom:calc(10px + env(safe-area-inset-bottom)); transform:none; width:auto; justify-content:center; flex-wrap:wrap; gap:7px 9px; padding:8px 10px; border-radius:11px; }
+    #timebar button{ min-width:42px; min-height:40px; padding:8px 9px; }
+    #speed{ flex:1 1 100px; width:auto; min-width:90px; height:36px; }
+    #speedLabel{ min-width:78px; font-size:11px; }
+    #timebar .sep{ display:none; }
+    #dateLabel{ flex:0 0 100%; width:100%; min-width:0; text-align:center; font-size:10px; }
+    #toggles{ left:10px; right:10px; bottom:calc(94px + env(safe-area-inset-bottom)); justify-content:center; gap:6px; }
+    #toggles button{ min-height:40px; padding:8px 10px; font-size:11px; }
+    #hint{ display:block; bottom:calc(145px + env(safe-area-inset-bottom)); width:calc(100% - 24px); white-space:normal; font-size:9px; letter-spacing:.05em; }
+    #readout{ display:none; }
+    #skip{ right:12px; top:56px; bottom:auto; padding:10px 12px; }
+    #caption{ bottom:28%; padding-inline:16px; }
+    #capTitle{ font-size:clamp(20px,7vw,32px); letter-spacing:.2em; padding-left:.2em; }
+    #capSub{ font-size:9px; letter-spacing:.1em; line-height:1.6; padding-inline:16px; }
+  }
+  @media (max-height:620px) and (max-width:760px){
+    #info{ max-height:24dvh; }
+    #toggles{ bottom:calc(82px + env(safe-area-inset-bottom)); }
+    #readout{ bottom:calc(145px + env(safe-area-inset-bottom)); }
+  }
+  @media (prefers-reduced-motion:reduce){ #info{ transition:none; } }
 </style>
 <script type="importmap">
 { "imports": {
@@ -75,7 +113,7 @@
 <div id="labels"></div>
 
 <div id="brand"><b>COSMOS</b><span>Galaxy &amp; Solar System Explorer</span></div>
-<button id="listToggle">&#9776; Bodies</button>
+<button id="listToggle" type="button" aria-controls="list" aria-expanded="false" aria-label="Toggle body list">&#9776; Bodies</button>
 <div id="list" class="glass"></div>
 
 <div id="info" class="glass hide">
@@ -93,9 +131,9 @@
 <div id="readout"></div>
 
 <div id="timebar" class="glass">
-  <button id="btnRev" title="Reverse time">&#9664;&#9664;</button>
-  <button id="btnPause" title="Pause / play (Space)">&#10074;&#10074;</button>
-  <input id="speed" type="range" min="0" max="1000" value="480" title="Time speed">
+  <button id="btnRev" title="Reverse time" aria-label="Reverse time">&#9664;&#9664;</button>
+  <button id="btnPause" title="Pause / play (Space)" aria-label="Pause or play simulation">&#10074;&#10074;</button>
+  <input id="speed" type="range" min="0" max="1000" value="480" title="Time speed" aria-label="Simulation speed">
   <span id="speedLabel"></span>
   <span class="sep"></span>
   <span id="dateLabel"></span>

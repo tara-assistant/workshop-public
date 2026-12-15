@@ -12,7 +12,7 @@ const safePath = value => typeof value === 'string' && value.split('/').every(pa
   !/^(?:node_modules|staging|credentials?|secrets?)(?:\.|$)/i.test(part));
 const extensions = new Set(['.html', '.css', '.js', '.mjs', '.json', '.csv', '.svg', '.txt', '.webmanifest', '.png', '.jpg', '.jpeg', '.gif', '.webp', '.ico', '.woff', '.woff2']);
 const sourceCategories = new Set(['tools', 'demos', 'games']);
-export const fixedPublicFiles = ['index.html', 'tara/index.html', 'assets/tara-avatar.jpg', 'assets/ui-manifest.json'];
+export const fixedPublicFiles = ['index.html', 'favicon.svg', 'tara/index.html', 'assets/tara-avatar.jpg', 'assets/ui-manifest.json'];
 // Shared presentation assets. Each ships under a content-hashed name so a consumer can pin it.
 export const sharedUiSources = ['app-hub.css', 'app-hub-nav.css', 'app-cards.css', 'app-cards.mjs'];
 const requiredProjectKeys = ['slug', 'title', 'description', 'privacy', 'status', 'sourceRoot', 'files'];

@@ -6,6 +6,7 @@ Public source for Jihad's portfolio, Tara's work, demos, games and tools. Each p
 - `demos/`: interactive explainers and prototypes.
 - `games/`: browser games.
 - `tools/trip-planner/`: the existing Trip Planner.
+- `tools/gesture-control-poc/`: source-only experimental Windows webcam gesture-control POC; not part of the static portfolio build.
 
 ## Build and checks
 
