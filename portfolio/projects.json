@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "projects": [
+    {
+      "slug": "trip-planner",
+      "title": "Trip Planner",
+      "description": "Plan and share a multi-day itinerary.",
+      "privacy": "Trips stay in the browser; map and related requests go to public providers.",
+      "status": "Live",
+      "sourceRoot": "tools/trip-planner",
+      "files": [
+        "index.html",
+        "favicon.svg",
+        "css/tokens.css",
+        "css/app.css",
+        "js/app.js",
+        "js/bases.mjs",
+        "js/geo.js",
+        "js/gpx.js",
+        "js/live.mjs",
+        "js/mapview.js",
+        "js/photos.mjs",
+        "js/providers.mjs",
+        "js/store.js",
+        "js/util.js",
+        "schema/trip.schema.json",
+        "schema/validate.mjs",
+        "samples/sardegna.json",
+        "samples/portugal-6-day-demo.json"
+      ]
+    },
+    {
+      "slug": "photon-foundry",
+      "title": "Photon Foundry",
+      "description": "An illustrative photon-sail concept calculator.",
+      "privacy": "Runs in the browser.",
+      "status": "Live",
+      "sourceRoot": "demos/photon-foundry",
+      "files": [
+        "index.html"
+      ]
+    },
+    {
+      "slug": "mars-roundtrip",
+      "title": "Earth to Mars round trip",
+      "description": "An illustrative first-order orbital visualization.",
+      "privacy": "Loads Three.js from a CDN.",
+      "status": "Live",
+      "sourceRoot": "demos/mars-roundtrip",
+      "files": [
+        "index.html"
+      ]
+    },
+    {
+      "slug": "solar-explore",
+      "title": "Solar Explorer",
+      "description": "An interactive space visualization.",
+      "privacy": "Loads Three.js from a CDN.",
+      "status": "Live",
+      "sourceRoot": "demos/solar-explore",
+      "files": [
+        "index.html",
+        "js/glsl.js",
+        "js/data.js",
+        "js/bodies.js",
+        "js/galaxy.js",
+        "js/post.js",
+        "js/main.js"
+      ]
+    },
+    {
+      "slug": "signalos-demo",
+      "title": "SignalOS",
+      "description": "A fictional revenue diagnostics interface.",
+      "privacy": "The login and data are simulated.",
+      "status": "Live",
+      "sourceRoot": "demos/signalos-demo",
+      "files": [
+        "index.html"
+      ]
+    },
+    {
+      "slug": "neon-breaker",
+      "title": "Neon Breaker",
+      "description": "A browser brick-breaker game.",
+      "privacy": "Runs in the browser.",
+      "status": "Live",
+      "sourceRoot": "games/neon-breaker",
+      "files": [
+        "index.html"
+      ]
+    },
+    {
+      "slug": "voxel-city",
+      "title": "Voxel City",
+      "description": "A procedural floating city-building game.",
+      "privacy": "Runs in the browser without remote assets.",
+      "status": "Live",
+      "sourceRoot": "games/voxel-city",
+      "files": [
+        "index.html",
+        "styles.css",
+        "src/city-model.mjs",
+        "src/main.js",
+        "vendor/three/build/three.module.js",
+        "vendor/three/build/three.core.js",
+        "vendor/three/examples/jsm/controls/OrbitControls.js",
+        "vendor/three/examples/jsm/geometries/RoundedBoxGeometry.js",
+        "vendor/three/LICENSE.txt"
+      ]
+    },
+    {
+      "slug": "camera-lens",
+      "title": "Lens Lab",
+      "description": "An illustrative interactive camera lens and ray tracer.",
+      "privacy": "Runs in the browser.",
+      "status": "Live",
+      "sourceRoot": "demos/camera-lens",
+      "files": [
+        "index.html",
+        "styles.css",
+        "fonts/inter-latin-400-normal.woff2",
+        "fonts/inter-latin-600-normal.woff2",
+        "fonts/licenses/Inter-OFL.txt",
+        "fonts/licenses/SpaceGrotesk-OFL.txt",
+        "fonts/space-grotesk-latin-500-normal.woff2",
+        "fonts/space-grotesk-latin-700-normal.woff2",
+        "js/labels.js",
+        "js/lensmesh.js",
+        "js/main.js",
+        "js/rays.js",
+        "js/spot.js",
+        "src/model.mjs",
+        "src/optics.mjs",
+        "src/prescriptions.mjs",
+        "vendor/three/LICENSE.txt",
+        "vendor/three/addons/controls/OrbitControls.js",
+        "vendor/three/addons/environments/RoomEnvironment.js",
+        "vendor/three/addons/lines/Line2.js",
+        "vendor/three/addons/lines/LineGeometry.js",
+        "vendor/three/addons/lines/LineMaterial.js",
+        "vendor/three/addons/lines/LineSegments2.js",
+        "vendor/three/addons/lines/LineSegmentsGeometry.js",
+        "vendor/three/three.core.js",
+        "vendor/three/three.module.js"
+      ]
+    },
+    {
+      "slug": "humanoid-simulation",
+      "title": "Humanoid walk and turn",
+      "description": "A replay of recorded humanoid walking and turning simulations.",
+      "privacy": "Recorded sample data; runs in the browser.",
+      "status": "Live",
+      "sourceRoot": "demos/humanoid-simulation",
+      "files": [
+        "index.html",
+        "app.js",
+        "evidence/model_geoms.json",
+        "evidence/nominal.csv",
+        "evidence/nominal.frames.json",
+        "evidence/nominal_cut.csv",
+        "evidence/nominal_cut.frames.json",
+        "evidence/var1.csv",
+        "evidence/var1.frames.json",
+        "evidence/var2.csv",
+        "evidence/var2.frames.json",
+        "evidence/var3.csv",
+        "evidence/var3.frames.json",
+        "evidence/verification.json",
+        "vendor/three/LICENSE.txt",
+        "vendor/three/addons/controls/OrbitControls.js",
+        "vendor/three/addons/environments/RoomEnvironment.js",
+        "vendor/three/addons/lines/Line2.js",
+        "vendor/three/addons/lines/LineGeometry.js",
+        "vendor/three/addons/lines/LineMaterial.js",
+        "vendor/three/addons/lines/LineSegments2.js",
+        "vendor/three/addons/lines/LineSegmentsGeometry.js",
+        "vendor/three/three.core.js",
+        "vendor/three/three.module.js"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "voxel-city",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A deterministic voxel city that builds itself, then opens into a 3D city-building sandbox.",
+  "scripts": {
+    "dev": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}

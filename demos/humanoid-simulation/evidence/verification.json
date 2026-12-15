@@ -1,0 +1,560 @@
+{
+ "all_pass": true,
+ "n_checks": 91,
+ "n_pass": 91,
+ "checks": [
+  {
+   "name": "model: free-floating root joint",
+   "pass": true,
+   "detail": "joint 0 type=0 body=pelvis"
+  },
+  {
+   "name": "model: no equality constraints (no weld, connect, joint coupling)",
+   "pass": true,
+   "detail": "neq=0"
+  },
+  {
+   "name": "model: no mocap bodies",
+   "pass": true,
+   "detail": "nmocap=0"
+  },
+  {
+   "name": "model: no tendons, flexcomps, or user plugins that could carry the body",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "model: gravity is Earth gravity",
+   "pass": true,
+   "detail": "[ 0.    0.   -9.81]"
+  },
+  {
+   "name": "model: every actuator is a joint torque actuator with a force limit",
+   "pass": true,
+   "detail": "nu=18, limits 40 to 300 N*m"
+  },
+  {
+   "name": "model: no actuator acts on the root (6-DoF free joint has none)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "model: humanoid mass is plausible",
+   "pass": true,
+   "detail": "64.8 kg"
+  },
+  {
+   "name": "model: stature (body length unit) is 1.73 m",
+   "pass": true,
+   "detail": "1.730 m"
+  },
+  {
+   "name": "model: timestep 2 ms",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "source: simulation never writes xfrc_applied / qfrc_applied on the real data",
+   "pass": true,
+   "detail": "controller's only qfrc_applied is on its private kinematics copy (self.ik.d)"
+  },
+  {
+   "name": "source: controller writes no qpos/qvel/mocap on the real data",
+   "pass": true,
+   "detail": "controller returns ctrl only"
+  },
+  {
+   "name": "source: the real state is written once, before the stepping loop (initial condition)",
+   "pass": true,
+   "detail": "1 qpos write(s), at offsets [4524], loop at 6157"
+  },
+  {
+   "name": "source: only mj_step advances the real state",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "source: no reset or teleport call (mj_resetData / keyframe) anywhere",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "source: the scenario has no scripted body motion (kinematic animation of the base)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "nominal: log is 100 Hz and complete",
+   "pass": true,
+   "detail": "1960 rows, dt=0.0100"
+  },
+  {
+   "name": "nominal: base pose is continuous and consistent with its velocity (no teleport)",
+   "pass": true,
+   "detail": "max step 8.1 mm/10 ms, max |dx - v dt| 0.45 mm"
+  },
+  {
+   "name": "nominal: base orientation is continuous",
+   "pass": true,
+   "detail": "max change 0.64 deg / 10 ms"
+  },
+  {
+   "name": "nominal: resets column is zero, no mocap bodies, no external force applied",
+   "pass": true,
+   "detail": "resets=0 mocap=0 xfrc=0.0"
+  },
+  {
+   "name": "nominal: actuation stays on for the whole run",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "nominal: no fall (pelvis height, tilt)",
+   "pass": true,
+   "detail": "min pelvis z 0.855 m, max tilt 2.9 deg"
+  },
+  {
+   "name": "nominal: only the feet touch the floor",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "nominal: no flight phase (never more than 30 ms without a loaded foot)",
+   "pass": true,
+   "detail": "longest unloaded stretch 1 sample(s) = 10 ms"
+  },
+  {
+   "name": "nominal: foot contacts alternate: about 16 stances per foot (30 steps + start and end)",
+   "pass": true,
+   "detail": "stances L=16 R=16, single-support share 0.59"
+  },
+  {
+   "name": "nominal: ground reaction carries the body weight (mean sum of foot normal forces vs mg)",
+   "pass": true,
+   "detail": "642 N vs mg 636 N"
+  },
+  {
+   "name": "nominal: first walk covers at least 2 body lengths (3.46 m)",
+   "pass": true,
+   "detail": "pelvis displacement 4.05 m = 2.34 body lengths, t 0.9 to 9.2 s"
+  },
+  {
+   "name": "nominal: heading changes by 90 deg within 15 deg",
+   "pass": true,
+   "detail": "pelvis yaw -5.1 -> 87.4 = 92.5 deg"
+  },
+  {
+   "name": "nominal: direction of travel turns by 90 deg within 15 deg",
+   "pass": true,
+   "detail": "bearing -2.0 -> 86.2 deg"
+  },
+  {
+   "name": "nominal: second walk covers at least 1 body length (1.73 m) after the turn",
+   "pass": true,
+   "detail": "pelvis displacement 2.13 m = 1.23 body lengths, t 12.5 to 16.8 s"
+  },
+  {
+   "name": "nominal: actuator effort logged for every actuator and non-zero",
+   "pass": true,
+   "detail": "18 actuators, peak 220 N*m, mean sum |tau| 282 N*m"
+  },
+  {
+   "name": "nominal: torque stays inside the actuator limits",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "var1: log is 100 Hz and complete",
+   "pass": true,
+   "detail": "1960 rows, dt=0.0100"
+  },
+  {
+   "name": "var1: base pose is continuous and consistent with its velocity (no teleport)",
+   "pass": true,
+   "detail": "max step 8.2 mm/10 ms, max |dx - v dt| 0.42 mm"
+  },
+  {
+   "name": "var1: base orientation is continuous",
+   "pass": true,
+   "detail": "max change 0.63 deg / 10 ms"
+  },
+  {
+   "name": "var1: resets column is zero, no mocap bodies, no external force applied",
+   "pass": true,
+   "detail": "resets=0 mocap=0 xfrc=0.0"
+  },
+  {
+   "name": "var1: actuation stays on for the whole run",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "var1: no fall (pelvis height, tilt)",
+   "pass": true,
+   "detail": "min pelvis z 0.855 m, max tilt 2.9 deg"
+  },
+  {
+   "name": "var1: only the feet touch the floor",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "var1: no flight phase (never more than 30 ms without a loaded foot)",
+   "pass": true,
+   "detail": "longest unloaded stretch 1 sample(s) = 10 ms"
+  },
+  {
+   "name": "var1: foot contacts alternate: about 16 stances per foot (30 steps + start and end)",
+   "pass": true,
+   "detail": "stances L=16 R=16, single-support share 0.60"
+  },
+  {
+   "name": "var1: ground reaction carries the body weight (mean sum of foot normal forces vs mg)",
+   "pass": true,
+   "detail": "641 N vs mg 636 N"
+  },
+  {
+   "name": "var1: first walk covers at least 2 body lengths (3.46 m)",
+   "pass": true,
+   "detail": "pelvis displacement 4.06 m = 2.35 body lengths, t 0.9 to 9.2 s"
+  },
+  {
+   "name": "var1: heading changes by 90 deg within 15 deg",
+   "pass": true,
+   "detail": "pelvis yaw -2.7 -> 89.5 = 92.2 deg"
+  },
+  {
+   "name": "var1: direction of travel turns by 90 deg within 15 deg",
+   "pass": true,
+   "detail": "bearing 0.3 -> 88.4 deg"
+  },
+  {
+   "name": "var1: second walk covers at least 1 body length (1.73 m) after the turn",
+   "pass": true,
+   "detail": "pelvis displacement 2.14 m = 1.24 body lengths, t 12.5 to 16.8 s"
+  },
+  {
+   "name": "var1: actuator effort logged for every actuator and non-zero",
+   "pass": true,
+   "detail": "18 actuators, peak 220 N*m, mean sum |tau| 281 N*m"
+  },
+  {
+   "name": "var1: torque stays inside the actuator limits",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "var1: initial state differs from nominal",
+   "pass": true,
+   "detail": "d(x,y,z)=(10.0,-8.0,4.0) mm, d(yaw)=2.0 deg"
+  },
+  {
+   "name": "var2: log is 100 Hz and complete",
+   "pass": true,
+   "detail": "1960 rows, dt=0.0100"
+  },
+  {
+   "name": "var2: base pose is continuous and consistent with its velocity (no teleport)",
+   "pass": true,
+   "detail": "max step 8.1 mm/10 ms, max |dx - v dt| 0.47 mm"
+  },
+  {
+   "name": "var2: base orientation is continuous",
+   "pass": true,
+   "detail": "max change 0.67 deg / 10 ms"
+  },
+  {
+   "name": "var2: resets column is zero, no mocap bodies, no external force applied",
+   "pass": true,
+   "detail": "resets=0 mocap=0 xfrc=0.0"
+  },
+  {
+   "name": "var2: actuation stays on for the whole run",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "var2: no fall (pelvis height, tilt)",
+   "pass": true,
+   "detail": "min pelvis z 0.855 m, max tilt 2.8 deg"
+  },
+  {
+   "name": "var2: only the feet touch the floor",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "var2: no flight phase (never more than 30 ms without a loaded foot)",
+   "pass": true,
+   "detail": "longest unloaded stretch 1 sample(s) = 10 ms"
+  },
+  {
+   "name": "var2: foot contacts alternate: about 16 stances per foot (30 steps + start and end)",
+   "pass": true,
+   "detail": "stances L=16 R=16, single-support share 0.59"
+  },
+  {
+   "name": "var2: ground reaction carries the body weight (mean sum of foot normal forces vs mg)",
+   "pass": true,
+   "detail": "640 N vs mg 636 N"
+  },
+  {
+   "name": "var2: first walk covers at least 2 body lengths (3.46 m)",
+   "pass": true,
+   "detail": "pelvis displacement 4.05 m = 2.34 body lengths, t 0.9 to 9.2 s"
+  },
+  {
+   "name": "var2: heading changes by 90 deg within 15 deg",
+   "pass": true,
+   "detail": "pelvis yaw -7.5 -> 84.5 = 92.0 deg"
+  },
+  {
+   "name": "var2: direction of travel turns by 90 deg within 15 deg",
+   "pass": true,
+   "detail": "bearing -4.5 -> 83.6 deg"
+  },
+  {
+   "name": "var2: second walk covers at least 1 body length (1.73 m) after the turn",
+   "pass": true,
+   "detail": "pelvis displacement 2.13 m = 1.23 body lengths, t 12.5 to 16.8 s"
+  },
+  {
+   "name": "var2: actuator effort logged for every actuator and non-zero",
+   "pass": true,
+   "detail": "18 actuators, peak 220 N*m, mean sum |tau| 283 N*m"
+  },
+  {
+   "name": "var2: torque stays inside the actuator limits",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "var2: initial state differs from nominal",
+   "pass": true,
+   "detail": "d(x,y,z)=(-12.0,10.0,-2.0) mm, d(yaw)=-2.5 deg"
+  },
+  {
+   "name": "var3: log is 100 Hz and complete",
+   "pass": true,
+   "detail": "1960 rows, dt=0.0100"
+  },
+  {
+   "name": "var3: base pose is continuous and consistent with its velocity (no teleport)",
+   "pass": true,
+   "detail": "max step 8.1 mm/10 ms, max |dx - v dt| 0.37 mm"
+  },
+  {
+   "name": "var3: base orientation is continuous",
+   "pass": true,
+   "detail": "max change 0.64 deg / 10 ms"
+  },
+  {
+   "name": "var3: resets column is zero, no mocap bodies, no external force applied",
+   "pass": true,
+   "detail": "resets=0 mocap=0 xfrc=0.0"
+  },
+  {
+   "name": "var3: actuation stays on for the whole run",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "var3: no fall (pelvis height, tilt)",
+   "pass": true,
+   "detail": "min pelvis z 0.855 m, max tilt 3.0 deg"
+  },
+  {
+   "name": "var3: only the feet touch the floor",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "var3: no flight phase (never more than 30 ms without a loaded foot)",
+   "pass": true,
+   "detail": "longest unloaded stretch 1 sample(s) = 10 ms"
+  },
+  {
+   "name": "var3: foot contacts alternate: about 16 stances per foot (30 steps + start and end)",
+   "pass": true,
+   "detail": "stances L=16 R=16, single-support share 0.60"
+  },
+  {
+   "name": "var3: ground reaction carries the body weight (mean sum of foot normal forces vs mg)",
+   "pass": true,
+   "detail": "643 N vs mg 636 N"
+  },
+  {
+   "name": "var3: first walk covers at least 2 body lengths (3.46 m)",
+   "pass": true,
+   "detail": "pelvis displacement 4.05 m = 2.34 body lengths, t 0.9 to 9.2 s"
+  },
+  {
+   "name": "var3: heading changes by 90 deg within 15 deg",
+   "pass": true,
+   "detail": "pelvis yaw -2.7 -> 89.9 = 92.7 deg"
+  },
+  {
+   "name": "var3: direction of travel turns by 90 deg within 15 deg",
+   "pass": true,
+   "detail": "bearing 0.1 -> 88.9 deg"
+  },
+  {
+   "name": "var3: second walk covers at least 1 body length (1.73 m) after the turn",
+   "pass": true,
+   "detail": "pelvis displacement 2.13 m = 1.23 body lengths, t 12.5 to 16.8 s"
+  },
+  {
+   "name": "var3: actuator effort logged for every actuator and non-zero",
+   "pass": true,
+   "detail": "18 actuators, peak 220 N*m, mean sum |tau| 283 N*m"
+  },
+  {
+   "name": "var3: torque stays inside the actuator limits",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "var3: initial state differs from nominal",
+   "pass": true,
+   "detail": "d(x,y,z)=(6.0,12.0,6.0) mm, d(yaw)=1.5 deg"
+  },
+  {
+   "name": "cut: the run contains an actuation-off interval",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "cut: actuation is cut mid-stride (a swing foot in the air, walking phase)",
+   "pass": true,
+   "detail": "t_cut = 3.93 s; last loaded sample before the cut: N_left=582 N, N_right=0 N"
+  },
+  {
+   "name": "cut: every actuator force is exactly zero after the cut",
+   "pass": true,
+   "detail": "max |tau| after cut = 0.00e+00 N*m"
+  },
+  {
+   "name": "cut: actuation never comes back on",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "cut: the body collapses once actuation is removed (gait was driven, not passive)",
+   "pass": true,
+   "detail": "pelvis below 0.5 m at t = 4.212"
+  },
+  {
+   "name": "cut: the same time window of the actuated run stays upright",
+   "pass": true,
+   "detail": "min pelvis z 0.856 m"
+  },
+  {
+   "name": "cut: before the cut the run is identical to the nominal run (deterministic physics)",
+   "pass": true,
+   "detail": "max deviation 0.00e+00 m"
+  },
+  {
+   "name": "resim: re-running the nominal scenario from scratch reproduces the logged trajectory",
+   "pass": true,
+   "detail": "max position difference 0.00e+00 m over 1960 samples"
+  }
+ ],
+ "runs": {
+  "nominal": {
+   "label": "nominal",
+   "walk1_m": 4.04878039112348,
+   "walk2_m": 2.132523438414912,
+   "turn_deg": 92.48127799999997,
+   "bearing": [
+    -1.966874473470751,
+    86.23313671809606
+   ],
+   "peak_tau": 220.0,
+   "touchdowns": [
+    16,
+    16
+   ],
+   "min_z": 0.85508,
+   "max_tilt": 2.8801,
+   "start": [
+    -0.072694,
+    2.7857e-07,
+    0.85997,
+    7.2417e-07
+   ]
+  },
+  "var1": {
+   "label": "var1",
+   "walk1_m": 4.059507337993737,
+   "walk2_m": 2.1421226659787718,
+   "turn_deg": 92.20066199999997,
+   "bearing": [
+    0.2964512247966352,
+    88.42171571446598
+   ],
+   "peak_tau": 220.0,
+   "touchdowns": [
+    16,
+    16
+   ],
+   "min_z": 0.85467,
+   "max_tilt": 2.9242,
+   "start": [
+    -0.062689,
+    -0.0079915,
+    0.86398,
+    2.0001
+   ]
+  },
+  "var2": {
+   "label": "var2",
+   "walk1_m": 4.0540952165321675,
+   "walk2_m": 2.134758668538437,
+   "turn_deg": 92.03391399999998,
+   "bearing": [
+    -4.526543961681008,
+    83.55568558093076
+   ],
+   "peak_tau": 220.0,
+   "touchdowns": [
+    16,
+    16
+   ],
+   "min_z": 0.85491,
+   "max_tilt": 2.8084,
+   "start": [
+    -0.084694,
+    0.0099819,
+    0.85799,
+    -2.5003
+   ]
+  },
+  "var3": {
+   "label": "var3",
+   "walk1_m": 4.0539057740803495,
+   "walk2_m": 2.1323876103795016,
+   "turn_deg": 92.666874,
+   "bearing": [
+    0.10474324815328649,
+    88.86604117528404
+   ],
+   "peak_tau": 220.0,
+   "touchdowns": [
+    16,
+    16
+   ],
+   "min_z": 0.85497,
+   "max_tilt": 3.0474,
+   "start": [
+    -0.066712,
+    0.011982,
+    0.86597,
+    1.4973
+   ]
+  },
+  "cut": {
+   "t_cut": 3.932,
+   "t_fall": 4.212
+  }
+ }
+}

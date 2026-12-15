@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Lens lab: inside a camera lens</title>
+<meta name="description" content="Interactive 3D camera lens with a real sequential ray tracer. Illustrative design, not a calibrated simulator.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230b0e14' stroke='%23f2b54a' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%236fd3ff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23f2b54a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl" aria-label="3D camera lens, drag to orbit, scroll to zoom" role="img"></canvas>
+  <svg id="leaders" aria-hidden="true"></svg>
+  <div id="labels"></div>
+</div>
+
+<header id="title">
+  <div class="brand"><span class="logo" aria-hidden="true"></span><div><h1>Lens lab</h1><p id="lensName">Illustrative Gauss 50 mm f/2.8</p></div></div>
+  <button id="modelChip" class="chip" type="button" aria-controls="tab-model">Schematic model, not a calibrated simulator</button>
+  <button id="spotsBtn" class="chip spots-btn" type="button" aria-controls="hud" aria-expanded="false">Sensor view</button>
+</header>
+
+<section id="info" class="card hidden" aria-live="polite">
+  <button id="infoClose" class="x" type="button" aria-label="Close">&times;</button>
+  <h2 id="infoTitle"></h2>
+  <p id="infoText"></p>
+  <div id="tourNav" class="tour-nav hidden">
+    <button id="tourPrev" type="button">Back</button>
+    <span id="tourStep"></span>
+    <button id="tourNext" type="button" class="primary">Next</button>
+  </div>
+</section>
+
+<section id="hud" class="card" aria-label="Sensor view and readouts">
+  <div class="hud-head"><h2>Sensor view</h2><span id="hudHint">same ray tracer · 90 % circle, red+green+blue</span></div>
+  <div class="sensorview">
+  <div class="spots">
+    <figure><canvas id="spotAxis" width="300" height="300"></canvas><figcaption>On-axis point <b id="rmsAxis"></b></figcaption></figure>
+    <figure><canvas id="spotEdge" width="300" height="300"></canvas><figcaption>Off-axis point <b id="rmsEdge"></b></figcaption></figure>
+  </div>
+  <p id="focusNote" class="note"></p>
+  </div>
+  <dl class="readouts">
+    <div><dt>Focal length</dt><dd id="roF"></dd></div>
+    <div><dt>f-number</dt><dd id="roN"></dd></div>
+    <div><dt>Entrance pupil</dt><dd id="roE"></dd></div>
+    <div><dt>Field of view</dt><dd id="roV"></dd></div>
+    <div><dt>Focused at</dt><dd id="roFocus"></dd></div>
+    <div><dt>Blur (green)</dt><dd id="roBlur"></dd></div>
+  </dl>
+</section>
+
+<aside id="panel" aria-label="Controls">
+  <div id="sheetHandle" role="button" tabindex="0" aria-label="Expand or collapse controls"><span></span></div>
+  <nav id="tabs" role="tablist">
+    <button role="tab" data-tab="view" class="on">View</button>
+    <button role="tab" data-tab="light">Aperture</button>
+    <button role="tab" data-tab="focus">Focus</button>
+    <button role="tab" data-tab="model">Model</button>
+  </nav>
+  <div id="panelBody">
+    <section id="tab-view" data-tab="view" class="sec">
+      <h3>Lens</h3>
+      <div class="seg" id="lensSeg" role="group" aria-label="Focal length">
+        <button data-lens="wide">35 mm</button><button data-lens="normal" class="on">50 mm</button><button data-lens="tele">85 mm</button>
+      </div>
+      <h3>Explode <output id="explodeOut">0%</output></h3>
+      <input id="explode" type="range" min="0" max="100" value="0" aria-label="Explode">
+      <div class="toggles">
+        <label><input id="cut" type="checkbox" checked><span>Cutaway</span></label>
+        <label><input id="rays" type="checkbox" checked><span>Rays</span></label>
+        <label><input id="labelsToggle" type="checkbox" checked><span>Labels</span></label>
+      </div>
+      <div class="row"><button id="tourBtn" class="primary wide" type="button">Guided tour</button></div>
+    </section>
+    <section id="tab-light" data-tab="light" class="sec">
+      <h3>Aperture <output id="nOut">f/2.8</output></h3>
+      <div class="seg stops" id="stopSeg" role="group" aria-label="f-number"></div>
+      <p class="hint">Closing the iris narrows the cone of light: less spherical aberration, darker image, more depth of field.</p>
+      <div class="presets">
+        <button data-preset="wideopen" type="button">Wide open</button>
+        <button data-preset="stopped" type="button">Stopped down</button>
+      </div>
+    </section>
+    <section id="tab-focus" data-tab="focus" class="sec">
+      <h3>Subject distance <output id="subjOut">2.0 m</output></h3>
+      <input id="subject" type="range" min="0" max="100" value="40" aria-label="Subject distance">
+      <h3>Focus distance <output id="focusOut">2.0 m</output></h3>
+      <input id="focus" type="range" min="0" max="100" value="40" aria-label="Focus distance">
+      <div class="presets">
+        <button id="af" type="button">Autofocus on subject</button>
+        <button data-preset="near" type="button">Focus near</button>
+        <button data-preset="far" type="button">Focus far</button>
+      </div>
+      <p class="hint">Move the focus slider away from the subject distance: the rays no longer meet on the sensor and the blur circle grows.</p>
+    </section>
+    <section id="tab-model" data-tab="model" class="sec">
+      <h3>Model and limits</h3>
+      <ul class="limits">
+        <li><b>Illustrative design.</b> The six-element Gauss-type prescription was optimised in this project. It is not any manufacturer's lens.</li>
+        <li><b>Geometric optics only.</b> Sequential ray trace, vector Snell's law, simple Cauchy dispersion (colours separate). No diffraction, coatings, flare, ghosts or polarisation.</li>
+        <li><b>Not calibrated.</b> Glass nd/Vd are catalogue-style round numbers. Wide and tele are the same design scaled, not separate designs.</li>
+        <li><b>Visual, not to scale.</b> Subject distance is real in the trace; the drawn rays start near the lens. Exploded rays are bridged by straight lines.</li>
+      </ul>
+    </section>
+  </div>
+</aside>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

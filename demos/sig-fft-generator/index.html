@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal FFT renderer</title>
+<style>
+:root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: #0b1020; color: #e8edf8; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; min-height: 100vh; background: radial-gradient(circle at 90% 0%, #1b2e58 0, #0b1020 42%); }
+.shell { max-width: 1060px; margin: 0 auto; }
+header { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 18px; }
+h1 { margin: 0; font-size: 25px; letter-spacing: -0.03em; }
+.sub { margin: 5px 0 0; color: #91a1c4; font-size: 13px; }
+.badge { color: #7ee4c2; border: 1px solid #246a61; background: #12312f; padding: 7px 10px; border-radius: 999px; font: 700 11px ui-monospace, monospace; white-space: nowrap; }
+.panel { background: rgba(19, 29, 53, .86); border: 1px solid #29395f; border-radius: 16px; padding: 16px; box-shadow: 0 15px 45px rgba(0,0,0,.18); }
+.controls { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 11px; align-items: end; }
+label { display: grid; gap: 6px; color: #aab9d6; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+input { width: 100%; border: 1px solid #3a4c78; border-radius: 9px; padding: 10px 9px; background: #0e172d; color: #f2f6ff; font: 14px ui-monospace, monospace; outline: none; }
+input:focus { border-color: #65a9ff; box-shadow: 0 0 0 3px rgba(101,169,255,.15); }
+.toggle { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 2px; color: #c3d0e8; font-size: 12px; text-transform: none; letter-spacing: 0; }
+.toggle input { width: 17px; height: 17px; accent-color: #56d6b1; }
+.actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; align-items: center; }
+button { cursor: pointer; border: 1px solid #3b5589; border-radius: 9px; padding: 10px 15px; color: #edf4ff; background: #1c3159; font-weight: 750; }
+button:hover { background: #284778; }
+button.primary { border-color: #3eb99d; color: #061713; background: #61dfbd; }
+button.primary:hover { background: #82edcf; }
+button:disabled { cursor: wait; opacity: .6; }
+.status { margin-left: auto; color: #90a5cd; font: 12px ui-monospace, monospace; }
+.status.error { color: #ff9b9b; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+.stat { padding: 11px 13px; border-radius: 10px; background: #101a32; border: 1px solid #26385e; }
+.stat small { display: block; color: #8396bb; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+.stat strong { display: block; margin-top: 5px; color: #f4f8ff; font: 700 16px ui-monospace, monospace; }
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.chart { min-width: 0; }
+.chart h2 { margin: 0 0 7px; font-size: 13px; color: #c8d5ed; }
+canvas { display: block; width: 100%; height: 290px; border-radius: 10px; background: #0b1429; border: 1px solid #24375e; }
+.note { margin: 12px 2px 0; color: #8193b8; font-size: 11px; line-height: 1.45; }
+@media (max-width: 760px) { body { padding: 14px; } header { align-items: start; flex-direction: column; } .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); } .charts { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, 1fr); } .status { width: 100%; margin-left: 0; } }
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div><h1>Signal FFT renderer</h1><p class="sub">Frontend controls connected to the Python signal and FFT functions.</p></div><div class="badge">PYTHON API</div></header>
+<section class="panel">
+<div class="controls">
+<label>Amplitude<input id="amplitude" type="number" min="0.001" step="any" value="1"></label>
+<label>Length (s)<input id="length" type="number" min="0.001" step="any" value="1"></label>
+<label>Sampling fs (Hz)<input id="fs" type="number" min="2" step="any" value="1000"></label>
+<label>Sine freq (Hz)<input id="frequency" type="number" min="0.001" step="any" value="12"></label>
+<label>Noise σ<input id="noise" type="number" min="0" step="any" value="0"></label>
+</div>
+<div class="actions">
+<label class="toggle"><input id="noise_enabled" type="checkbox"> Add random noise</label>
+<label style="max-width:170px">Seed (optional)<input id="seed" type="number" step="1" placeholder="random"></label>
+<button class="primary" id="generate">Generate signal</button>
+<button id="reset">Reset</button>
+<div class="status" id="status">Connecting to Python...</div>
+</div>
+<div class="stats">
+<div class="stat"><small>Samples</small><strong id="sampleStat">0</strong></div>
+<div class="stat"><small>Duration</small><strong id="durationStat">0.000 s</strong></div>
+<div class="stat"><small>Peak frequency</small><strong id="peakStat">0.00 Hz</strong></div>
+<div class="stat"><small>RMS</small><strong id="rmsStat">0.000</strong></div>
+</div>
+<div class="charts">
+<div class="chart"><h2>Time domain</h2><canvas id="timePlot"></canvas></div>
+<div class="chart"><h2>Frequency domain</h2><canvas id="freqPlot"></canvas></div>
+</div>
+<p class="note">The browser sends the controls to <code>POST /api/analyze</code>. The Python endpoint calls <code>sig_fft.generate_signal</code> and <code>sig_fft.calculate_fft</code>, then returns the arrays for these plots.</p>
+</section>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const defaults = { amplitude: 1, length: 1, fs: 1000, frequency: 12, noise: 0, noise_enabled: false, seed: "" };
+  let current = null;
+
+  function valuesFromForm() {
+    return {
+      amplitude: Number($("amplitude").value),
+      length: Number($("length").value),
+      fs: Number($("fs").value),
+      frequency: Number($("frequency").value),
+      noise: Number($("noise").value),
+      noise_enabled: $("noise_enabled").checked,
+      seed: $("seed").value.trim()
+    };
+  }
+
+  function setStatus(text, error = false) {
+    $("status").textContent = text;
+    $("status").className = error ? "status error" : "status";
+  }
+
+  function nice(value) {
+    if (value === 0) return "0";
+    const places = Math.max(0, 2 - Math.floor(Math.log10(Math.abs(value))));
+    return value.toFixed(Math.min(3, places));
+  }
+
+  function draw(canvas, x, y, options) {
+    const ctx = canvas.getContext("2d");
+    const rect = canvas.getBoundingClientRect();
+    const width = Math.max(320, rect.width);
+    const height = Math.max(220, rect.height);
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    const pad = { left: 49, right: 14, top: 17, bottom: 36 };
+    const plotW = width - pad.left - pad.right;
+    const plotH = height - pad.top - pad.bottom;
+    const xMax = options.xMax;
+    const yMax = options.yMax;
+    const xToPx = value => pad.left + value / xMax * plotW;
+    const yToPx = value => pad.top + (yMax - value) / (2 * yMax) * plotH;
+    ctx.font = "10px ui-monospace, monospace";
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = "#203256";
+    ctx.fillStyle = "#8396bb";
+    for (let i = 0; i <= 4; i++) {
+      const yValue = yMax - 2 * yMax * i / 4;
+      const py = yToPx(yValue);
+      ctx.beginPath(); ctx.moveTo(pad.left, py); ctx.lineTo(width - pad.right, py); ctx.stroke();
+      ctx.fillText(nice(yValue), 5, py + 3);
+    }
+    for (let i = 0; i <= 5; i++) {
+      const xValue = xMax * i / 5;
+      const px = xToPx(xValue);
+      ctx.beginPath(); ctx.moveTo(px, pad.top); ctx.lineTo(px, height - pad.bottom); ctx.stroke();
+      ctx.fillText(nice(xValue), px - 11, height - 13);
+    }
+    ctx.strokeStyle = options.color;
+    ctx.lineWidth = 1.7;
+    ctx.beginPath();
+    const stride = Math.max(1, Math.ceil(x.length / 1800));
+    for (let i = 0; i < x.length; i += stride) {
+      const px = xToPx(x[i]);
+      const py = yToPx(y[i]);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.fillStyle = "#8193b8";
+    ctx.fillText(options.xLabel, width - 60, height - 13);
+    ctx.fillText(options.yLabel, 7, 13);
+  }
+
+  function render(result) {
+    current = result;
+    $("sampleStat").textContent = result.sample_count.toLocaleString();
+    $("durationStat").textContent = `${result.duration.toFixed(3)} s`;
+    $("peakStat").textContent = `${result.peak_frequency.toFixed(2)} Hz`;
+    $("rmsStat").textContent = result.rms.toFixed(3);
+    const parameters = result.parameters;
+    draw($("timePlot"), result.time, result.signal, {
+      xMax: result.time[result.time.length - 1] || parameters.length,
+      yMax: Math.max(parameters.amplitude + parameters.noise * 3, 0.1),
+      color: "#62d9bd", xLabel: "s", yLabel: "amp"
+    });
+    const maxMagnitude = Math.max(...result.magnitude.slice(0, Math.min(result.magnitude.length, 20000)));
+    draw($("freqPlot"), result.frequencies, result.magnitude, {
+      xMax: parameters.fs / 2, yMax: Math.max(maxMagnitude * 1.12, 0.1),
+      color: "#72a9ff", xLabel: "Hz", yLabel: "amp"
+    });
+  }
+
+  async function generate() {
+    const button = $("generate");
+    button.disabled = true;
+    setStatus("Calling Python...");
+    try {
+      const response = await fetch("/api/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(valuesFromForm())
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || `HTTP ${response.status}`);
+      render(result);
+      setStatus(`Python returned ${result.sample_count.toLocaleString()} samples`);
+    } catch (error) {
+      setStatus(`Backend error: ${error.message}`, true);
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  function reset() {
+    for (const [id, value] of Object.entries(defaults)) {
+      const element = $(id);
+      if (element.type === "checkbox") element.checked = value;
+      else element.value = value;
+    }
+    generate();
+  }
+
+  $("generate").addEventListener("click", generate);
+  $("reset").addEventListener("click", reset);
+  $("noise_enabled").addEventListener("change", generate);
+  window.addEventListener("resize", () => { if (current) render(current); });
+  generate();
+})();
+</script>
+</body>
+</html>
