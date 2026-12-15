@@ -12,10 +12,10 @@ const catalog = JSON.parse(await readFile(resolve(projectDir, 'projects.json'), 
 
 test('catalog has the exact reviewed source roots and content allowlist', () => {
   const files = [...validatePublicCatalog(catalog, repositoryRoot, projectDir)];
-  assert.equal(files.length, 94);
+  assert.equal(files.length, 92);
   assert.deepEqual(catalog.projects.map(item => item.sourceRoot), [
     'tools/trip-planner', 'demos/photon-foundry', 'demos/mars-roundtrip',
-    'demos/solar-explore', 'demos/signalos-demo', 'demos/field-atlas-prototype', 'games/neon-breaker', 'games/voxel-city',
+    'demos/solar-explore', 'demos/signalos-demo', 'games/neon-breaker', 'games/voxel-city',
     'demos/camera-lens', 'demos/humanoid-simulation'
   ]);
   assert(!files.some(file => /private|projects\.json/.test(file)));
@@ -73,5 +73,5 @@ test('portfolio links to the reviewed project routes and has no private CV', asy
   assert.match(html, /id="tara"/);
   assert.match(html, /https:\/\/github\.com\/tara-assistant\/workshop-public/);
   for (const { slug } of catalog.projects) assert(html.includes(`href="/${slug}/"`), `Missing ${slug} link`);
-  assert.doesNotMatch(html, /portfolio-draft-assets|Jihad_Karaki_CV|noindex|nofollow|telegram/i);
+  assert.doesNotMatch(html, /portfolio-draft-assets|Jihad_Karaki_CV|noindex|nofollow|telegram|field-atlas-prototype|Field Atlas/i);
 });

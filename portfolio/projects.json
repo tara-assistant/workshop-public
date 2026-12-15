@@ -80,18 +80,6 @@
       ]
     },
     {
-      "slug": "field-atlas-prototype",
-      "title": "Field Atlas prototype",
-      "description": "A synthetic asset inspection map prototype.",
-      "privacy": "The map uses Leaflet and third-party tiles; marks stay in the browser.",
-      "status": "Live",
-      "sourceRoot": "demos/field-atlas-prototype",
-      "files": [
-        "index.html",
-        "app.js"
-      ]
-    },
-    {
       "slug": "neon-breaker",
       "title": "Neon Breaker",
       "description": "A browser brick-breaker game.",
