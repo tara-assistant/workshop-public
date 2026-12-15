@@ -11,6 +11,10 @@ const smooth = (x, a, b) => { const t = clamp((x - a) / (b - a), 0, 1); return t
 const easeIO = u => u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
 const easeIOd = u => u < 0.5 ? 12 * u * u : 12 * Math.pow(1 - u, 2);
 const Y = new V3(0, 1, 0);
+function syncStatsVisibility(){
+  const hidden = document.body.classList.contains('stats-off') || $('info').classList.contains('hide');
+  $('info').setAttribute('aria-hidden', String(hidden));
+}
 
 /* ---------------- renderer ---------------- */
 const canvas = $('gl');
@@ -102,7 +106,7 @@ const CAPS = [
 ];
 function startIntro(){
   S.mode = 'intro'; S.intro = { t: 0, w: null }; S.warp = null;
-  $('skip').classList.add('show'); $('info').classList.add('hide'); $('hint').style.opacity = 0;
+  $('skip').classList.add('show'); $('info').classList.add('hide'); syncStatsVisibility(); $('hint').style.opacity = 0;
   $('list').classList.add('closed');
   $('listToggle').setAttribute('aria-expanded', 'false');
 }
@@ -350,6 +354,13 @@ $('speed').oninput = e => setSpeedSlider(+e.target.value);
 function toggleOrbits(){ S.orbitsOn = !S.orbitsOn; solar.orbitGroup.visible = S.orbitsOn; $('btnOrbits').classList.toggle('on', S.orbitsOn); }
 function toggleLabels(){ S.labelsOn = !S.labelsOn; $('labels').style.display = S.labelsOn ? '' : 'none'; $('btnLabels').classList.toggle('on', S.labelsOn); }
 $('btnOrbits').onclick = toggleOrbits; $('btnLabels').onclick = toggleLabels;
+$('btnStats').onclick = () => {
+  const visible = $('btnStats').getAttribute('aria-pressed') !== 'true';
+  $('btnStats').setAttribute('aria-pressed', String(visible));
+  $('btnStats').classList.toggle('on', visible);
+  document.body.classList.toggle('stats-off', !visible);
+  syncStatsVisibility();
+};
 $('btnReplay').onclick = () => startIntro();
 function skipIntro(){ if (S.mode !== 'intro') return; const dirF = new V3(Math.cos(INTRO.fp) * Math.sin(INTRO.fy), Math.sin(INTRO.fp), Math.cos(INTRO.fp) * Math.cos(INTRO.fy)); startWarp(sun, { dir: dirF, dist: INTRO.fd, dur: 3.2 }); }
 $('skip').onclick = skipIntro;
@@ -357,7 +368,7 @@ setSpeedSlider(361);
 $('listToggle').onclick = () => {
   const closed = $('list').classList.toggle('closed');
   $('listToggle').setAttribute('aria-expanded', String(!closed));
-  if (!closed && window.matchMedia('(max-width: 900px)').matches) $('info').classList.add('hide');
+  if (!closed && window.matchMedia('(max-width: 900px)').matches){ $('info').classList.add('hide'); syncStatsVisibility(); }
 };
 
 let hintTimer = 0;
@@ -437,15 +448,15 @@ function subject(sunDist){
 }
 function updateInfo(sunDist){
   const s = S.mode === 'intro' ? null : subject(sunDist); const info = $('info');
-  if (window.matchMedia('(max-width: 900px)').matches && !$('list').classList.contains('closed')) { info.classList.add('hide'); return; }
-  if (!s){ info.classList.add('hide'); shownId = null; return; }
+  if (window.matchMedia('(max-width: 900px)').matches && !$('list').classList.contains('closed')) { info.classList.add('hide'); syncStatsVisibility(); return; }
+  if (!s){ info.classList.add('hide'); shownId = null; syncStatsVisibility(); return; }
   if (shownId !== s.id){
     shownId = s.id; const d = s.def || s;
     $('infoType').textContent = d.type || ''; $('infoName').textContent = s.name; $('infoDesc').textContent = d.desc || '';
     const dl = $('infoFacts'); dl.innerHTML = '';
     (d.facts || []).slice(0, 6).forEach(f => { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = f[0]; dd.textContent = f[1]; dl.appendChild(dt); dl.appendChild(dd); });
   }
-  info.classList.remove('hide');
+  info.classList.remove('hide'); syncStatsVisibility();
   let label = 'Altitude', val = '';
   if (s === milky){ label = 'From the Sun'; val = fmtLy(sunDist * DATA.LY_PER_UNIT); }
   else if (s === sgra){ label = 'From horizon'; val = fmtKm(Math.max(0, S.camPos.distanceTo(G) - 1) * 12.7e6); }

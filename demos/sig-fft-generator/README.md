@@ -1,7 +1,7 @@
 # Signal FFT generator
 
-A local Python signal generator and FFT viewer. This source is not a standalone static website: the browser frontend calls a local Python API.
+A standalone browser-based signal generator and FFT viewer. Serve this directory as static files and open `index.html`; no API server or backend is required. Signal data stays in the browser.
 
-Requires Python 3.12, NumPy and Matplotlib. From this directory run `python server.py` and open `http://127.0.0.1:8765/`. The server binds to loopback by default; do not expose it to an untrusted network. Run `python sig_fft.py --help` for the command-line interface. `test_sig_fft.py` contains the numerical checks.
+The page generates a sine wave, optionally adds Gaussian noise, and displays the time-domain signal, one-sided amplitude spectrum, peak frequency and RMS. An integer seed makes noisy runs reproducible. The browser implementation supports up to 65,536 samples.
 
-The generator supports amplitude, duration, sample frequency, signal frequency, optional Gaussian noise and an optional seed. It displays the signal, one-sided amplitude spectrum, peak frequency and RMS.
+The numerical core is `fft-core.mjs`. Run its tests with `node --test test_fft_core.mjs`. The original Python command-line implementation remains available: it requires Python 3.12, NumPy and Matplotlib; run `python sig_fft.py --help` for options and `python -m unittest test_sig_fft.py` for its numerical checks. `server.py` serves the static page locally and exposes the Python API for legacy callers, but the page does not depend on it.
