@@ -12,14 +12,16 @@ const catalog = JSON.parse(await readFile(resolve(projectDir, 'projects.json'), 
 
 test('catalog has the exact reviewed source roots and content allowlist', () => {
   const files = [...validatePublicCatalog(catalog, repositoryRoot, projectDir)];
-  assert.equal(files.length, 93);
+  assert.equal(files.length, 95);
   assert(files.includes('favicon.svg'));
   assert.deepEqual(catalog.projects.map(item => item.sourceRoot), [
     'tools/trip-planner', 'demos/photon-foundry', 'demos/mars-roundtrip',
-    'demos/solar-explore', 'demos/signalos-demo', 'games/neon-breaker', 'games/voxel-city',
+    'demos/solar-explore', 'demos/sig-fft-generator', 'demos/signalos-demo', 'games/neon-breaker', 'games/voxel-city',
     'demos/camera-lens', 'demos/humanoid-simulation'
   ]);
-  assert(!files.some(file => /private|projects\.json/.test(file)));
+  assert(files.includes('sig-fft-generator/index.html'));
+  assert(files.includes('sig-fft-generator/fft-core.mjs'));
+  assert(!files.some(file => /private|projects\.json|gesture-control-poc/.test(file)));
 });
 
 for (const [name, change] of [

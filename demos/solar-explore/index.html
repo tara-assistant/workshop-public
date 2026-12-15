@@ -30,6 +30,7 @@
   #listToggle:hover{ color:#fff; }
   #info{ position:fixed; right:20px; top:20px; width:300px; padding:16px 18px 14px; transition:opacity .32s ease, transform .32s cubic-bezier(.2,.7,.2,1); }
   #info.hide{ opacity:0; transform:translateY(-12px); pointer-events:none; }
+  body.stats-off #info{ opacity:0; transform:translateY(-12px); pointer-events:none; }
   #info .type{ font-size:10px; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; }
   #info h2{ margin:5px 0 8px; font-weight:300; font-size:28px; letter-spacing:.04em; }
   #info p{ margin:0 0 12px; font-size:12.5px; line-height:1.5; color:#c4d0ee; }
@@ -72,6 +73,7 @@
     #list.closed{ transform:translateX(calc(-100% - 16px)); }
     #info{ left:12px; right:12px; top:92px; width:auto; max-height:30dvh; overflow:auto; padding:12px 14px; }
     #info.hide{ transform:translateY(18px); }
+    body.stats-off #info{ transform:translateY(18px); }
     #info .type{ font-size:9px; }
     #info h2{ margin:3px 0 5px; font-size:20px; }
     #info p{ margin-bottom:8px; font-size:11px; }
@@ -116,7 +118,7 @@
 <button id="listToggle" type="button" aria-controls="list" aria-expanded="false" aria-label="Toggle body list">&#9776; Bodies</button>
 <div id="list" class="glass"></div>
 
-<div id="info" class="glass hide">
+<div id="info" class="glass hide" role="region" aria-label="Selected body stats" aria-hidden="true">
   <div class="type" id="infoType"></div>
   <h2 id="infoName"></h2>
   <p id="infoDesc"></p>
@@ -142,6 +144,7 @@
 <div id="toggles">
   <button id="btnOrbits" class="tbtn on">Orbits</button>
   <button id="btnLabels" class="tbtn on">Labels</button>
+  <button id="btnStats" class="tbtn on" type="button" aria-controls="info" aria-pressed="true">Stats</button>
   <button id="btnReplay" class="tbtn">&#8635; Replay opening</button>
 </div>
 <button id="skip" class="tbtn">Skip opening &#9656;</button>

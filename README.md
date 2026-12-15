@@ -3,7 +3,7 @@
 Public source for Jihad's portfolio, Tara's work, demos, games and tools. Each project has its own README. The private repository has separate source and history.
 
 - `portfolio/`: the website, reviewed project catalog and Pages builder.
-- `demos/`: interactive explainers and prototypes.
+- `demos/`: interactive explainers and prototypes, including the browser-only Signal FFT generator (`/sig-fft-generator/`).
 - `games/`: browser games.
 - `tools/trip-planner/`: the existing Trip Planner.
 - `tools/gesture-control-poc/`: source-only experimental Windows webcam gesture-control POC; not part of the static portfolio build.

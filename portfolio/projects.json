@@ -69,6 +69,18 @@
       ]
     },
     {
+      "slug": "sig-fft-generator",
+      "title": "Signal FFT generator",
+      "description": "Generate a signal and inspect its frequency spectrum in your browser.",
+      "privacy": "Calculations run locally; signal data stays in your browser.",
+      "status": "Live",
+      "sourceRoot": "demos/sig-fft-generator",
+      "files": [
+        "index.html",
+        "fft-core.mjs"
+      ]
+    },
+    {
       "slug": "signalos-demo",
       "title": "SignalOS",
       "description": "A fictional revenue diagnostics interface.",
