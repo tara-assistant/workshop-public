@@ -11,7 +11,7 @@ const catalog = JSON.parse(await readFile(resolve(projectDir, 'projects.json'), 
 
 test('catalog has the exact reviewed source roots and content allowlist', () => {
   const files = [...validatePublicCatalog(catalog, repositoryRoot, projectDir)];
-  assert.equal(files.length, 93);
+  assert.equal(files.length, 94);
   assert.deepEqual(fixedPublicFiles, ['index.html', 'favicon.svg', 'tara/index.html']);
   assert(files.includes('favicon.svg'));
   assert(!files.some(file => file.startsWith('assets/')));
@@ -22,6 +22,7 @@ test('catalog has the exact reviewed source roots and content allowlist', () => 
   ]);
   assert(files.includes('sig-fft-generator/index.html'));
   assert(files.includes('sig-fft-generator/fft-core.mjs'));
+  assert(files.includes('trip-planner/samples/amsterdam-new-year-delft-2026-27.json'));
   assert(!files.some(file => /private|projects\.json|gesture-control-poc/.test(file)));
 });
 

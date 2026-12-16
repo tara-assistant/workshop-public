@@ -1,6 +1,6 @@
 # My Trip Planner
 
-Plan a trip on an open map. Fresh browser profiles start with no trip loaded; you can explore the Sardegna or Portugal sample, create a trip yourself, or import a file. No account, API key, build step or server-side agent connector is needed. Keep trips in this browser, check off stops, share them with friends, or ask your own agent to draft a trip file.
+Plan a trip on an open map. Fresh browser profiles start with no trip loaded; you can explore the Sardegna, Portugal or Amsterdam sample, create a trip yourself, or import a file. No account, API key, build step or server-side agent connector is needed. Keep trips in this browser, check off stops, share them with friends, or ask your own agent to draft a trip file.
 
 Public route: `/trip-planner/`. Canonical source: `tools/trip-planner/` in the public repository. Change history and release notes: [CHANGELOG.md](CHANGELOG.md).
 
@@ -11,7 +11,7 @@ cd tools/trip-planner
 node serve.mjs
 ```
 
-Open http://127.0.0.1:8766 over HTTP; opening index.html directly cannot load the modules. A fresh browser shows an empty start screen with both sample trips and paths to create or import a plan. Choose a sample only when you want to add it. To import a schema-v1 `.json` file later, open **Menu → My trips → Import JSON or GPX**. Use **Menu → Share and export → Download trip JSON** for a full backup.
+Open http://127.0.0.1:8766 over HTTP; opening index.html directly cannot load the modules. A fresh browser shows an empty start screen with three sample trips and paths to create or import a plan. Choose a sample only when you want to add it. To import a schema-v1 `.json` file later, open **Menu → My trips → Import JSON or GPX**. Use **Menu → Share and export → Download trip JSON** for a full backup.
 
 View days and stops on the map, open directions, check off stops and packing items, and edit or rearrange bases, days and stops. Weather loads automatically for located stops in expanded dated days inside visible, expanded bases. It shows a condition glyph and Celsius low-to-high range; accessible labels and tooltips distinguish forecasts from historical typical conditions. Collapsed days request no new weather and show no summary.
 
@@ -19,9 +19,9 @@ The single three-dot **Menu** also opens **Settings**, even with an empty trip l
 
 Trips and settings are local to this browser, with no account or API key. Export JSON to retain your own backup. Map tiles, place search, routes, weather and photos use public online services; this is not a fully offline map. Share links contain trip data or point to a hosted JSON file, so share them deliberately.
 
-## The shipped example
+## Bundled samples
 
-Two trip samples ship in `samples/` and appear on the empty start screen: `sardegna.json` and `portugal-6-day-demo.json`. Neither is loaded automatically; each is added to the browser's trip library only when selected. Sardegna is also the restorable built-in preset. Portugal is a six-day, sourced illustrative example with explicit dates and credited Commons photos on every day. Its title and note state “Illustrative demo; not a confirmed travel plan”; its dates are examples, not traveller-confirmed. Both files are starting points for exploration, not claims of current access or bookings. Download the [Sardegna sample JSON](https://projects.metaengineershub.com/trip-planner/samples/sardegna.json) or the [Portugal six-day demo JSON](https://projects.metaengineershub.com/trip-planner/samples/portugal-6-day-demo.json). Other trips are created or imported by the user and stay in that browser's local trip library.
+Three trip samples ship in `samples/` and appear on the empty start screen: `sardegna.json`, `portugal-6-day-demo.json` and `amsterdam-new-year-delft-2026-27.json`. None is loaded automatically; a sample is added to the browser's trip library only when selected. Sardegna is the restorable built-in preset. Portugal is a sourced six-day illustrative demo with explicit example dates and credited Commons photos. Its title and note say “Illustrative demo; not a confirmed travel plan”. Amsterdam is a date-specific illustrative four-day sample based in Delft for December 31, 2026 through January 3, 2027. Its title and note say “Illustrative demo; not a confirmed travel plan”. No accommodation, tickets, transport or flight are booked; check official holiday hours and the live train planner before travel. All four Amsterdam day photos have Commons author, licence and source credits. The samples are starting points, not guarantees of current access or bookings. Download [Sardegna](https://projects.metaengineershub.com/trip-planner/samples/sardegna.json), [Portugal](https://projects.metaengineershub.com/trip-planner/samples/portugal-6-day-demo.json) or [Amsterdam New Year](https://projects.metaengineershub.com/trip-planner/samples/amsterdam-new-year-delft-2026-27.json) as trip JSON. Other trips are created or imported by the user and stay in that browser's local trip library.
 
 ## Plan with an agent
 
@@ -71,6 +71,7 @@ serve.mjs                         dependency-free local static server
 schema/                           schema-v1 and validator
 samples/sardegna.json             built-in Sardegna preset
 samples/portugal-6-day-demo.json  six-day illustrative Portugal example
+samples/amsterdam-new-year-delft-2026-27.json  dated Amsterdam/New Year trip plan
 .agents/skills/trip-planner/      canonical Agent Skill and references
 AGENTS.md                         project-specific working rules
 TESTING.md                        local check and review checklist

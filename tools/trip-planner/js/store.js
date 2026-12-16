@@ -7,7 +7,8 @@ export const PRESET_ID = 'sardegna-summer';
 const MAX_IMPORT_BYTES = 2_000_000;
 const SAMPLE_PATHS = Object.freeze({
   sardegna: '../samples/sardegna.json',
-  portugal: '../samples/portugal-6-day-demo.json'
+  portugal: '../samples/portugal-6-day-demo.json',
+  amsterdam: '../samples/amsterdam-new-year-delft-2026-27.json'
 });
 
 let data = { order: [], trips: {}, meta: {}, activeId: null };

@@ -550,7 +550,7 @@ function makeFirstRunHint() {
   let dismissed = false;
   try { dismissed = localStorage.getItem(FIRST_RUN_HINT_KEY) === 'dismissed'; } catch {}
   const hint = h('aside', { class: 'first-run-hint', role: 'status', hidden: dismissed },
-    h('p', {}, h('strong', { text: 'First time here?' }), ' Try either demo, plan with your agent, or start from a blank trip. Nothing opens until you choose.'),
+    h('p', {}, h('strong', { text: 'First time here?' }), ' Explore a sample, plan with your agent, or start from a blank trip. Nothing opens until you choose.'),
     h('button', { class: 'icon-btn first-run-dismiss', type: 'button', 'aria-label': 'Dismiss getting started hint', onClick: () => {
       hint.hidden = true;
       try { localStorage.setItem(FIRST_RUN_HINT_KEY, 'dismissed'); } catch {}
@@ -576,10 +576,11 @@ function showEmpty() {
     h('p', { class: 'empty-lead', text: 'No trip is loaded. Explore a sample or start with a blank itinerary.' }),
     makeFirstRunHint(),
     h('section', { class: 'empty-examples', 'aria-labelledby': 'emptyExamplesTitle' },
-      h('div', { class: 'empty-section-head' }, h('h2', { id: 'emptyExamplesTitle', text: 'Take a look around' }), h('span', { text: 'Two sample trips' })),
+      h('div', { class: 'empty-section-head' }, h('h2', { id: 'emptyExamplesTitle', text: 'Take a look around' }), h('span', { text: 'Three sample trips' })),
       h('div', { class: 'empty-sample-grid' },
         sampleCard('Sardegna', '12-day sample across the island, with credited day photos.', 'Explore Sardegna', 'sardegna'),
-        sampleCard('Portugal', 'Six-day illustrative demo. Dates are examples, not confirmed travel.', 'Explore Portugal demo', 'portugal'))),
+        sampleCard('Portugal', 'Six-day illustrative demo. Dates are examples, not confirmed travel.', 'Explore Portugal demo', 'portugal'),
+        sampleCard('Amsterdam New Year from Delft', 'Four-day New Year demo from Delft. Illustrative dates, not booked travel.', 'Explore Amsterdam sample', 'amsterdam'))),
     h('section', { class: 'empty-start', 'aria-labelledby': 'emptyStartTitle' },
       h('h2', { id: 'emptyStartTitle', text: 'Or make it yours' }),
       h('p', { text: 'Use the trip skill with your agent and import its JSON, create a trip yourself, or import a file you already have.' }),
