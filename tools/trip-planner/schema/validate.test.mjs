@@ -7,6 +7,7 @@ const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8')
 const schema = read('./trip.schema.json');
 const sardegna = () => read('../samples/sardegna.json');
 const portugal = () => read('../samples/portugal-6-day-demo.json');
+const amsterdam = () => read('../samples/amsterdam-new-year-delft-2026-27.json');
 
 test('Sardegna preset is valid', () => {
   assert.deepEqual(validateTrip(sardegna(), schema), []);
@@ -27,6 +28,24 @@ test('Portugal illustrative demo is valid and has credited Commons photos on eve
     assert.match(day.photoSourceUrl, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
     assert.match(day.photoLicenseUrl, /^https:\/\/creativecommons\.org\/licenses\/by(?:-sa)?\/\d\.\d$/);
   }
+});
+
+test('Amsterdam New Year sample is valid and has credited Commons photos on every day', () => {
+  const trip = amsterdam();
+  assert.deepEqual(validateTrip(trip, schema), []);
+  assert.deepEqual(lintTrip(trip), []);
+  assert.equal(trip.startDate, '2026-12-31');
+  assert.equal(trip.endDate, '2027-01-03');
+  const days = trip.phases.flatMap((phase) => phase.days);
+  assert.equal(days.length, 4);
+  for (const day of days) {
+    assert.match(day.photoUrl, /^https:\/\/thumb\.wikimedia\.org\/wikipedia\/commons\/thumb\//);
+    assert.match(day.photoCredit, /^.+ · CC BY(?:-SA)? \d\.\d$/);
+    assert.match(day.photoSourceUrl, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    assert.match(day.photoLicenseUrl, /^https:\/\/creativecommons\.org\/licenses\/by(?:-sa)?\/\d\.\d$/);
+  }
+  assert.match(trip.title, /Illustrative demo; not a confirmed travel plan/);
+  assert.match(trip.note, /^Illustrative demo; not a confirmed travel plan\./);
 });
 
 test('missing required field is reported with a path', () => {

@@ -6,12 +6,13 @@ Notable changes to My Trip Planner are recorded here. This file is also the sour
 
 ### Added
 
-- Added a neutral first-run screen with a dismissible in-app hint, explicit Sardegna and Portugal sample choices, and direct create, agent-skill and import paths.
+- Added a neutral first-run screen with a dismissible in-app hint, explicit Sardegna, Portugal and Amsterdam sample choices, and direct create, agent-skill and import paths.
 - Added the My Trip Planner wordmark with a map-and-route logo and a matching project favicon.
 - Added portable skill installation guidance for clients with skill discovery and for text-only handoff.
 - Added the canonical Agent Skill package at `.agents/skills/trip-planner/`, with `SKILL.md` and supporting references.
 - Added schema-v1 day-photo source and licence URL fields for linked photo credits.
-- Added the sourced, six-day Portugal sample with explicit illustrative dates, the disclaimer “Illustrative demo; not a confirmed travel plan”, and six day photos with Commons author, licence and source links. Sardegna remains the only built-in preset; both sample JSON files are downloadable from the public app route.
+- Added the sourced, six-day Portugal sample with explicit illustrative dates, the disclaimer “Illustrative demo; not a confirmed travel plan”, and six day photos with Commons author, licence and source links. Sardegna remains the only built-in preset.
+- Added the date-specific Amsterdam New Year from Delft illustrative sample with four Commons-credited day photos. It is not a confirmed travel plan.
 
 ### Changed
 
@@ -31,4 +32,4 @@ Notable changes to My Trip Planner are recorded here. This file is also the sour
 
 ### Planned
 
-- No additional bundled itinerary samples are planned; the repository contains the Sardegna preset and the separately imported Portugal demonstration sample.
+- No additional bundled itinerary samples are currently planned.

@@ -5,11 +5,13 @@ import { readFileSync } from 'node:fs';
 const schema = JSON.parse(readFileSync(new URL('../schema/trip.schema.json', import.meta.url), 'utf8'));
 const samples = {
   sardegna: JSON.parse(readFileSync(new URL('../samples/sardegna.json', import.meta.url), 'utf8')),
-  portugal: JSON.parse(readFileSync(new URL('../samples/portugal-6-day-demo.json', import.meta.url), 'utf8'))
+  portugal: JSON.parse(readFileSync(new URL('../samples/portugal-6-day-demo.json', import.meta.url), 'utf8')),
+  amsterdam: JSON.parse(readFileSync(new URL('../samples/amsterdam-new-year-delft-2026-27.json', import.meta.url), 'utf8'))
 };
 const samplePaths = {
   sardegna: '/samples/sardegna.json',
-  portugal: '/samples/portugal-6-day-demo.json'
+  portugal: '/samples/portugal-6-day-demo.json',
+  amsterdam: '/samples/amsterdam-new-year-delft-2026-27.json'
 };
 let moduleId = 0;
 
@@ -62,7 +64,7 @@ test('initialization preserves an already saved active trip', async (t) => {
   assert.ok(requests[0].endsWith('/schema/trip.schema.json'));
 });
 
-test('both bundled samples load only when explicitly requested', async (t) => {
+test('all three sample trips load only when explicitly requested', async (t) => {
   const { store, requests } = await isolatedStore(t);
   await store.init();
   assert.deepEqual(store.list(), []);
@@ -74,9 +76,12 @@ test('both bundled samples load only when explicitly requested', async (t) => {
   assert.equal(portugalResult.ok, true);
   assert.equal(store.active().id, samples.portugal.id);
   assert.equal(store.list()[1].preset, false);
-  assert.deepEqual(store.list().map((trip) => trip.id), [samples.sardegna.id, samples.portugal.id]);
-  assert.ok(requests.some((path) => path.endsWith(samplePaths.sardegna)));
-  assert.ok(requests.some((path) => path.endsWith(samplePaths.portugal)));
+  const amsterdamResult = await store.importSample('amsterdam');
+  assert.equal(amsterdamResult.ok, true);
+  assert.equal(store.active().id, samples.amsterdam.id);
+  assert.equal(store.list()[2].preset, false);
+  assert.deepEqual(store.list().map((trip) => trip.id), [samples.sardegna.id, samples.portugal.id, samples.amsterdam.id]);
+  for (const name of Object.keys(samplePaths)) assert.ok(requests.some((path) => path.endsWith(samplePaths[name])));
 });
 
 test('sample loader rejects names outside the shipped allowlist', async (t) => {

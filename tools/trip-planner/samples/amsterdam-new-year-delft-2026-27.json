@@ -1,0 +1,510 @@
+{
+  "schema": 1,
+  "id": "amsterdam-new-year-delft-2026-27",
+  "title": "Illustrative demo; not a confirmed travel plan: Amsterdam New Year from Delft",
+  "destination": "Amsterdam, Delft and Rotterdam, Netherlands",
+  "startDate": "2026-12-31",
+  "endDate": "2027-01-03",
+  "summary": "A compact, date-specific winter example based in Delft: Amsterdam’s first-timer highlights and New Year’s Eve light walk, one museum visit on New Year’s Day, and Rotterdam’s architecture and old harbour. No bookings or travel are confirmed.",
+  "note": "Illustrative demo; not a confirmed travel plan. These sample dates are not traveller-confirmed, and no accommodation, tickets, transport or flight are booked. Check the live NS Journey Planner and official event and venue pages close to travel. The Delft base is city-level only; no private address is stored.",
+  "center": [
+    4.72,
+    52.2
+  ],
+  "zoom": 9,
+  "theme": {
+    "hero": "#29434A",
+    "phases": [
+      "#72866D"
+    ]
+  },
+  "phases": [
+    {
+      "id": "delft-base",
+      "title": "Delft base",
+      "subtitle": "Amsterdam for New Year’s Eve and Day; Rotterdam for a compact day trip",
+      "colorKey": 1,
+      "days": [
+        {
+          "dayNumber": 1,
+          "date": "2026-12-31",
+          "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Amsterdam_Grachten_at_night.jpg/960px-Amsterdam_Grachten_at_night.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "photoCredit": "GillyBerlin · CC BY 2.0",
+          "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Amsterdam_Grachten_at_night.jpg",
+          "photoLicenseUrl": "https://creativecommons.org/licenses/by/2.0",
+          "title": "Amsterdam: canals, a hidden courtyard and New Year’s Eve",
+          "mode": "walking",
+          "stops": [
+            {
+              "id": "amsterdam-centraal",
+              "name": "Amsterdam Centraal",
+              "type": "transport",
+              "time": "Around 12:00",
+              "dwell": 10,
+              "desc": "Start your Amsterdam afternoon here after travelling from Delft. Take a moment to orient yourselves, then walk toward Dam Square and the old centre.",
+              "lat": 52.378901,
+              "lon": 4.9005805,
+              "tags": [
+                "rail",
+                "arrival"
+              ],
+              "source": "OSM node 4290854847; station access point in the Middentunnel, checked 2026-11-16.",
+              "verified": "2026-11-16",
+              "links": [
+                {
+                  "kind": "web",
+                  "label": "NS timetable and travel advice",
+                  "url": "https://www.ns.nl/en/travel/timetable"
+                },
+                {
+                  "kind": "map",
+                  "label": "OpenStreetMap location",
+                  "url": "https://www.openstreetmap.org/?mlat=52.378901&mlon=4.9005805#map=18/52.378901/4.9005805"
+                }
+              ],
+              "visited": false
+            },
+            {
+              "id": "dam-square",
+              "name": "Dam Square",
+              "type": "sight",
+              "time": "12:30",
+              "dwell": 30,
+              "desc": "Take in a classic first view of Amsterdam’s historic centre: the open square, the National Monument and the Royal Palace façade. Keep this as an outdoor stop rather than squeezing in another attraction today.",
+              "lat": 52.3731162,
+              "lon": 4.8923511,
+              "tags": [
+                "historic centre",
+                "architecture"
+              ],
+              "source": "OSM way 94756489; public square. Official area guide identifies the Royal Palace and Dam Square.",
+              "verified": "2026-11-16",
+              "links": [
+                {
+                  "kind": "web",
+                  "label": "I amsterdam: Paleiskwartier and Dam Square",
+                  "url": "https://www.iamsterdam.com/en/explore/neighbourhoods/centrum/things-to-do-in-paleiskwartier-the-royal-mile"
+                },
+                {
+                  "kind": "map",
+                  "label": "OpenStreetMap location",
+                  "url": "https://www.openstreetmap.org/?mlat=52.3731162&mlon=4.8923511#map=18/52.3731162/4.8923511"
+                }
+              ],
+              "visited": false
+            },
+            {
+              "id": "begijnhof",
+              "name": "Begijnhof",
+              "type": "gem",
+              "time": "13:30",
+              "dwell": 30,
+              "desc": "Slip into this quiet medieval courtyard for a calmer Amsterdam moment. It is open daily from 10:00 to 18:00, including public holidays; it is closed to tourists on King's Day. Enter through the gate at Gedempte Begijnensloot, in the extension of Begijnensteeg; the pin marks the courtyard, not the gate. The hof is privately owned, so stay within the visitor area shown on the official map and respect residents.",
+              "lat": 52.3694314,
+              "lon": 4.8900431,
+              "tags": [
+                "hidden gem",
+                "history",
+                "approx-pin"
+              ],
+              "source": "OSM way 26658363; approximate courtyard pin. Official visitor information confirms public entrance, hours and visitor-area limits, checked 2026-12-16.",
+              "verified": "2026-12-16",
+              "links": [
+                {
+                  "kind": "web",
+                  "label": "Official visitor information and entrance",
+                  "url": "https://hetbegijnhof.nl/info/?lang=en"
+                },
+                {
+                  "kind": "map",
+                  "label": "OpenStreetMap location",
+                  "url": "https://www.openstreetmap.org/?mlat=52.3694314&mlon=4.8900431#map=18/52.3694314/4.8900431"
+                }
+              ],
+              "visited": false
+            },
+            {
+              "id": "light-festival-walk",
+              "name": "Amsterdam Light Festival walk",
+              "type": "sight",
+              "time": "16:30",
+              "dwell": 90,
+              "desc": "Begin at Waterlooplein and follow the winter light artworks along the canals. The walking route is about 4.5 km and takes roughly 1.5 hours. You do not need to buy a ticket just to see the artworks; the festival app’s route map and audio walk are paid extras. On December 31 the lights go out at 21:00, so keep to the first section if you need time to reach Museumplein.",
+              "lat": 52.3684453,
+              "lon": 4.9017859,
+              "tags": [
+                "winter",
+                "walking"
+              ],
+              "source": "OSM relation 13239097; the festival FAQ recommends Waterlooplein as a walk start. Edition 15 dates, daily hours and the December 31 21:00 closing time checked on the official festival pages 2026-12-16.",
+              "verified": "2026-12-16",
+              "links": [
+                {
+                  "kind": "web",
+                  "label": "Official walking FAQ",
+                  "url": "https://amsterdamlightfestival.com/en/faq-walk"
+                },
+                {
+                  "kind": "web",
+                  "label": "Official festival dates and hours",
+                  "url": "https://amsterdamlightfestival.com/en/dates-hours"
+                },
+                {
+                  "kind": "map",
+                  "label": "OpenStreetMap location",
+                  "url": "https://www.openstreetmap.org/?mlat=52.3684453&mlon=4.9017859#map=18/52.3684453/4.9017859"
+                }
+              ],
+              "visited": false
+            },
+            {
+              "id": "museumplein-electric-fireworks",
+              "name": "Electric Fireworks at Museumplein",
+              "type": "sight",
+              "time": "18:30 to 01:00 per city listing",
+              "dwell": 300,
+              "desc": "The City of Amsterdam lists Electric Fireworks at Museumplein, with music and a light-and-laser show as an alternative to traditional fireworks. The city listing gives event hours from 18:30 on December 31 to 01:00 on January 1. Check the event page again before going, and settle a return plan first.",
+              "lat": 52.3567527,
+              "lon": 4.8827616,
+              "tags": [
+                "new year",
+                "event"
+              ],
+              "source": "OSM address node 4905695738 at Museumplein 11; event dates, hours and description from the City of Amsterdam listing, checked 2026-12-16.",
+              "verified": "2026-12-16",
+              "links": [
+                {
+                  "kind": "web",
+                  "label": "City of Amsterdam: Electric Fireworks listing",
+                  "url": "https://activiteiten.amsterdam.nl/evenementenbureau/activiteiten/2026/12/electric-fireworks/"
+                },
+                {
+                  "kind": "web",
+                  "label": "City information on the fireworks ban",
+                  "url": "https://www.amsterdam.nl/vuurwerkverbod-heel-nederland"
+                },
+                {
+                  "kind": "map",
+                  "label": "OpenStreetMap location",
+                  "url": "https://www.openstreetmap.org/?mlat=52.3567527&mlon=4.8827616#map=18/52.3567527/4.8827616"
+                }
+              ],
+              "visited": false
+            }
+          ],
+          "tips": [
+            "Travel from Delft in the morning so the sightseeing day really begins around noon; use the live NS planner for the December 31 timetable.",
+            "NS says New Year’s night trains start at around 01:00, but do not assume there is a suitable Amsterdam-to-Delft connection after the event. Check the live NS planner before committing; if the connection does not work, arrange a ride in advance or celebrate closer to Delft.",
+            "The national ban on prohibited consumer fireworks took effect on August 1, 2026. Amsterdam says the city will organise official shows; follow current local guidance.",
+            "This is a full day on foot in winter. Wear warm layers and shoes with grip for wet paving and canal bridges. Reserve any sit-down New Year’s Eve dinner ahead; no reservations are included in this plan."
+          ],
+          "food": "Keep lunch casual in the centre and eat before the evening crowds build. For a budget-friendly night, skip a costly rooftop package and choose a simple meal before heading to Museumplein.",
+          "bookings": [
+            {
+              "label": "Check the City of Amsterdam event page before going",
+              "url": "https://activiteiten.amsterdam.nl/evenementenbureau/activiteiten/2026/12/electric-fireworks/"
+            },
+            {
+              "label": "Check NS night-train information",
+              "url": "https://www.ns.nl/en/travel/trains/night-trains-in-the-netherlands"
+            }
+          ],
+          "packing": [
+            "Warm, wind-resistant outer layer",
+            "Comfortable shoes with grip",
+            "Charged phone and power bank"
+          ]
+        },
+        {
+          "dayNumber": 2,
+          "date": "2027-01-01",
+          "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/AnneFrankHouseAmsterdamtheNetherlands.jpg/960px-AnneFrankHouseAmsterdamtheNetherlands.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "photoCredit": "Massimo Catarinella · CC BY-SA 3.0",
+          "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:AnneFrankHouseAmsterdamtheNetherlands.jpg",
+          "photoLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+          "title": "New Year’s Day: one meaningful museum and the Jordaan",
+          "mode": "walking",
+          "stops": [
+            {
+              "id": "anne-frank-house",
+              "name": "Anne Frank House",
+              "type": "sight",
+              "time": "12:30; only with a timed ticket",
+              "dwell": 90,
+              "desc": "A powerful, carefully presented first visit for someone new to Amsterdam. The museum lists opening hours of 12:00 to 22:00 on January 1. A specific-time ticket bought online is required; check the official calendar for availability. The historic house has steep stairs.",
+              "lat": 52.3749364,
+              "lon": 4.8843173,
+              "tags": [
+                "history",
+                "museum",
+                "timed entry"
+              ],
+              "source": "OSM address node 9039161598 at Westermarkt 20, the official museum entrance; January 1 holiday hours and online timed-ticket rules checked on the official museum page 2026-12-16.",
+              "verified": "2026-12-16",
+              "links": [
+                {
+                  "kind": "web",
+                  "label": "Official tickets and holiday hours",
+                  "url": "https://www.annefrank.org/en/museum/tickets/"
+                },
+                {
+                  "kind": "web",
+                  "label": "Official practical information and entrance",
+                  "url": "https://www.annefrank.org/en/museum/practical-information/"
+                },
+                {
+                  "kind": "map",
+                  "label": "OpenStreetMap entrance address",
+                  "url": "https://www.openstreetmap.org/?mlat=52.3749364&mlon=4.8843173#map=18/52.3749364/4.8843173"
+                }
+              ],
+              "visited": false
+            },
+            {
+              "id": "jordaan-noordermarkt-walk",
+              "name": "Jordaan and canal walk from Noordermarkt",
+              "type": "gem",
+              "time": "14:30",
+              "dwell": 90,
+              "desc": "Take an unhurried walk through the Jordaan’s narrow streets and canals. Noordermarkt is a useful outdoor starting point, not a promise that market stalls will be operating on New Year’s Day. Pause for a warm drink if nearby cafés are open, then head back toward the centre at your own pace.",
+              "lat": 52.3799538,
+              "lon": 4.8868719,
+              "tags": [
+                "neighbourhood",
+                "canals",
+                "walking"
+              ],
+              "source": "OSM way 7378497; public Noordermarkt street/area point, checked 2026-11-16.",
+              "verified": "2026-11-16",
+              "links": [
+                {
+                  "kind": "web",
+                  "label": "I amsterdam: things to do in the Jordaan",
+                  "url": "https://www.iamsterdam.com/en/explore/neighbourhoods/centrum/things-to-do-in-the-jordaan"
+                },
+                {
+                  "kind": "map",
+                  "label": "OpenStreetMap location",
+                  "url": "https://www.openstreetmap.org/?mlat=52.3799538&mlon=4.8868719#map=18/52.3799538/4.8868719"
+                }
+              ],
+              "visited": false
+            }
+          ],
+          "tips": [
+            "Start slowly after New Year’s Eve and check the New Year’s Day train timetable from Delft before choosing a museum slot.",
+            "A timed ticket is required and sales are online-only; check the official calendar for January 1 availability. If you prefer art or cannot get a ticket, the Rijksmuseum is open daily, including public holidays, from 09:00 to 17:00 and requires a booked start time.",
+            "Holiday opening varies by venue. Confirm cafés, shops and any extra attractions individually instead of assuming normal hours."
+          ],
+          "food": "Keep lunch or an early dinner flexible: New Year’s Day restaurant hours vary. Check a place’s own holiday hours before walking over.",
+          "bookings": [
+            {
+              "label": "Anne Frank House: official timed tickets",
+              "url": "https://www.annefrank.org/en/museum/tickets/"
+            },
+            {
+              "label": "Alternative art visit: Rijksmuseum hours and tickets",
+              "url": "https://www.rijksmuseum.nl/en/visit/practical-info/opening-hours-and-prices"
+            }
+          ],
+          "packing": [
+            "Timed museum ticket",
+            "Warm layer for the canal walk",
+            "Comfortable walking shoes"
+          ]
+        },
+        {
+          "dayNumber": 3,
+          "date": "2027-01-02",
+          "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Cube_houses_%28Rotterdam%29_-_19.jpg/960px-Cube_houses_%28Rotterdam%29_-_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "photoCredit": "Oleg Yunakov · CC BY-SA 4.0",
+          "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Cube_houses_(Rotterdam)_-_19.jpg",
+          "photoLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "title": "Rotterdam: bold architecture and the old harbour",
+          "mode": "walking",
+          "stops": [
+            {
+              "id": "rotterdam-blaak",
+              "name": "Rotterdam Blaak Station",
+              "type": "transport",
+              "time": "Late morning",
+              "dwell": 10,
+              "desc": "Arrive at Blaak for an easy walking loop around Rotterdam’s central architecture and food hall. Check the Saturday train timetable from Delft before setting out.",
+              "lat": 51.9200723,
+              "lon": 4.4890736,
+              "tags": [
+                "rail",
+                "arrival"
+              ],
+              "source": "OSM station node 4048801966; public station access point, checked 2026-11-16.",
+              "verified": "2026-11-16",
+              "links": [
+                {
+                  "kind": "web",
+                  "label": "NS timetable and travel advice",
+                  "url": "https://www.ns.nl/en/travel/timetable"
+                },
+                {
+                  "kind": "map",
+                  "label": "OpenStreetMap station location",
+                  "url": "https://www.openstreetmap.org/?mlat=51.9200723&mlon=4.4890736#map=18/51.9200723/4.4890736"
+                }
+              ],
+              "visited": false
+            },
+            {
+              "id": "rotterdam-markthal",
+              "name": "Markthal",
+              "type": "sight",
+              "time": "11:00",
+              "dwell": 60,
+              "desc": "Step inside Rotterdam’s huge arched market hall for the striking ceiling artwork and casual lunch options. The official page lists normal Saturday hours as 10:00 to 20:00 and says hours may vary; its current special-hours table does not confirm January 2, 2027. Check again before visiting.",
+              "lat": 51.919771,
+              "lon": 4.4862592,
+              "tags": [
+                "architecture",
+                "food"
+              ],
+              "source": "OSM attraction node 4355663292 at the official address, Ds. Jan Scharpstraat 298; normal Saturday hours and the official page’s hours-may-vary notice checked 2026-12-16. January 2, 2027 special hours are not confirmed.",
+              "verified": "2026-12-16",
+              "links": [
+                {
+                  "kind": "web",
+                  "label": "Official Markthal visitor information and hours",
+                  "url": "https://markthal.nl/en/visit-markthal/opening-hours/"
+                },
+                {
+                  "kind": "web",
+                  "label": "Rotterdam tourism: Markthal",
+                  "url": "https://www.rotterdam.info/en/visit/finder-locations/markthal"
+                },
+                {
+                  "kind": "map",
+                  "label": "OpenStreetMap location",
+                  "url": "https://www.openstreetmap.org/?mlat=51.919771&mlon=4.4862592#map=18/51.919771/4.4862592"
+                }
+              ],
+              "visited": false
+            },
+            {
+              "id": "rotterdam-cube-houses",
+              "name": "Kijk-Kubus and the Cube Houses",
+              "type": "gem",
+              "time": "12:15",
+              "dwell": 45,
+              "desc": "The tilted yellow houses are Rotterdam at its most playful. If you want to go inside, the Kijk-Kubus Museum-house currently lists regular daily hours of 11:00 to 17:00; check its site for any New Year opening exception. The staircases are steep. If time and energy allow, continue to nearby Oude Haven to see historic boats and the White House.",
+              "lat": 51.9203254,
+              "lon": 4.4903308,
+              "tags": [
+                "architecture",
+                "design",
+                "hidden gem"
+              ],
+              "source": "OSM node 2610271467 at the official Kijk-Kubus address, Overblaak 70; regular visitor hours from the museum-house website, checked 2026-12-16. January 2, 2027 special hours are not confirmed.",
+              "verified": "2026-12-16",
+              "links": [
+                {
+                  "kind": "web",
+                  "label": "Kijk-Kubus Museum-house visitor information",
+                  "url": "https://www.kubuswoning.nl/en/"
+                },
+                {
+                  "kind": "web",
+                  "label": "Rotterdam tourism: Cube Houses",
+                  "url": "https://www.rotterdam.info/en/visit/finder-locations/kubuswoningen-kijk-kubus-museumwoning"
+                },
+                {
+                  "kind": "web",
+                  "label": "Rotterdam tourism: Oude Haven",
+                  "url": "https://www.rotterdam.info/en/visit/finder-locations/oude-haven"
+                },
+                {
+                  "kind": "map",
+                  "label": "OpenStreetMap location",
+                  "url": "https://www.openstreetmap.org/?mlat=51.9203254&mlon=4.4903308#map=18/51.9203254/4.4903308"
+                }
+              ],
+              "visited": false
+            }
+          ],
+          "tips": [
+            "The 2027 timetable has been in effect since December 13, 2026. Check the live NS planner for the exact Saturday service and return connection from Delft.",
+            "The Markthal’s currently published holiday table covers 2026, not January 2, 2027. Verify its hours again closer to the visit; the surrounding architecture walk remains a good fallback if the hall or museum-house is closed.",
+            "Rotterdam offers a very different, modern Dutch city close to your Delft base. Keep the day to Blaak, the Markthal and the Cube Houses/Old Harbour rather than trying to add another city."
+          ],
+          "food": "Use the Markthal for a casual lunch and let each person choose a small meal or snack. Check individual stall hours; they may differ from the building’s hours.",
+          "bookings": [
+            {
+              "label": "Check Markthal opening hours",
+              "url": "https://markthal.nl/en/visit-markthal/opening-hours/"
+            },
+            {
+              "label": "Check Kijk-Kubus visitor information",
+              "url": "https://www.kubuswoning.nl/en/"
+            }
+          ],
+          "packing": [
+            "Warm, wind-resistant outer layer",
+            "Comfortable walking shoes",
+            "Payment card for any museum admission"
+          ]
+        },
+        {
+          "dayNumber": 4,
+          "date": "2027-01-03",
+          "photoUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Schiphol_airport_02_%28cropped%29.jpg/960px-Schiphol_airport_02_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "photoCredit": "Ad Meskens · CC BY-SA 4.0",
+          "photoSourceUrl": "https://commons.wikimedia.org/wiki/File:Schiphol_airport_02_(cropped).jpg",
+          "photoLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "title": "Delft to Schiphol departure",
+          "stops": [
+            {
+              "id": "schiphol-plaza",
+              "name": "Schiphol Plaza and departures",
+              "type": "transport",
+              "time": "Before flight; follow airline guidance",
+              "dwell": 0,
+              "desc": "Plan this transfer around your actual flight and airline check-in guidance. Check the live NS Journey Planner for January 3 and allow a generous buffer for delays. This illustrative sample does not assume a specific flight or booking.",
+              "lat": 52.3095567,
+              "lon": 4.7622427,
+              "tags": [
+                "airport",
+                "departure"
+              ],
+              "source": "OSM node 2739756603 at Schiphol Plaza, Vertrekpassage; exact Delft-to-Schiphol route and timetable for 2027-01-03 must be checked in the live NS Journey Planner.",
+              "verified": "2026-11-16",
+              "links": [
+                {
+                  "kind": "web",
+                  "label": "NS: Delft to Schiphol route",
+                  "url": "https://www.ns.nl/en/routes/delft-to-schiphol-airport"
+                },
+                {
+                  "kind": "web",
+                  "label": "NS live timetable",
+                  "url": "https://www.ns.nl/en/travel/timetable"
+                },
+                {
+                  "kind": "map",
+                  "label": "OpenStreetMap location",
+                  "url": "https://www.openstreetmap.org/?mlat=52.3095567&mlon=4.7622427#map=18/52.3095567/4.7622427"
+                }
+              ],
+              "visited": false
+            }
+          ],
+          "tips": [
+            "Keep this morning deliberately empty except for the airport transfer. Check the live Delft-to-Schiphol train connection and airline check-in deadline shortly before travel."
+          ],
+          "food": "Have breakfast before leaving Delft or pick something up at the airport after security, depending on your train and check-in timing.",
+          "bookings": [],
+          "packing": [
+            "Passport or other required travel document",
+            "Flight and baggage details",
+            "Keep the airport transfer buffer"
+          ]
+        }
+      ]
+    }
+  ]
+}

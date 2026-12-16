@@ -26,7 +26,8 @@
         "schema/trip.schema.json",
         "schema/validate.mjs",
         "samples/sardegna.json",
-        "samples/portugal-6-day-demo.json"
+        "samples/portugal-6-day-demo.json",
+        "samples/amsterdam-new-year-delft-2026-27.json"
       ]
     },
     {
