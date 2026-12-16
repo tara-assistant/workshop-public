@@ -1,44 +1,38 @@
 import assert from 'node:assert/strict';
+import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
 import test from 'node:test';
-import { hostingHeaders } from './build-pages.mjs';
-import { sharedUiSources, versionedAsset } from './release-inputs.mjs';
+import { fileURLToPath } from 'node:url';
+import { buildPages } from './build-pages.mjs';
+import { fixedPublicFiles, validatePublicCatalog } from './release-inputs.mjs';
 
-const manifest = () => ({ schemaVersion: 1, assets: Object.fromEntries(sharedUiSources.map(name => [name, versionedAsset(name, Buffer.from(`/* ${name} */\n`))])) });
+const projectDir = dirname(fileURLToPath(import.meta.url));
+const repositoryRoot = resolve(projectDir, '..');
 
-test('only the four content-hashed public assets receive anonymous all-origin CORS', () => {
-  const m = manifest();
-  const text = hostingHeaders(m);
-  assert.equal(text.split('Access-Control-Allow-Origin: *').length - 1, 4);
-  assert.equal(text.split('Cache-Control: public, max-age=31536000, immutable').length - 1, 4);
-  assert.equal(text.split('X-Content-Type-Options: nosniff').length - 1, 4);
-  for (const [name, asset] of Object.entries(m.assets)) {
-    const type = name.endsWith('.mjs') ? 'text/javascript' : 'text/css';
-    assert(text.includes(`/${asset.path}\n  Access-Control-Allow-Origin: *\n`));
-    assert(text.includes(`Content-Type: ${type}; charset=utf-8`));
+async function listFiles(root, prefix = '') {
+  const files = [];
+  for (const entry of await readdir(resolve(root, prefix), { withFileTypes: true })) {
+    if (entry.isSymbolicLink() || !(entry.isFile() || entry.isDirectory())) throw new Error('Unexpected deployment entry.');
+    if (entry.isDirectory()) files.push(...await listFiles(root, `${prefix}${entry.name}/`));
+    else files.push(prefix + entry.name);
   }
-  assert(text.startsWith('/assets/ui-manifest.json\n  Cache-Control: no-cache\n'));
-  assert.doesNotMatch(text, /Allow-Credentials|catalog\.json|station-flow|digital-health|api[_-]?key/);
-  const blocks = text.trim().split('\n\n');
-  assert.equal(blocks.length, 5);
-  assert.doesNotMatch(blocks[0], /Access-Control/);
-  for (const block of blocks.slice(1)) {
-    assert.match(block.split('\n')[0], /^\/assets\/[a-z-]+\.[0-9a-f]{16}\.(css|mjs)$/);
-    assert.equal(block.split('*').length - 1, 1, 'The wildcard belongs only in the CORS value, never the route.');
+  return files.sort();
+}
+
+test('Pages bundle contains only the portfolio, Tara route and catalogued project files', async () => {
+  const tempRoot = await mkdtemp(resolve(repositoryRoot, '.portfolio-pages-test-'));
+  const outputRoot = resolve(tempRoot, 'bundle');
+  try {
+    await buildPages(outputRoot);
+    const catalog = JSON.parse(await readFile(resolve(projectDir, 'projects.json'), 'utf8'));
+    const expected = [...validatePublicCatalog(catalog, repositoryRoot, projectDir)].sort();
+    assert.deepEqual(fixedPublicFiles, ['index.html', 'favicon.svg', 'tara/index.html']);
+    assert.deepEqual(await listFiles(outputRoot), expected);
+    assert.equal(await readFile(resolve(outputRoot, 'index.html'), 'utf8'), await readFile(resolve(projectDir, 'index.html'), 'utf8'));
+    assert.equal(await readFile(resolve(outputRoot, 'favicon.svg'), 'utf8'), await readFile(resolve(projectDir, 'favicon.svg'), 'utf8'));
+    assert.equal(await readFile(resolve(outputRoot, 'tara/index.html'), 'utf8'), await readFile(resolve(projectDir, 'tara.html'), 'utf8'));
+    await assert.rejects(readdir(resolve(outputRoot, 'assets')), { code: 'ENOENT' });
+  } finally {
+    await rm(tempRoot, { recursive: true, force: true });
   }
 });
-
-for (const [label, change] of [
-  ['missing asset', m => delete m.assets['app-cards.mjs']],
-  ['extra asset', m => { m.assets['unknown.css'] = m.assets['app-cards.css']; }],
-  ['unpinned path', m => { m.assets['app-cards.css'].path = 'assets/app-cards.css'; }],
-  ['header injection', m => { m.assets['app-cards.css'].path += '\n  Set-Cookie: unsafe'; }],
-  ['path escape', m => { m.assets['app-cards.css'].path = '../private/index.html'; }],
-  ['weak hash', m => { m.assets['app-cards.css'].integrity = 'sha256-abc'; }],
-  ['wrong schema', m => { m.schemaVersion = 2; }]
-]) {
-  test(`hosting headers reject ${label}`, () => {
-    const m = manifest();
-    change(m);
-    assert.throws(() => hostingHeaders(m));
-  });
-}

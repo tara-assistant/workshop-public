@@ -18,8 +18,8 @@ node --test portfolio/release-inputs.test.mjs portfolio/build-pages.test.mjs
 node portfolio/build-pages.mjs
 ```
 
-The build makes a new `dist/` containing only the portfolio, catalogued browser files and compatibility assets. It refuses to overwrite an existing output directory. A Python-only project may be linked to its source rather than hosted as a static app.
+The build makes a fresh `dist/` containing the portfolio, favicon and only the catalogued browser files. It refuses to overwrite an existing output directory. A Python-only project may be linked to its source rather than hosted as a static app.
 
-Before the next production deployment, update and verify the Cloudflare Pages build command to `node portfolio/build-pages.mjs`, with output directory `dist`.
+The `workshop-public` Cloudflare Pages project uses `node portfolio/build-pages.mjs` with output directory `dist`. Verify the production build and live route after each approved merge.
 
 Original work is copyright © 2026 Jihad Karaki and licensed under the repository MIT License. Third-party notices are included with the relevant projects.

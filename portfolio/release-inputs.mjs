@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto';
 import { lstat, readFile, realpath } from 'node:fs/promises';
 import { extname, isAbsolute, relative, resolve, sep } from 'node:path';
 
@@ -12,9 +11,7 @@ const safePath = value => typeof value === 'string' && value.split('/').every(pa
   !/^(?:node_modules|staging|credentials?|secrets?)(?:\.|$)/i.test(part));
 const extensions = new Set(['.html', '.css', '.js', '.mjs', '.json', '.csv', '.svg', '.txt', '.webmanifest', '.png', '.jpg', '.jpeg', '.gif', '.webp', '.ico', '.woff', '.woff2']);
 const sourceCategories = new Set(['tools', 'demos', 'games']);
-export const fixedPublicFiles = ['index.html', 'favicon.svg', 'tara/index.html', 'assets/tara-avatar.jpg', 'assets/ui-manifest.json'];
-// Shared presentation assets. Each ships under a content-hashed name so a consumer can pin it.
-export const sharedUiSources = ['app-hub.css', 'app-hub-nav.css', 'app-cards.css', 'app-cards.mjs'];
+export const fixedPublicFiles = ['index.html', 'favicon.svg', 'tara/index.html'];
 const requiredProjectKeys = ['slug', 'title', 'description', 'privacy', 'status', 'sourceRoot', 'files'];
 const allowedProjectKeys = new Set([...requiredProjectKeys, 'icon', 'category']);
 
@@ -31,7 +28,7 @@ export function validatePublicCatalog(catalog, repositoryRoot, projectDir) {
       if (Object.hasOwn(item, key) && (typeof item[key] !== 'string' || !item[key].trim())) throw new Error(`Invalid public metadata for ${item.slug}: ${key}.`);
     }
     const sourceParts = typeof item.sourceRoot === 'string' ? item.sourceRoot.split('/') : [];
-    if (!safePath(item.sourceRoot) || sourceParts.length !== 2 || !sourceCategories.has(sourceParts[0]) || item.sourceRoot.toLowerCase() === 'tools/app-hub' || sourceParts.some(part => part.toLowerCase() === 'private') || isWithin(projectDir, resolve(repositoryRoot, item.sourceRoot))) throw new Error(`Unsafe source root for ${item.slug}.`);
+    if (!safePath(item.sourceRoot) || sourceParts.length !== 2 || !sourceCategories.has(sourceParts[0]) || sourceParts.some(part => part.toLowerCase() === 'private') || isWithin(projectDir, resolve(repositoryRoot, item.sourceRoot))) throw new Error(`Unsafe source root for ${item.slug}.`);
     if (!Array.isArray(item.files) || !item.files.includes('index.html')) throw new Error(`Public allowlist needs index.html: ${item.slug}.`);
     const files = new Set();
     for (const file of item.files) {
@@ -88,22 +85,3 @@ export async function readSafe(base, source) {
   scan(bytes, relative(base, source));
   return bytes;
 }
-
-export function versionedAsset(name, bytes) {
-  const digest = createHash('sha384').update(bytes).digest();
-  const ext = extname(name);
-  return { path: `assets/${name.slice(0, -ext.length)}.${digest.toString('hex').slice(0, 16)}${ext}`, integrity: `sha384-${digest.toString('base64')}` };
-}
-export async function sharedUiAssets(repositoryRoot, projectDir) {
-  const assets = [];
-  for (const name of sharedUiSources) {
-    // Line endings are normalized so a checkout on any platform yields the same pinned hash.
-    const bytes = Buffer.from((await readSafe(repositoryRoot, resolve(projectDir, 'compat', name))).toString('utf8').replace(/\r\n/g, '\n'));
-    assets.push({ name, bytes, ...versionedAsset(name, bytes) });
-  }
-  return assets;
-}
-export const uiManifest = assets => ({ schemaVersion: 1, assets: Object.fromEntries(assets.map(({ name, path, integrity }) => [name, { path, integrity }])) });
-export const publicRepoBase = 'https://github.com/tara-assistant/workshop-public/tree/main/';
-export const publicCards = catalog => catalog.projects.map(({ slug, title, icon, category, status, description, privacy, sourceRoot }) =>
-  ({ title, icon, category, status, description, privacy, href: `/${slug}/`, repo: publicRepoBase + sourceRoot }));
