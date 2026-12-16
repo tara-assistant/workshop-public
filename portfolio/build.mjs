@@ -1,7 +1,7 @@
 import { lstat, mkdir, readdir, writeFile } from 'node:fs/promises';
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkPath, readSafe, scan, sharedUiAssets, uiManifest, validatePublicCatalog } from './release-inputs.mjs';
+import { checkPath, readSafe, scan, validatePublicCatalog } from './release-inputs.mjs';
 
 const projectDir = dirname(fileURLToPath(import.meta.url));
 const repositoryRoot = resolve(projectDir, '..');
@@ -35,16 +35,11 @@ async function listFiles(root, prefix = '') {
   return files.sort();
 }
 
-const uiAssets = await sharedUiAssets(repositoryRoot, projectDir);
 const page = (await readSafe(repositoryRoot, resolve(projectDir, 'index.html'))).toString('utf8');
 const files = new Map([
   ['index.html', Buffer.from(page)],
   ['favicon.svg', await readSafe(repositoryRoot, resolve(projectDir, 'favicon.svg'))],
   ['tara/index.html', await readSafe(repositoryRoot, resolve(projectDir, 'tara.html'))],
-  ['assets/tara-avatar.jpg', await readSafe(repositoryRoot, resolve(projectDir, 'compat/tara-avatar.jpg'))],
-  ['assets/ui-manifest.json', Buffer.from(`${JSON.stringify(uiManifest(uiAssets), null, 2)}
-`)],
-  ...uiAssets.map(asset => [asset.path, asset.bytes])
 ]);
 for (const item of catalog.projects) {
   const sourceRoot = resolve(repositoryRoot, item.sourceRoot);

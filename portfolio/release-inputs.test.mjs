@@ -1,10 +1,9 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { scan, sharedUiAssets, sharedUiSources, validatePublicCatalog } from './release-inputs.mjs';
+import { fixedPublicFiles, scan, validatePublicCatalog } from './release-inputs.mjs';
 
 const projectDir = dirname(fileURLToPath(import.meta.url));
 const repositoryRoot = resolve(projectDir, '..');
@@ -12,8 +11,10 @@ const catalog = JSON.parse(await readFile(resolve(projectDir, 'projects.json'), 
 
 test('catalog has the exact reviewed source roots and content allowlist', () => {
   const files = [...validatePublicCatalog(catalog, repositoryRoot, projectDir)];
-  assert.equal(files.length, 95);
+  assert.equal(files.length, 93);
+  assert.deepEqual(fixedPublicFiles, ['index.html', 'favicon.svg', 'tara/index.html']);
   assert(files.includes('favicon.svg'));
+  assert(!files.some(file => file.startsWith('assets/')));
   assert.deepEqual(catalog.projects.map(item => item.sourceRoot), [
     'tools/trip-planner', 'demos/photon-foundry', 'demos/mars-roundtrip',
     'demos/solar-explore', 'demos/sig-fft-generator', 'demos/signalos-demo', 'games/neon-breaker', 'games/voxel-city',
@@ -27,7 +28,7 @@ test('catalog has the exact reviewed source roots and content allowlist', () => 
 for (const [name, change] of [
   ['reserved Tara route', item => { item.slug = 'tara'; }],
   ['reserved assets route', item => { item.slug = 'assets'; }],
-  ['old App Hub input', item => { item.sourceRoot = 'tools/app-hub'; }],
+  ['unsupported source category', item => { item.sourceRoot = 'archive/trip-planner'; }],
   ['private source', item => { item.sourceRoot = 'private/trip-planner'; }],
   ['nested source', item => { item.sourceRoot = 'demos/a/nested'; }],
   ['absolute source', item => { item.sourceRoot = 'C:/private'; }],
@@ -35,7 +36,7 @@ for (const [name, change] of [
   ['unapproved build operation', item => { item.build = 'run-arbitrary-command'; }],
   ['hidden file', item => { item.files.push('.env'); }],
   ['executable', item => { item.files.push('server.py'); }],
-  ['file traversal', item => { item.files.push('../private-hub.html'); }],
+  ['file traversal', item => { item.files.push('../outside.html'); }],
   ['case collision', item => { item.files.push('INDEX.HTML'); }],
   ['file/directory collision', item => { item.files.push('js/app.js/index.html'); }],
   ['missing entry point', item => { item.files = ['js/app.js']; }],
@@ -61,14 +62,9 @@ test('credential scanning covers supported encodings', () => {
   assert.doesNotThrow(() => scan(Buffer.from('Visitors provide their own public token.'), 'privacy copy'));
 });
 
-test('compatibility assets retain content-addressed names and integrity', async () => {
-  const assets = await sharedUiAssets(repositoryRoot, projectDir);
-  assert.deepEqual(assets.map(asset => asset.name), sharedUiSources);
-  for (const asset of assets) {
-    assert.match(asset.path, /^assets\/[a-z-]+\.[0-9a-f]{16}\.(?:css|mjs)$/);
-    assert.equal(asset.integrity, `sha384-${createHash('sha384').update(asset.bytes).digest('base64')}`);
-    assert(!asset.bytes.includes(13));
-  }
+test('portfolio markup does not reference unbundled asset files', async () => {
+  const html = await readFile(resolve(projectDir, 'index.html'), 'utf8');
+  assert.doesNotMatch(html, /(?:href|src)=["'][^"']*\/assets\//i);
 });
 
 test('portfolio favicon is linked and included in the public allowlist', async () => {
