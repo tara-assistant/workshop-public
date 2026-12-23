@@ -84,7 +84,15 @@ export async function importSample(name) {
   if (!path) throw new Error('Choose one of the available sample trips.');
   const response = await fetch(here(path));
   if (!response.ok) throw new Error('The sample trip could not be loaded.');
-  return importTrip(publicPresetNote(await response.json()), { preset: name === 'sardegna' });
+  const trip = publicPresetNote(await response.json());
+  const saved = data.trips[trip.id];
+  if (saved) {
+    data.activeId = trip.id;
+    undoStack = [];
+    persist();
+    return { ok: true, id: trip.id, warnings: lint(saved) };
+  }
+  return importTrip(trip, { preset: name === 'sardegna' });
 }
 
 export const presetPresent = () => !!data.trips[PRESET_ID];

@@ -11,6 +11,11 @@ import { reorderBases, remapDayState, remapPacking } from './bases.mjs';
 
 const $ = (id) => document.getElementById(id);
 const FIRST_RUN_HINT_KEY = 'trip-planner:first-run-hint:v1';
+const SAMPLE_TRIPS = [
+  { name: 'sardegna', title: 'Sardegna', details: '12-day island sample with credited day photos.', action: 'Explore Sardegna' },
+  { name: 'portugal', title: 'Portugal', details: 'Six-day illustrative demo. Dates are examples, not confirmed travel.', action: 'Explore Portugal demo' },
+  { name: 'amsterdam', title: 'Amsterdam New Year from Delft', details: 'Four-day New Year demo from Delft. Illustrative dates, not booked travel.', action: 'Explore Amsterdam sample' }
+];
 
 const ui = {
   phase: 'all',           // phase filter: 'all' or phase id
@@ -525,11 +530,17 @@ function render() {
 }
 
 async function loadSample(name) {
+  const report = (text) => {
+    if ($('tripMenuDlg').open) {
+      $('sampleTripError').textContent = text;
+      $('sampleTripError').hidden = false;
+    } else notice(text);
+  };
   try {
     const result = await store.importSample(name);
     if (!result.ok) {
-      notice('This sample could not be opened: ' + result.errors.slice(0, 4).map((error) => `${error.path} ${error.message}`).join('; '));
-      return;
+      report('This sample could not be opened: ' + result.errors.slice(0, 4).map((error) => `${error.path} ${error.message}`).join('; '));
+      return false;
     }
     const trip = store.active();
     const firstDay = trip?.phases?.[0]?.days?.[0];
@@ -537,12 +548,17 @@ async function loadSample(name) {
     ui.focusDay = null;
     ui.phase = 'all';
     ui.selectedId = null;
+    librarySelectedId = trip?.id || null;
     notice('');
+    $('sampleTripError').hidden = true;
+    if ($('tripMenuDlg').open) $('tripMenuDlg').close();
     render();
     requestAnimationFrame(() => { mapView?.map?.resize(); mapView?.fit(); });
     toast(`Opened ${trip.title}. It is saved in this browser.`);
+    return true;
   } catch (error) {
-    notice(`Could not load the sample. ${error.message}`);
+    report(`Could not load the sample. ${error.message}`);
+    return false;
   }
 }
 
@@ -567,7 +583,7 @@ function showEmpty() {
   $('tripMark').hidden = true;
   $('undoBtn').hidden = true;
   $('mapCaption').textContent = '';
-  const sampleCard = (title, details, action, name) => h('article', { class: 'empty-sample' },
+  const sampleCard = ({ title, details, action, name }) => h('article', { class: 'empty-sample' },
     h('h3', { text: title }),
     h('p', { text: details }),
     h('button', { class: 'btn empty-sample-action', type: 'button', onClick: () => loadSample(name) }, action));
@@ -577,10 +593,7 @@ function showEmpty() {
     makeFirstRunHint(),
     h('section', { class: 'empty-examples', 'aria-labelledby': 'emptyExamplesTitle' },
       h('div', { class: 'empty-section-head' }, h('h2', { id: 'emptyExamplesTitle', text: 'Take a look around' }), h('span', { text: 'Three sample trips' })),
-      h('div', { class: 'empty-sample-grid' },
-        sampleCard('Sardegna', '12-day sample across the island, with credited day photos.', 'Explore Sardegna', 'sardegna'),
-        sampleCard('Portugal', 'Six-day illustrative demo. Dates are examples, not confirmed travel.', 'Explore Portugal demo', 'portugal'),
-        sampleCard('Amsterdam New Year from Delft', 'Four-day New Year demo from Delft. Illustrative dates, not booked travel.', 'Explore Amsterdam sample', 'amsterdam'))),
+      h('div', { class: 'empty-sample-grid' }, SAMPLE_TRIPS.map(sampleCard))),
     h('section', { class: 'empty-start', 'aria-labelledby': 'emptyStartTitle' },
       h('h2', { id: 'emptyStartTitle', text: 'Or make it yours' }),
       h('p', { text: 'Use the trip skill with your agent and import its JSON, create a trip yourself, or import a file you already have.' }),
@@ -1135,6 +1148,9 @@ function renderLibrary() {
           h('small', { text: [trip.destination, fmtRange(trip.startDate, trip.endDate), `${trip.progress.done}/${trip.progress.total} visited`, trip.preset ? 'Preset' : ''].filter(Boolean).join(' · ') }))));
   }));
   syncLibraryActions(trips);
+  $('sampleTripList').replaceChildren(...SAMPLE_TRIPS.map((sample) => h('li', { class: 'sample-trip-item' },
+    h('div', { class: 'sample-trip-copy' }, h('strong', { text: sample.title }), h('small', { text: sample.details })),
+    h('button', { class: 'btn sample-trip-action', type: 'button', text: 'Use sample', onClick: () => { $('sampleTripError').hidden = true; loadSample(sample.name); } }))));
   $('presetBtn').hidden = store.presetPresent();
 }
 
