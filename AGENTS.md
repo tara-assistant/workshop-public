@@ -1,12 +1,17 @@
 # Public Workshop instructions
 
-## Public release workflow
+Everything here is public. Nothing private, personal or secret goes in. If something might be, stop and ask Jihad.
 
-- Carry every change intended for the public site through a feature branch, pull request, required checks, review, and approved merge. This workflow applies to public-site changes only; private-only work does not require public deployment or live-route checks.
-- Run locally only the tests for what you changed. GitHub runs all of them. After the merge, open the live page once. If the change is not there yet, read the newest Cloudflare Pages check on the merge commit, not an older one that was replaced.
-- Keep public READMEs accurate about canonical source and build commands.
-- Public apps may request visitors' own browser-safe keys; keep them only in visitors' browsers.
-- Keep unapproved work private. When Jihad approves a public release, transfer the approved original source and required assets into the public repository. Verify the source and checks before removing the private source copy; complete that private removal with a reviewed private commit and push.
-- Local deletion does not update a remote repository or erase Git history. Never rewrite history without explicit approval.
-- Pause if a public release would expose private or sensitive material, or if approval is missing. Local cleanup does not authorize publication, production merges, or hosting changes.
-- An explicit request to push authorizes normal reviewed commits and pushes, not deletion of repositories or their history.
+## Publishing
+
+- Publish only what Jihad approved. When he asks to push or publish something, that is the approval for it.
+- One branch, one pull request, merge when the GitHub check passes, delete the branch, leave this folder on `main`, up to date. The merge puts the site live.
+- Test locally only what you changed. GitHub tests everything.
+- If the site changed, open the live page once. If the change is not there yet, read the newest Cloudflare Pages check on the merge commit.
+
+## Rules
+
+- Keep READMEs true: where the source is and how to build it.
+- An app may ask visitors for their own browser-safe keys. Keep them only in the visitor's browser.
+- When a private project goes public, copy only its approved files here, then remove the private copy in the next private save.
+- Never force-push, rewrite history or delete a repository unless Jihad asks for exactly that.
