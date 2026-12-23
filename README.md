@@ -14,7 +14,7 @@ Public source for Jihad's portfolio, Tara's work, demos, games and tools. Each p
 
 ## Build and checks
 
-Use Node.js 22 and Python 3.12. From the repository root:
+Use Node.js 22 and Python 3.12. GitHub Actions runs the complete suite and build below. Locally, run only the tests relevant to your changes; see [`AGENTS.md`](AGENTS.md).
 
 ```sh
 node --test portfolio/release-inputs.test.mjs portfolio/build-pages.test.mjs portfolio/work-filters.test.mjs
@@ -24,6 +24,6 @@ node portfolio/build-pages.mjs
 
 The build makes a fresh `dist/` containing the portfolio, favicon and only the catalogued browser files. It refuses to overwrite an existing output directory. A Python-only project may be linked to its source rather than hosted as a static app.
 
-The `workshop-public` Cloudflare Pages project uses `node portfolio/build-pages.mjs` with output directory `dist`. Verify the production build and live route after each approved merge.
+The `workshop-public` Cloudflare Pages project uses `node portfolio/build-pages.mjs` with output directory `dist`. See [`AGENTS.md`](AGENTS.md) for the post-merge Pages check and single live-page verification.
 
 Original work is copyright © 2026 Jihad Karaki and licensed under the repository MIT License. Third-party notices are included with the relevant projects.

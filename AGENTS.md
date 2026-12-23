@@ -2,7 +2,8 @@
 
 ## Public release workflow
 
-- Carry every change intended for the public site through a feature branch, pull request, required checks, review, approved merge, production deployment, and live-route verification. This workflow applies to public-site changes only; private-only work does not require public deployment or live-route checks.
+- Carry every change intended for the public site through a feature branch, pull request, required checks, review, and approved merge. This workflow applies to public-site changes only; private-only work does not require public deployment or live-route checks.
+- Run locally only the tests for what you changed. GitHub runs all of them. After the merge, the Cloudflare Pages check on the merge commit shows whether it was published. Then open the live page once.
 - Keep public READMEs accurate about canonical source and build commands.
 - Public apps may request visitors' own browser-safe keys; keep them only in visitors' browsers.
 - Keep unapproved work private. When Jihad approves a public release, transfer the approved original source and required assets into the public repository. Verify the source and checks before removing the private source copy; complete that private removal with a reviewed private commit and push.

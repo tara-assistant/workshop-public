@@ -109,7 +109,9 @@ h1 span { color: var(--accent) }
 .rows a:hover h3 { color: var(--accent) }
 .rows h3 { color: var(--ink); font-size: clamp(1.05rem,1.45vw,1.36rem); font-weight: 600; letter-spacing: -.025em; line-height: 1.35 }
 .projects a { grid-template-columns: 29% 1fr auto }
-.ai-tag { display: inline-block; margin-left: .45em; padding: .15em .55em; border: 1px solid #8c422e66; border-radius: 4px; color: var(--rust); font: 600 .68rem/1.5 'Segoe UI',system-ui,sans-serif; letter-spacing: 0; white-space: nowrap; vertical-align: middle }
+.ai-credit { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-left: .45em; vertical-align: middle }
+.ai-tag { display: inline-block; padding: .15em .55em; border: 1px solid #8c422e66; border-radius: 4px; color: var(--rust); font: 600 .68rem/1.5 'Segoe UI',system-ui,sans-serif; letter-spacing: 0; white-space: nowrap }
+.ai-meta { color: var(--muted); font: 400 .68rem/1.25 'Segoe UI',system-ui,sans-serif; letter-spacing: 0; white-space: nowrap }
 .destination,.papers a::after { color: var(--accent); font-size: .88rem; font-weight: 600 }
 .destination::after,.papers a::after { content: '↗'; font-size: 1.13rem; margin-left: 9px }
 #work { padding-bottom: 18px }
@@ -417,10 +419,10 @@ mask-image: radial-gradient(ellipse 62% 66% at 50% 50%, #000 4%, #000c 42%, #000
           <h3>ProLifter</h3><span>A platform for managing strength sports competitions.</span><span class="destination">Documentation</span>
         </a></li>
         <li data-featured="true" data-kind="experiment"><a href="/solar-explore/">
-          <h3>Solar Explorer <span class="ai-tag">Built with Tara</span></h3><span>A 3D exploration of the Solar System and surrounding space.</span><span class="destination">Open demo</span>
+          <h3>Solar Explorer <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>A 3D exploration of the Solar System and surrounding space.</span><span class="destination">Open demo</span>
         </a></li>
         <li data-featured="true" data-kind="tool"><a href="/trip-planner/">
-          <h3>Trip Planner <span class="ai-tag">Built with Tara</span></h3><span>A browser tool for planning and sharing multi-day itineraries.</span><span class="destination">Open tool</span>
+          <h3>Trip Planner <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>A browser tool for planning and sharing multi-day itineraries.</span><span class="destination">Open tool</span>
         </a></li>
         <li data-kind="tool"><a href="https://github.com/karakijihad/trio-cc">
           <h3>trio-cc</h3><span>A Claude Code plugin that runs parallel reviews with Codex and checks findings against the source.</span><span class="destination">Source code</span>
@@ -432,31 +434,31 @@ mask-image: radial-gradient(ellipse 62% 66% at 50% 50%, #000 4%, #000c 42%, #000
           <h3>tesseract-benchmark</h3><span>A framework for comparing agent systems on the same tasks. The evaluation and methodology are still in development.</span><span class="destination">Source code</span>
         </a></li>
         <li data-kind="experiment"><a href="/camera-lens/">
-          <h3>Lens Lab <span class="ai-tag">Built with Tara</span></h3><span>An interactive 3D camera lens and illustrative ray tracer.</span><span class="destination">Open demo</span>
+          <h3>Lens Lab <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>An interactive 3D camera lens and illustrative ray tracer.</span><span class="destination">Open demo</span>
         </a></li>
         <li data-kind="experiment"><a href="/humanoid-simulation/">
-          <h3>Humanoid walk and turn <span class="ai-tag">Built with Tara</span></h3><span>A replay of recorded humanoid walking and turning simulations.</span><span class="destination">Open replay</span>
+          <h3>Humanoid walk and turn <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>A replay of recorded humanoid walking and turning simulations.</span><span class="destination">Open replay</span>
         </a></li>
         <li data-kind="experiment"><a href="/photon-foundry/">
-          <h3>Photon Foundry <span class="ai-tag">Built with Tara</span></h3><span>An illustrative calculator for a speculative photon-sail concept.</span><span class="destination">Open demo</span>
+          <h3>Photon Foundry <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>An illustrative calculator for a speculative photon-sail concept.</span><span class="destination">Open demo</span>
         </a></li>
         <li data-kind="experiment"><a href="/mars-roundtrip/">
-          <h3>Earth to Mars <span class="ai-tag">Built with Tara</span></h3><span>An interactive first-order model of a round trip between planets.</span><span class="destination">Open demo</span>
+          <h3>Earth to Mars <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>An interactive first-order model of a round trip between planets.</span><span class="destination">Open demo</span>
         </a></li>
         <li data-kind="experiment"><a href="/signalos-demo/">
-          <h3>SignalOS <span class="ai-tag">Built with Tara</span></h3><span>A revenue diagnostics interface with fictional data.</span><span class="destination">Open demo</span>
+          <h3>SignalOS <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>A revenue diagnostics interface with fictional data.</span><span class="destination">Open demo</span>
         </a></li>
         <li data-kind="game"><a href="/neon-breaker/">
-          <h3>Neon Breaker <span class="ai-tag">Built with Tara</span></h3><span>A browser brick-breaker game.</span><span class="destination">Play game</span>
+          <h3>Neon Breaker <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>A browser brick-breaker game.</span><span class="destination">Play game</span>
         </a></li>
         <li data-kind="game"><a href="/voxel-city/">
-          <h3>Voxel City <span class="ai-tag">Built with Tara</span></h3><span>A procedural floating city that grows through five eras.</span><span class="destination">Play game</span>
+          <h3>Voxel City <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>A procedural floating city that grows through five eras.</span><span class="destination">Play game</span>
         </a></li>
         <li data-kind="experiment"><a href="/sig-fft-generator/">
-          <h3>Signal FFT generator <span class="ai-tag">Built with Tara</span></h3><span>Generate a signal and inspect its frequency spectrum in your browser.</span><span class="destination">Open demo</span>
+          <h3>Signal FFT generator <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>Generate a signal and inspect its frequency spectrum in your browser.</span><span class="destination">Open demo</span>
         </a></li>
         <li data-kind="experiment"><a href="https://github.com/tara-assistant/workshop-public/tree/main/tools/gesture-control-poc">
-          <h3>Gesture Control POC <span class="ai-tag">Built with Tara</span></h3><span>An experimental Windows webcam prototype mapping a few hand gestures to mouse actions.</span><span class="destination">Source code</span>
+          <h3>Gesture Control POC <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>An experimental Windows webcam prototype mapping a few hand gestures to mouse actions.</span><span class="destination">Source code</span>
         </a></li>
       </ul>
     </section>
@@ -583,6 +585,21 @@ mask-image: radial-gradient(ellipse 62% 66% at 50% 50%, #000 4%, #000c 42%, #000
   const buttons = filters.querySelectorAll('button');
   const rows = document.querySelectorAll('.projects li');
   const results = document.querySelector('#results');
+  function renderAiCredits() {
+    document.querySelectorAll('.ai-tag').forEach(tag => {
+      const model = tag.dataset.model?.trim();
+      const effort = tag.dataset.effort?.trim();
+      if (!model || !effort) return;
+      const credit = document.createElement('span');
+      credit.className = 'ai-credit';
+      const details = document.createElement('small');
+      details.className = 'ai-meta';
+      details.textContent = `${model}, ${effort}.`;
+      tag.replaceWith(credit);
+      credit.append(tag, details);
+    });
+  }
+
   function selectFilter(kind) {
     let count = 0;
     rows.forEach(row => {
@@ -599,6 +616,7 @@ mask-image: radial-gradient(ellipse 62% 66% at 50% 50%, #000 4%, #000c 42%, #000
   }
   buttons.forEach(button => button.addEventListener('click',() => selectFilter(button.dataset.filter)));
   filters.hidden = false;
+  renderAiCredits();
   selectFilter(initialFilterFromQuery(window.location.search));
   updateGuide();
 })();
