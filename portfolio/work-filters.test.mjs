@@ -4,7 +4,7 @@ import test from 'node:test';
 import vm from 'node:vm';
 
 const html = await readFile(new URL('./index.html', import.meta.url), 'utf8');
-const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
+const readme = (await readFile(new URL('../README.md', import.meta.url), 'utf8')).replace(/\r\n/g, '\n');
 const requestedIntro = `In 2026, I (@karakijihad) built my own AI agent, Tara. We work together on research, writing, code and testing. I decide what to pursue and what to share.
 
 Tara runs on TESSERACT (https://tesseract.metaengineershub.com), the system I'm building. From there, Tara writes the code, tests it, publishes it and manages this repository.
@@ -19,14 +19,18 @@ const parsedRows = [...section.matchAll(/<li ([^>]+)><a href="([^"]+)">\s*<h3>([
   const [, attrs, href, heading] = match;
   const kind = attrs.match(/data-kind="([^"]+)"/)?.[1];
   const featured = attrs.includes('data-featured="true"') ? 'true' : undefined;
-  const title = heading.replace(/<span[\s\S]*?<\/span>/g, '').trim();
-  return { dataset: { kind, featured }, href, title, tagged: heading.includes('Built with Tara') };
+  const metadata = heading.match(/<span class="ai-tag" data-model="([^"]+)" data-effort="([^"]+)">Built with Tara<\/span>/);
+  const title = heading.replace(/<[^>]*>/g, '').replace('Built with Tara', '').trim();
+  return { dataset: { kind, featured }, href, title, tagged: Boolean(metadata), model: metadata?.[1], effort: metadata?.[2] };
 });
 const filterHtml = html.match(/<div class="filters"[^>]*>([\s\S]*?)<\/div>/)?.[1];
 assert(filterHtml, 'Filter group must exist');
 const buttonDefinitions = [...filterHtml.matchAll(/<button[^>]*data-filter="([^"]+)"[^>]*>([^<]+)<\/button>/g)].map(([, id, label]) => ({ id, label }));
 const script = html.match(/  function selectFilter\(kind\) \{[\s\S]*?  selectFilter\(initialFilterFromQuery\(window\.location\.search\)\);/)?.[0];
 assert(script, 'Real filter logic and query initialization must exist');
+const creditRenderer = html.match(/  function renderAiCredits\(\) \{[\s\S]*?\n  \}/m)?.[0];
+assert(creditRenderer, 'Tagged projects must render their model and effort');
+assert.match(html, /filters\.hidden = false;\s*renderAiCredits\(\);/);
 
 function createRuntime(search = '') {
   const rows = parsedRows.map(project => {
@@ -41,12 +45,25 @@ function createRuntime(search = '') {
   }));
   const filters = { hidden: true };
   const results = { textContent: '' };
-  vm.runInNewContext(script, { buttons, rows, filters, results, queue() {}, URLSearchParams, window: { location: { search } } });
+  vm.runInNewContext(script, { buttons, rows, filters, results, renderAiCredits() {}, queue() {}, URLSearchParams, window: { location: { search } } });
   return {
     rows, buttons, filters, results,
     visible: () => rows.filter(row => !row.hidden).map(row => row.title),
     choose: id => buttons.find(button => button.dataset.filter === id).click()
   };
+}
+
+function renderCredits(entries) {
+  const tags = entries.map(({ model, effort }) => ({
+    dataset: { model, effort },
+    replaceWith(wrapper) { this.wrapper = wrapper; }
+  }));
+  const document = {
+    querySelectorAll(selector) { assert.equal(selector, '.ai-tag'); return tags; },
+    createElement(tagName) { return { tagName, children: [], append(...nodes) { this.children.push(...nodes); } }; }
+  };
+  vm.runInNewContext(`${creditRenderer}\nrenderAiCredits();`, { document });
+  return tags.map(tag => tag.wrapper);
 }
 
 const expected = {
@@ -88,6 +105,21 @@ test('the Tara permalink selects its tab and new labelled projects join automati
   runtime.choose('tara');
   assert.deepEqual(runtime.visible(), [...expected.tara, 'Future project']);
   assert.equal(runtime.results.textContent, '12 projects shown');
+});
+
+test('every Tara label shows its model and effort, including future tagged projects', () => {
+  const tagged = parsedRows.filter(row => row.tagged);
+  assert.equal(tagged.length, 11);
+  assert(tagged.every(row => row.model === 'GPT-6 Luna' && row.effort === 'high effort'));
+
+  const rendered = renderCredits(tagged);
+  assert.equal(rendered.length, 11);
+  assert.equal(rendered[0].className, 'ai-credit');
+  assert.equal(rendered[0].children[1].className, 'ai-meta');
+  assert.equal(rendered[0].children[1].textContent, 'GPT-6 Luna, high effort.');
+
+  const future = renderCredits([{ model: 'Future Model', effort: 'medium effort' }]);
+  assert.equal(future[0].children[1].textContent, 'Future Model, medium effort.');
 });
 
 test('collaboration badges, TESSERACT copy and company destination are present', () => {
