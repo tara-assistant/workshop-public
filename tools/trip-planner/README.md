@@ -11,7 +11,7 @@ cd tools/trip-planner
 node serve.mjs
 ```
 
-Open http://127.0.0.1:8766 over HTTP; opening index.html directly cannot load the modules. A fresh browser shows an empty start screen with three sample trips and paths to create or import a plan. Choose a sample only when you want to add it. To import a schema-v1 `.json` file later, open **Menu → My trips → Import JSON or GPX**. Use **Menu → Share and export → Download trip JSON** for a full backup.
+Open http://127.0.0.1:8766 over HTTP; opening index.html directly cannot load the modules. A fresh browser shows an empty start screen with three sample trips and paths to create or import a plan. When a trip is open, go to Menu → My trips to choose any of the three samples; using one adds it to this browser and opens it, while your existing trips remain saved. To import a schema-v1 `.json` file later, open **Menu → My trips → Import JSON or GPX**. Use **Menu → Share and export → Download trip JSON** for a full backup.
 
 View days and stops on the map, open directions, check off stops and packing items, and edit or rearrange bases, days and stops. Weather loads automatically for located stops in expanded dated days inside visible, expanded bases. It shows a condition glyph and Celsius low-to-high range; accessible labels and tooltips distinguish forecasts from historical typical conditions. Collapsed days request no new weather and show no summary.
 

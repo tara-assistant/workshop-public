@@ -84,6 +84,20 @@ test('all three sample trips load only when explicitly requested', async (t) => 
   for (const name of Object.keys(samplePaths)) assert.ok(requests.some((path) => path.endsWith(samplePaths[name])));
 });
 
+test('reselecting a saved sample opens its local copy without duplicates or overwriting edits', async (t) => {
+  const { store } = await isolatedStore(t);
+  await store.init();
+  const first = await store.importSample('portugal');
+  assert.equal(first.ok, true);
+  store.patch((trip) => { trip.title = 'My saved Portugal edits'; });
+
+  const second = await store.importSample('portugal');
+  assert.equal(second.ok, true);
+  assert.equal(second.id, first.id);
+  assert.equal(store.active().title, 'My saved Portugal edits');
+  assert.equal(store.list().length, 1);
+});
+
 test('sample loader rejects names outside the shipped allowlist', async (t) => {
   const { store, requests } = await isolatedStore(t);
   await store.init();

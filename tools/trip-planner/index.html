@@ -100,6 +100,12 @@
                   <button class="btn btn-danger management-control" id="deleteSelectedTripBtn" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M10 11v6m4-6v6M6.5 7l.8 14h9.4l.8-14M9 7V4h6v3"/></svg><span>Delete</span></button>
                 </div>
               </section>
+              <section class="library-samples" aria-labelledby="sampleTripsTitle">
+                <h4 id="sampleTripsTitle">Available sample trips</h4>
+                <p class="hint">Use a sample to add it to this browser and open it. Your other trips stay saved.</p>
+                <ul class="sample-trip-list" id="sampleTripList" aria-label="Available sample trips"></ul>
+                <p class="error" id="sampleTripError" role="alert" hidden></p>
+              </section>
               <div class="menu-page-actions">
                 <button class="btn btn-primary" id="newTripBtn" type="button">New trip</button>
                 <button class="btn" id="importBtn" type="button">Import JSON or GPX</button>
