@@ -355,7 +355,7 @@ mask-image: radial-gradient(ellipse 62% 66% at 50% 50%, #000 4%, #000c 42%, #000
         <h2 id="tesseract-title">TESSERACT</h2>
       </div>
       <div>
-        <p>To keep working with Tara and other AI agents across longer projects, I built TESSERACT. It’s the system I’m developing and testing now.</p>
+        <p>To keep working with Tara and other AI agents across longer projects, I built TESSERACT. It’s the system I’m developing and testing now. Tara runs on it, and every project marked “Built with Tara” was made there.</p>
         <a class="inline" href="https://tesseract.metaengineershub.com/">Visit TESSERACT <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
       </div>
     </section>
@@ -397,6 +397,7 @@ mask-image: radial-gradient(ellipse 62% 66% at 50% 50%, #000 4%, #000c 42%, #000
         <h2 id="work-title">Selected <em>work</em></h2>
         <div class="filters" role="group" aria-label="Filter work by category" hidden>
           <button type="button" aria-pressed="true" data-filter="featured">Featured</button>
+          <button type="button" aria-pressed="false" data-filter="tara">Built with Tara</button>
           <button type="button" aria-pressed="false" data-filter="product">Products</button>
           <button type="button" aria-pressed="false" data-filter="tool">Tools</button>
           <button type="button" aria-pressed="false" data-filter="experiment">Experiments</button>
@@ -585,7 +586,7 @@ mask-image: radial-gradient(ellipse 62% 66% at 50% 50%, #000 4%, #000c 42%, #000
   function selectFilter(kind) {
     let count = 0;
     rows.forEach(row => {
-      const matches = kind === 'all' || (kind === 'featured' && row.dataset.featured === 'true') || kind === row.dataset.kind;
+      const matches = kind === 'all' || (kind === 'featured' && row.dataset.featured === 'true') || (kind === 'tara' && row.querySelector('.ai-tag')) || kind === row.dataset.kind;
       row.hidden = !matches;
       if (matches) count++;
     });
@@ -593,9 +594,12 @@ mask-image: radial-gradient(ellipse 62% 66% at 50% 50%, #000 4%, #000c 42%, #000
     results.textContent = count + (count === 1 ? ' project shown' : ' projects shown');
     queue();
   }
+  function initialFilterFromQuery(search) {
+    return new URLSearchParams(search).get('work') === 'tara' ? 'tara' : 'featured';
+  }
   buttons.forEach(button => button.addEventListener('click',() => selectFilter(button.dataset.filter)));
   filters.hidden = false;
-  selectFilter('featured');
+  selectFilter(initialFilterFromQuery(window.location.search));
   updateGuide();
 })();
 </script>

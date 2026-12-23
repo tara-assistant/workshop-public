@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Test public input boundaries and portfolio bundle
-        run: node --test portfolio/release-inputs.test.mjs portfolio/build-pages.test.mjs
+        run: node --test portfolio/release-inputs.test.mjs portfolio/build-pages.test.mjs portfolio/work-filters.test.mjs
       - name: Test Trip Planner
         working-directory: tools/trip-planner
         run: node --test
