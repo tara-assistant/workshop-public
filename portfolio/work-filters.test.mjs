@@ -67,11 +67,11 @@ function renderCredits(entries) {
 }
 
 const expected = {
-  featured: ['TESSERACT', 'MetaEngineers Metaverse', 'ProLifter', 'Solar Explorer', 'Trip Planner'],
-  tara: ['Solar Explorer', 'Trip Planner', 'Lens Lab', 'Humanoid walk and turn', 'Photon Foundry', 'Earth to Mars', 'SignalOS', 'Neon Breaker', 'Voxel City', 'Signal FFT generator', 'BRUTALISM & BOTANY', 'Foundry Engine Lab', 'Little Elsewhere', 'Pelagic', 'Orbital Debris Audit', 'The Pelican Ride', 'Gesture Control POC'],
+  featured: ['TESSERACT', 'MetaEngineers Metaverse', 'ProLifter', 'BRUTALISM & BOTANY', 'Foundry Engine Lab', 'Pelagic', 'The Pelican Ride', 'Solar Explorer', 'Trip Planner'],
+  tara: ['BRUTALISM & BOTANY', 'Foundry Engine Lab', 'Pelagic', 'The Pelican Ride', 'Solar Explorer', 'Trip Planner', 'Lens Lab', 'Humanoid walk and turn', 'Photon Foundry', 'Earth to Mars', 'SignalOS', 'Neon Breaker', 'Voxel City', 'Signal FFT generator', 'Little Elsewhere', 'Orbital Debris Audit', 'Gesture Control POC'],
   product: ['TESSERACT', 'MetaEngineers Metaverse', 'ProLifter'],
   tool: ['Trip Planner', 'trio-cc', 'my-claude-setup', 'tesseract-benchmark'],
-  experiment: ['Solar Explorer', 'Lens Lab', 'Humanoid walk and turn', 'Photon Foundry', 'Earth to Mars', 'SignalOS', 'Signal FFT generator', 'BRUTALISM & BOTANY', 'Foundry Engine Lab', 'Little Elsewhere', 'Pelagic', 'Orbital Debris Audit', 'The Pelican Ride', 'Gesture Control POC'],
+  experiment: ['BRUTALISM & BOTANY', 'Foundry Engine Lab', 'Pelagic', 'The Pelican Ride', 'Solar Explorer', 'Lens Lab', 'Humanoid walk and turn', 'Photon Foundry', 'Earth to Mars', 'SignalOS', 'Signal FFT generator', 'Little Elsewhere', 'Orbital Debris Audit', 'Gesture Control POC'],
   game: ['Neon Breaker', 'Voxel City']
 };
 
@@ -80,7 +80,7 @@ test('Featured is first and remains the default; categories stay separate', () =
   assert.deepEqual(runtime.buttons.map(button => button.dataset.filter), ['featured', 'tara', 'product', 'tool', 'experiment', 'game', 'all']);
   assert.equal(runtime.filters.hidden, false);
   assert.deepEqual(runtime.visible(), expected.featured);
-  assert.equal(runtime.results.textContent, '5 projects shown');
+  assert.equal(runtime.results.textContent, '9 projects shown');
   for (const [id, titles] of Object.entries(expected)) {
     runtime.choose(id);
     assert.deepEqual(runtime.visible(), titles, `Wrong rows for ${id}`);
