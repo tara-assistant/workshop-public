@@ -7,7 +7,7 @@ How the app works is in `README.md`, the trip file in `PLAN-CONTRACT.md`, what t
 - `.agents/skills/trip-planner/` is the one skill package. Its folder name matches the `name` in `SKILL.md`.
 - `samples/` holds three approved trips: Sardegna (the preset), Portugal and Amsterdam (illustrative). Add no other without approval.
 - Unit tests sit beside the code and run on GitHub. Everything else made while working (scripts, screenshots, trials, notes) goes in `tests/local/`, which is never published. Leave nothing at this folder's root.
-- Preview with `node serve.mjs` from this folder. Test in a fresh browser profile, never in one that holds saved trips.
+- Preview with `PORT=0 node serve.mjs` from this folder: it prints its address, and a new address has no saved trips. One server is enough for a piece of work. Check what your change touches, once (`TESTING.md`).
 
 ## What the app is
 

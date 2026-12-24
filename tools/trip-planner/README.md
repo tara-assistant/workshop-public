@@ -87,7 +87,7 @@ node serve.mjs
 node --test
 ```
 
-Serve it over HTTP. Opening `index.html` as a file will not load the modules. The server binds only to `127.0.0.1`, serves this folder whatever the working directory, and refuses paths outside it. Use port 8766 for project checks. See [TESTING.md](TESTING.md) for the browser checklist.
+Serve it over HTTP. Opening `index.html` as a file will not load the modules. The server binds only to `127.0.0.1`, serves this folder whatever the working directory, and refuses paths outside it. For a check, `PORT=0 node serve.mjs` picks a free port and prints its address. See [TESTING.md](TESTING.md) for what to check.
 
 ## Updates and releases
 
