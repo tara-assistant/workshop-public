@@ -20,7 +20,7 @@ const parsedRows = [...section.matchAll(/<li ([^>]+)><a href="([^"]+)">\s*<h3>([
   const kind = attrs.match(/data-kind="([^"]+)"/)?.[1];
   const featured = attrs.includes('data-featured="true"') ? 'true' : undefined;
   const metadata = heading.match(/<span class="ai-tag" data-model="([^"]+)" data-effort="([^"]+)">Built with Tara<\/span>/);
-  const title = heading.replace(/<[^>]*>/g, '').replace('Built with Tara', '').trim();
+  const title = heading.replace(/<[^>]*>/g, '').replace('Built with Tara', '').replace(/&amp;/g, '&').trim();
   return { dataset: { kind, featured }, href, title, tagged: Boolean(metadata), model: metadata?.[1], effort: metadata?.[2] };
 });
 const filterHtml = html.match(/<div class="filters"[^>]*>([\s\S]*?)<\/div>/)?.[1];
@@ -68,10 +68,10 @@ function renderCredits(entries) {
 
 const expected = {
   featured: ['TESSERACT', 'MetaEngineers Metaverse', 'ProLifter', 'Solar Explorer', 'Trip Planner'],
-  tara: ['Solar Explorer', 'Trip Planner', 'Lens Lab', 'Humanoid walk and turn', 'Photon Foundry', 'Earth to Mars', 'SignalOS', 'Neon Breaker', 'Voxel City', 'Signal FFT generator', 'Gesture Control POC'],
+  tara: ['Solar Explorer', 'Trip Planner', 'Lens Lab', 'Humanoid walk and turn', 'Photon Foundry', 'Earth to Mars', 'SignalOS', 'Neon Breaker', 'Voxel City', 'Signal FFT generator', 'BRUTALISM & BOTANY', 'Foundry Engine Lab', 'Little Elsewhere', 'Pelagic', 'Orbital Debris Audit', 'The Pelican Ride', 'Gesture Control POC'],
   product: ['TESSERACT', 'MetaEngineers Metaverse', 'ProLifter'],
   tool: ['Trip Planner', 'trio-cc', 'my-claude-setup', 'tesseract-benchmark'],
-  experiment: ['Solar Explorer', 'Lens Lab', 'Humanoid walk and turn', 'Photon Foundry', 'Earth to Mars', 'SignalOS', 'Signal FFT generator', 'Gesture Control POC'],
+  experiment: ['Solar Explorer', 'Lens Lab', 'Humanoid walk and turn', 'Photon Foundry', 'Earth to Mars', 'SignalOS', 'Signal FFT generator', 'BRUTALISM & BOTANY', 'Foundry Engine Lab', 'Little Elsewhere', 'Pelagic', 'Orbital Debris Audit', 'The Pelican Ride', 'Gesture Control POC'],
   game: ['Neon Breaker', 'Voxel City']
 };
 
@@ -87,14 +87,14 @@ test('Featured is first and remains the default; categories stay separate', () =
     for (const button of runtime.buttons) assert.equal(button.attributes['aria-pressed'], String(button.dataset.filter === id));
   }
   runtime.choose('all');
-  assert.equal(runtime.visible().length, 17);
+  assert.equal(runtime.visible().length, 23);
   assert(!runtime.visible().includes('MetaEngineers Hub'));
 });
 
 test('the Tara permalink selects its tab and new labelled projects join automatically', () => {
   const runtime = createRuntime('?work=tara');
   assert.deepEqual(runtime.visible(), expected.tara);
-  assert.equal(runtime.results.textContent, '11 projects shown');
+  assert.equal(runtime.results.textContent, '17 projects shown');
   assert.equal(runtime.buttons.find(button => button.dataset.filter === 'tara').attributes['aria-pressed'], 'true');
 
   const future = { title: 'Future project', dataset: { kind: 'experiment' }, tagged: true, hidden: false,
@@ -104,16 +104,16 @@ test('the Tara permalink selects its tab and new labelled projects join automati
   runtime.rows.push(future, untagged);
   runtime.choose('tara');
   assert.deepEqual(runtime.visible(), [...expected.tara, 'Future project']);
-  assert.equal(runtime.results.textContent, '12 projects shown');
+  assert.equal(runtime.results.textContent, '18 projects shown');
 });
 
 test('every Tara label shows its model and effort, including future tagged projects', () => {
   const tagged = parsedRows.filter(row => row.tagged);
-  assert.equal(tagged.length, 11);
+  assert.equal(tagged.length, 17);
   assert(tagged.every(row => row.model === 'GPT-6 Luna' && row.effort === 'high effort'));
 
   const rendered = renderCredits(tagged);
-  assert.equal(rendered.length, 11);
+  assert.equal(rendered.length, 17);
   assert.equal(rendered[0].className, 'ai-credit');
   assert.equal(rendered[0].children[1].className, 'ai-meta');
   assert.equal(rendered[0].children[1].textContent, 'GPT-6 Luna, high effort.');

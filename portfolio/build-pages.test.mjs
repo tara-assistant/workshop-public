@@ -32,6 +32,8 @@ test('Pages bundle contains only the portfolio, Tara route and catalogued projec
     assert.equal(await readFile(resolve(outputRoot, 'favicon.svg'), 'utf8'), await readFile(resolve(projectDir, 'favicon.svg'), 'utf8'));
     assert.equal(await readFile(resolve(outputRoot, 'tara/index.html'), 'utf8'), await readFile(resolve(projectDir, 'tara.html'), 'utf8'));
     await assert.rejects(readdir(resolve(outputRoot, 'assets')), { code: 'ENOENT' });
+    await readFile(resolve(outputRoot, 'orbital-debris-audit/Q4_Orbital_Debris_Satellite_Telemetry_Analysis.pdf'));
+    await assert.rejects(readFile(resolve(outputRoot, 'orbital-debris-audit/generate_orbital_audit.py')), { code: 'ENOENT' });
   } finally {
     await rm(tempRoot, { recursive: true, force: true });
   }

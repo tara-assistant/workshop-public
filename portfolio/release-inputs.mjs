@@ -9,7 +9,7 @@ const safePath = value => typeof value === 'string' && value.split('/').every(pa
   /^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(part) && !part.endsWith('.') &&
   !/^(?:con|prn|aux|nul|com[0-9]|lpt[0-9])(?:\.|$)/i.test(part) &&
   !/^(?:node_modules|staging|credentials?|secrets?)(?:\.|$)/i.test(part));
-const extensions = new Set(['.html', '.css', '.js', '.mjs', '.json', '.csv', '.svg', '.txt', '.webmanifest', '.png', '.jpg', '.jpeg', '.gif', '.webp', '.ico', '.woff', '.woff2']);
+const extensions = new Set(['.html', '.css', '.js', '.mjs', '.json', '.csv', '.svg', '.txt', '.webmanifest', '.png', '.jpg', '.jpeg', '.gif', '.webp', '.ico', '.woff', '.woff2', '.pdf']);
 const sourceCategories = new Set(['tools', 'demos', 'games']);
 export const fixedPublicFiles = ['index.html', 'favicon.svg', 'tara/index.html'];
 const requiredProjectKeys = ['slug', 'title', 'description', 'privacy', 'status', 'sourceRoot', 'files'];

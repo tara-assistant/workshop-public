@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f1e7">
+<title>Little Elsewhere — a tiny floating world</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="stylesheet" href="./fonts/fonts.css">
+<style>
+  :root{color-scheme:light;--paper:#f4f1e7;--ink:#182b38;--muted:#6b7a7b;--line:#d9ded3;--orange:#f16c4e;--teal:#257d7e;--sky:#bce9e5;--card:#fbfaf5;--serif:Georgia,'Times New Roman',serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
+  *{box-sizing:border-box}
+  html,body{margin:0;width:100%;height:100%;overflow:hidden}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px}
+  .page{height:100%;min-height:620px;display:flex;flex-direction:column;padding:0 28px}
+  .masthead{height:76px;flex:0 0 76px;max-width:1600px;width:100%;margin:0 auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand-mark{width:34px;height:34px;position:relative;display:grid;place-items:center;flex:0 0 34px}
+  .brand-mark::before{content:'';position:absolute;width:25px;height:25px;border:2px solid var(--ink);border-radius:50%;background:#ffd27f}
+  .brand-mark::after{content:'';position:absolute;width:17px;height:8px;border-radius:100% 100% 55% 55%;background:var(--teal);bottom:2px;left:9px;box-shadow:0 -3px 0 -1px #fff1c9}
+  .brand-name{font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:-.035em;white-space:nowrap}
+  .brand-kicker{margin-left:11px;padding-left:13px;border-left:1px solid var(--line);font-size:10px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .edition{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:9px;white-space:nowrap}
+  .edition-dot{width:7px;height:7px;border-radius:50%;background:#74b888;box-shadow:0 0 0 3px #74b88825}
+  .workspace{max-width:1600px;width:100%;margin:0 auto;flex:1;min-height:0;padding:17px 0 20px;display:grid;grid-template-columns:minmax(0,1fr) 276px;gap:18px}
+  .scene-column{min-width:0;min-height:0;display:grid;grid-template-rows:42px minmax(0,1fr)}
+  .scene-heading{display:flex;align-items:flex-start;justify-content:space-between;padding:0 3px;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .scene-heading strong{color:var(--ink);font-size:11px;letter-spacing:.11em}
+  .scene-hint{display:flex;align-items:center;gap:8px}
+  .hint-icon{height:19px;width:19px;border:1px solid #9aaba4;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--teal);letter-spacing:0}
+  .viewport{position:relative;min-height:0;overflow:hidden;border-radius:4px 30px 4px 30px;background:#bce9e5;box-shadow:0 1px 0 #ffffffaa inset,0 18px 45px #35504a12}
+  #world{width:100%;height:100%;display:block;touch-action:manipulation;outline:none;cursor:crosshair}
+  #world:focus-visible{box-shadow:inset 0 0 0 3px var(--orange)}
+  .inspector{border-left:1px solid var(--line);padding:8px 0 6px 21px;display:flex;flex-direction:column;min-height:0}
+  .eyebrow{font-size:10px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--teal)}
+  h1{font:500 clamp(31px,3vw,47px)/.98 var(--serif);letter-spacing:-.055em;margin:13px 0 11px;max-width:250px}
+  .intro{font-size:13px;line-height:1.55;color:#596c6c;max-width:230px;margin:0 0 29px}
+  .robot-tag{display:flex;align-items:center;gap:10px;padding:0 0 16px;border-bottom:1px solid var(--line)}
+  .robot-badge{height:34px;width:34px;border-radius:11px;background:#e0efdf;display:grid;place-items:center;position:relative}
+  .robot-badge::before{content:'';width:19px;height:14px;border-radius:8px 8px 6px 6px;background:#c5d7d4;border:1.5px solid var(--ink);box-shadow:inset 0 -4px #8db8b4}
+  .robot-badge::after{content:'••';position:absolute;color:var(--ink);font-size:8px;letter-spacing:2px;top:12px;left:12px}
+  .robot-name{font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.1}
+  .robot-state{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);margin-top:4px;font-weight:750}
+  .control-block{padding:20px 0 17px;border-bottom:1px solid var(--line)}
+  .control-label{display:block;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:11px}
+  .button{width:100%;min-height:43px;border:1.5px solid var(--ink);border-radius:3px 13px 3px 13px;background:var(--ink);color:#fffdf4;font:700 12px var(--sans);letter-spacing:.01em;display:flex;align-items:center;justify-content:space-between;padding:0 13px;cursor:pointer;transition:transform .16s ease,background .16s ease,color .16s ease}
+  .button span:last-child{font-size:16px;font-weight:500}
+  .button:hover{transform:translateY(-2px);background:#284657}
+  .button:active{transform:translateY(0)}
+  .button.secondary{margin-top:9px;background:transparent;color:var(--ink);border-color:#aebbb1}
+  .button.secondary:hover{background:#e9eee5}
+  .button:focus-visible{outline:3px solid #f18a62;outline-offset:3px}
+  .instructions{padding:18px 0 16px;border-bottom:1px solid var(--line)}
+  .instructions p{font-size:12px;line-height:1.5;color:#596c6c;margin:0 0 10px}
+  .keyline{display:flex;align-items:center;gap:7px;font-size:10px;color:var(--muted);margin-top:7px}
+  kbd{min-width:24px;height:21px;padding:0 6px;display:inline-grid;place-items:center;border:1px solid #c5cec4;border-bottom-width:2px;border-radius:4px;background:#fbfaf5;color:var(--ink);font:700 10px var(--sans)}
+  .spec-note{margin-top:auto;padding-top:18px;font-size:10px;color:var(--muted);line-height:1.6}
+  .spec-note b{color:var(--ink);font-weight:750}
+  .spec-line{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+  .swatches{display:flex;gap:4px}
+  .swatches i{display:block;width:12px;height:12px;border:1px solid #182b3820;border-radius:50%}
+  .footer-note{display:flex;justify-content:space-between;max-width:1600px;width:100%;margin:0 auto;padding:0 3px 10px;font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:#81908a;flex:0 0 auto}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  @media(max-width:850px){
+    .page{padding:0 18px}
+    .workspace{grid-template-columns:minmax(0,1fr) 245px;gap:12px}
+    .inspector{padding-left:16px}
+    .brand-kicker{display:none}
+  }
+  @media(max-width:640px){
+    html,body{height:auto;min-height:100%;overflow:auto}
+    .page{min-height:100dvh;height:auto;padding:0 15px}
+    .masthead{height:62px;flex-basis:62px}
+    .brand-mark{transform:scale(.9);transform-origin:left center;margin-right:-3px}
+    .brand-name{font-size:18px}
+    .edition{font-size:8px;letter-spacing:.06em;gap:6px}
+    .edition-place{display:none}
+    .scene-subtitle,.hint-label{display:none}
+    .workspace{padding:12px 0 14px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(340px,53svh) auto;gap:12px;flex:none}
+    .scene-column{grid-template-rows:32px minmax(0,1fr)}
+    .scene-heading{font-size:9px;letter-spacing:.1em}
+    .scene-heading strong{font-size:10px}
+    .hint-icon{width:17px;height:17px}
+    .viewport{border-radius:4px 23px 4px 23px}
+    .inspector{border-left:0;border-top:1px solid var(--line);padding:16px 2px 2px;display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,.8fr);column-gap:18px;align-content:start}
+    .inspector > .eyebrow,.inspector h1,.inspector .intro{grid-column:1}
+    .inspector h1{font-size:35px;margin:8px 0}
+    .intro{font-size:12px;margin-bottom:14px}
+    .robot-tag{grid-column:1;grid-row:4;padding:10px 0;border-top:1px solid var(--line);border-bottom:0}
+    .control-block{grid-column:2;grid-row:1 / span 3;padding:3px 0 12px;border-bottom:1px solid var(--line)}
+    .instructions{grid-column:2;grid-row:4;padding:11px 0 6px;border:0}
+    .instructions p{font-size:11px;margin-bottom:7px}
+    .keyline{font-size:9px;gap:5px}
+    kbd{min-width:21px;height:19px}
+    .spec-note{grid-column:1 / -1;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+    .footer-note{padding-bottom:10px;font-size:8px}
+  }
+  @media(max-width:380px){
+    .page{padding:0 11px}
+    .workspace{grid-template-rows:minmax(320px,51svh) auto}
+    .inspector{grid-template-columns:minmax(0,1fr) minmax(134px,.85fr);column-gap:12px}
+    .inspector h1{font-size:31px}
+    .button{font-size:11px;padding:0 10px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div class="brand" aria-label="Little Elsewhere">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">little elsewhere</span>
+      <span class="brand-kicker">a pocket-sized world</span>
+    </div>
+    <div class="edition"><span class="edition-dot" aria-hidden="true"></span>edition 07&nbsp; · &nbsp;<span class="edition-place">somewhere in the clouds</span></div>
+  </header>
+  <main class="workspace">
+    <section class="scene-column" aria-label="Interactive floating island">
+      <div class="scene-heading"><span><strong>Cloudberry Isle</strong><span class="scene-subtitle">&nbsp; / &nbsp;the long way home</span></span><span class="scene-hint"><span class="hint-icon" aria-hidden="true">↗</span><span class="hint-label">click a spot to wander</span></span></div>
+      <div class="viewport">
+        <canvas id="world" tabindex="0" aria-label="Interactive 3D floating island. Click the meadow to send the little robot to a new spot."></canvas>
+      </div>
+    </section>
+    <aside class="inspector" aria-label="Island guide and controls">
+      <div class="eyebrow">A field note from above</div>
+      <h1>A small world,<br>with room to roam.</h1>
+      <p class="intro">Luma takes the scenic route. Pick a patch of meadow and watch those little legs go.</p>
+      <div class="robot-tag">
+        <span class="robot-badge" aria-hidden="true"></span>
+        <div><div class="robot-name">Luma</div><div class="robot-state" id="robot-state" aria-live="polite">Taking it easy</div></div>
+      </div>
+      <div class="control-block">
+        <span class="control-label">Your little world</span>
+        <button class="button" id="home-button" type="button"><span>Back to the start</span><span aria-hidden="true">↗</span></button>
+        <button class="button secondary" id="ambience-button" type="button" aria-pressed="false"><span>Pause the ambience</span><span aria-hidden="true">Ⅱ</span></button>
+        <button class="button secondary" id="cloud-button" type="button" aria-pressed="true"><span>Hide the clouds</span><span aria-hidden="true">☁</span></button>
+      </div>
+      <div class="instructions">
+        <span class="control-label">A couple of small hints</span>
+        <p>Click anywhere on the island. Luma will find a way.</p>
+        <div class="keyline"><kbd>Enter</kbd><span>send Luma somewhere</span></div>
+        <div class="keyline"><kbd>Home</kbd><span>return to the start</span></div>
+      </div>
+      <div class="spec-note">
+        <div class="spec-line"><b>Hand-drawn in code</b><span class="swatches" aria-hidden="true"><i style="background:#ffcb6a"></i><i style="background:#4bb6ac"></i><i style="background:#f27961"></i><i style="background:#8274c7"></i></span></div>
+        Toon light · ink outlines · procedural everything
+      </div>
+    </aside>
+  </main>
+  <footer class="footer-note"><span>Take the long way home.</span><span>Everywhere, made of triangles.</span></footer>
+</div>
+<script type="module">
+import * as THREE from './vendor/three/build/three.module.js';
+
+const canvas = document.querySelector('#world');
+const viewport = document.querySelector('.viewport');
+const statusEl = document.querySelector('#robot-state');
+const homeButton = document.querySelector('#home-button');
+const ambienceButton = document.querySelector('#ambience-button');
+const cloudButton = document.querySelector('#cloud-button');
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, 1, .1, 160);
+camera.position.set(8.9, 7.9, 12.2);
+const cameraTarget = new THREE.Vector3(0, 0, 0);
+camera.lookAt(cameraTarget);
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false, powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+renderer.setClearColor(0xb6e6e2, 1);
+
+const clock = new THREE.Clock();
+const allToonMaterials = [];
+const inkMaterials = [];
+const standardMaterials = new Map();
+const lightDirectionWorld = new THREE.Vector3(-.48,.82,.48).normalize();
+const lightDirectionView = lightDirectionWorld.clone();
+const viewNormalMatrix = new THREE.Matrix3();
+const physicalSize = new THREE.Vector2(1,1);
+const outlineTarget = new THREE.WebGLRenderTarget(1,1,{format:THREE.RGBAFormat,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:true,stencilBuffer:false});
+outlineTarget.texture.colorSpace=THREE.LinearSRGBColorSpace;
+outlineTarget.depthTexture=new THREE.DepthTexture(1,1,THREE.UnsignedIntType);
+outlineTarget.depthTexture.format=THREE.DepthFormat;
+const outlinePassVertex=`varying vec2 vUv; void main(){vUv=uv;gl_Position=vec4(position.xy,0.0,1.0);}`;
+const outlinePassFragment=`uniform sampler2D uColor; uniform sampler2D uDepth; uniform vec2 uResolution; uniform float uNear; uniform float uFar; uniform float uWidth; uniform vec3 uInk; varying vec2 vUv; float viewDepth(float d){float z=d*2.0-1.0;return (2.0*uNear*uFar)/(uFar+uNear-z*(uFar-uNear));} void main(){vec4 base=texture2D(uColor,vUv);float center=viewDepth(texture2D(uDepth,vUv).r);vec2 px=uWidth/uResolution;float edge=0.0;float a=viewDepth(texture2D(uDepth,vUv+vec2(px.x,0.0)).r);float b=viewDepth(texture2D(uDepth,vUv-vec2(px.x,0.0)).r);float c=viewDepth(texture2D(uDepth,vUv+vec2(0.0,px.y)).r);float d=viewDepth(texture2D(uDepth,vUv-vec2(0.0,px.y)).r);edge=max(edge,abs(center-a)/max(min(center,a),1.0));edge=max(edge,abs(center-b)/max(min(center,b),1.0));edge=max(edge,abs(center-c)/max(min(center,c),1.0));edge=max(edge,abs(center-d)/max(min(center,d),1.0));float ink=smoothstep(.018,.075,edge);vec3 color=mix(base.rgb,uInk,ink*.96);gl_FragColor=vec4(color,1.0);\n#include <colorspace_fragment>\n}`;
+const outlinePassMaterial=new THREE.ShaderMaterial({uniforms:{uColor:{value:outlineTarget.texture},uDepth:{value:outlineTarget.depthTexture},uResolution:{value:physicalSize},uNear:{value:camera.near},uFar:{value:camera.far},uWidth:{value:1.35*Math.min(window.devicePixelRatio||1,2)},uInk:{value:new THREE.Color('#101f31')}},vertexShader:outlinePassVertex,fragmentShader:outlinePassFragment,depthTest:false,depthWrite:false,toneMapped:false});
+const postScene=new THREE.Scene();const postCamera=new THREE.OrthographicCamera(-1,1,1,-1,0,1);postCamera.position.z=.5;
+const postQuad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),outlinePassMaterial);postQuad.frustumCulled=false;postScene.add(postQuad);
+const toonVertex = `
+  varying vec3 vNormal;
+  varying vec3 vViewPosition;
+  void main(){
+    vec4 mvPosition = modelViewMatrix * vec4(position,1.0);
+    vNormal = normalize(normalMatrix * normal);
+    vViewPosition = -mvPosition.xyz;
+    gl_Position = projectionMatrix * mvPosition;
+  }
+`;
+const toonFragment = `
+  uniform vec3 uColor;
+  uniform vec3 uLightDirection;
+  uniform float uOpacity;
+  varying vec3 vNormal;
+  varying vec3 vViewPosition;
+  void main(){
+    vec3 N = normalize(vNormal);
+    vec3 L = normalize(uLightDirection);
+    vec3 V = normalize(vViewPosition);
+    float ndl = max(dot(N,L),0.0);
+    float band = ndl > .72 ? 1.0 : (ndl > .30 ? .72 : .45);
+    vec3 color = uColor * band;
+    vec3 H = normalize(L+V);
+    float sparkle = smoothstep(.46,.76,pow(max(dot(N,H),0.0),56.0));
+    color = mix(color, vec3(1.0,.97,.84), sparkle * .92);
+    gl_FragColor = vec4(color,uOpacity);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+  }
+`;
+const inkVertex = `
+  uniform vec2 uResolution;
+  uniform float uWidth;
+  void main(){
+    vec4 mvPosition = modelViewMatrix * vec4(position,1.0);
+    vec3 viewNormal = normalize(normalMatrix * normal);
+    vec4 clip = projectionMatrix * mvPosition;
+    vec4 clipNormal = projectionMatrix * vec4(viewNormal,0.0);
+    vec2 direction = normalize(clipNormal.xy + vec2(0.000001));
+    clip.xy += direction * (uWidth * 2.0 / uResolution) * clip.w;
+    gl_Position = clip;
+  }
+`;
+const inkFragment = `
+  uniform float uOpacity;
+  void main(){ gl_FragColor = vec4(.025,.045,.075,uOpacity); }
+`;
+const sharedInk = makeInkMaterial(1.25, 1.0);
+sharedInk.visible=false;
+const robotInk = makeInkMaterial(1.15, 1.0);
+robotInk.visible=false;
+const cloudInk = new THREE.MeshBasicMaterial({visible:false});
+function makeInkMaterial(width=1.65, opacity=1){
+  const material = new THREE.ShaderMaterial({
+    uniforms:{uResolution:{value:physicalSize},uWidth:{value:width * Math.min(window.devicePixelRatio || 1,2)},uOpacity:{value:opacity}},
+    vertexShader:inkVertex,fragmentShader:inkFragment,side:THREE.BackSide,
+    depthTest:true,depthWrite:false,transparent:opacity<1,toneMapped:false
+  });
+  material.userData.baseWidth=width;
+  inkMaterials.push(material);
+  return material;
+}
+function toon(hex, options={}){
+  const color = new THREE.Color(hex);
+  if(!options.unique){
+    const key = color.getHexString();
+    if(standardMaterials.has(key)) return standardMaterials.get(key);
+  }
+  const material = new THREE.ShaderMaterial({
+    uniforms:{uColor:{value:color},uLightDirection:{value:lightDirectionView},uOpacity:{value:options.opacity ?? 1}},
+    vertexShader:toonVertex,fragmentShader:toonFragment,
+    transparent:(options.opacity ?? 1)<1,depthWrite:(options.opacity ?? 1)>=1,
+    side:options.side ?? THREE.FrontSide,toneMapped:true
+  });
+  allToonMaterials.push(material);
+  if(!options.unique) standardMaterials.set(color.getHexString(),material);
+  return material;
+}
+function inkMesh(parent, geometry, material, options={}){
+  let inheritedInk=sharedInk;
+  for(let node=parent;node;node=node.parent){if(node.userData?.outlineMaterial){inheritedInk=node.userData.outlineMaterial;break;}}
+  const shell = new THREE.Mesh(geometry, options.ink || inheritedInk);
+  shell.renderOrder=1;
+  shell.frustumCulled=true;
+  const surface = new THREE.Mesh(geometry,material);
+  surface.renderOrder=2;
+  surface.castShadow=false;
+  surface.receiveShadow=false;
+  parent.add(shell,surface);
+  return surface;
+}
+function makeGroup(parent, position){
+  const group=new THREE.Group();
+  if(position) group.position.set(position.x,position.y,position.z);
+  parent.add(group);
+  return group;
+}
+function sphere(parent, position, scale, color, geometry=sphereGeometry, options={}){
+  const mesh=inkMesh(parent,geometry,options.material || toon(color),options);
+  mesh.position.set(position[0],position[1],position[2]);
+  mesh.scale.set(scale[0],scale[1],scale[2]);
+  if(options.rotation) mesh.rotation.set(...options.rotation);
+  return mesh;
+}
+const sphereGeometry = new THREE.SphereGeometry(1,20,14);
+const smoothSphereGeometry = new THREE.SphereGeometry(1,28,20);
+const lowSphereGeometry = new THREE.IcosahedronGeometry(1,1);
+const smallSphereGeometry = new THREE.IcosahedronGeometry(1,0);
+const sunDirection = lightDirectionWorld.clone();
+
+// A soft illustrated sky, shaded in the same custom shader style but without ink.
+const skyVertex=`varying vec3 vDirection; void main(){ vDirection=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`;
+const skyFragment=`uniform vec3 uTop; uniform vec3 uBottom; uniform vec3 uGlow; varying vec3 vDirection; void main(){ float h=smoothstep(-.45,.88,vDirection.y); vec3 c=mix(uBottom,uTop,h); float g=pow(max(dot(normalize(vDirection),normalize(vec3(-.46,.66,-.59))),0.0),18.0); c=mix(c,uGlow,g*.58); gl_FragColor=vec4(c,1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}`;
+const skyMaterial=new THREE.ShaderMaterial({uniforms:{uTop:{value:new THREE.Color('#a4dfe2')},uBottom:{value:new THREE.Color('#d5eadc')},uGlow:{value:new THREE.Color('#fff1bd')}},vertexShader:skyVertex,fragmentShader:skyFragment,side:THREE.BackSide,depthWrite:false,depthTest:false,toneMapped:true});
+const sky=new THREE.Mesh(new THREE.SphereGeometry(90,32,20),skyMaterial);sky.renderOrder=-100;scene.add(sky);
+
+const island = new THREE.Group();
+scene.add(island);
+const groundTop=1.135;
+// Broad grassy crown and four clearly stepped, low-poly strata.
+const cap=inkMesh(island,new THREE.CylinderGeometry(4.35,4.06,.42,12,1,false),toon('#76bd78'),{ink:cloudInk});
+cap.position.y=.925;
+const grassTop=new THREE.Mesh(new THREE.CircleGeometry(4.35,12),toon('#78c779'));
+grassTop.rotation.x=-Math.PI/2;grassTop.position.y=groundTop;grassTop.renderOrder=2;island.add(grassTop);
+const cliffLayers=[
+  {top:4.15,bottom:3.58,height:.82,y:.30,color:'#a75d53'},
+  {top:3.78,bottom:2.92,height:.98,y:-.60,color:'#c47b5b'},
+  {top:3.03,bottom:2.18,height:1.04,y:-1.61,color:'#8d5861'},
+  {top:2.28,bottom:.92,height:1.20,y:-2.73,color:'#715a8d'}
+];
+for(const layer of cliffLayers){
+  const geo=new THREE.CylinderGeometry(layer.top,layer.bottom,layer.height,11,1,false);
+  const mesh=inkMesh(island,geo,toon(layer.color),{ink:cloudInk});mesh.position.y=layer.y;mesh.rotation.y=.12;
+}
+const islandTip=inkMesh(island,new THREE.ConeGeometry(.94,1.12,9,1),toon('#5d668b'),{ink:cloudInk});
+islandTip.position.y=-3.75;islandTip.rotation.y=.17;
+// Broken rock chips along the floating underside.
+for(let i=0;i<9;i++){
+  const a=i/9*Math.PI*2+.12,r=2.45+(i%3)*.38;
+  const geo=i%2?lowSphereGeometry:smallSphereGeometry;
+  const chip=sphere(island,[Math.cos(a)*r,-2.1-(i%4)*.34,Math.sin(a)*r],[.36+(i%3)*.08,.24+(i%2)*.12,.3],i%3===0?'#f2b75f':(i%3===1?'#57bfc0':'#e77c68'),geo);
+  chip.rotation.set(.3*i,.6*i,.25*i);
+}
+
+// Winding stepping stones, tiny flowers, and little geological details.
+const pathPoints=[[.78,3.62],[.35,3.23],[.04,2.83],[-.30,2.39],[-.43,1.92],[-.28,1.47],[.06,1.05],[.43,.73],[.72,.32]];
+for(let i=0;i<pathPoints.length;i++){
+  const [x,z]=pathPoints[i];
+  const stone=inkMesh(island,new THREE.SphereGeometry(1,12,8),toon(i%3===0?'#f3cf8b':'#f8dfa9'));
+  stone.position.set(x,1.175+(i%2)*.012,z);stone.scale.set(.30+(i%3)*.035,.055,.20+(i%2)*.025);stone.rotation.y=-.28+i*.11;
+}
+for(let i=0;i<15;i++){
+  const a=i*2.399, r=2.1+(i%4)*.48, x=Math.cos(a)*r,z=Math.sin(a)*r;
+  const stem=inkMesh(island,new THREE.CylinderGeometry(.018,.028,.24,5,1),toon('#529a67'));
+  stem.position.set(x,1.27,z);stem.rotation.z=.16*Math.sin(i*2.1);
+  sphere(island,[x+.025,1.40,z],[.105,.105,.105],i%4===0?'#f17b67':(i%4===1?'#ffd36d':(i%4===2?'#f4f0d7':'#ad8add')),smallSphereGeometry);
+  if(i%3===0) sphere(island,[x-.08,1.35,z+.02],[.06,.065,.06],'#fff0cf',smallSphereGeometry);
+}
+for(let i=0;i<10;i++){
+  const a=i*2.18+.3,r=2.25+(i%3)*.54;
+  const rock=sphere(island,[Math.cos(a)*r,1.23,Math.sin(a)*r],[.22+(i%3)*.04,.14,.19],i%2?'#aabda2':'#e8a36e',lowSphereGeometry);
+  rock.rotation.set(.3*i,.8*i,.2*i);
+}
+
+// Trees are grouped at their roots so their whole silhouettes sway gently together.
+const trees=[];
+function addTree(x,z,kind,index){
+  const pivot=makeGroup(island,{x, y:groundTop, z});
+  const trunk=inkMesh(pivot,new THREE.CylinderGeometry(.09,.15,.72,7,1),toon('#9a604a'));
+  trunk.position.y=.35;
+  if(kind==='pine'){
+    const palette=['#257e71','#359d78','#4eb184'];
+    for(let tier=0;tier<3;tier++){
+      const cone=inkMesh(pivot,new THREE.ConeGeometry(.62-tier*.105,.92,8,1),toon(palette[(tier+index)%palette.length]));
+      cone.position.set(0,.85+tier*.40,0);cone.rotation.y=.16*tier;
+    }
+  }else{
+    const palette=['#4c9a6c','#73b76f','#f0b95c'];
+    sphere(pivot,[0,1.03,0],[.70,.62,.65],palette[index%palette.length],lowSphereGeometry);
+    sphere(pivot,[-.38,.96,.05],[.43,.46,.46],palette[(index+1)%palette.length],lowSphereGeometry);
+    sphere(pivot,[.37,1.0,-.06],[.45,.49,.45],palette[(index+2)%palette.length],lowSphereGeometry);
+  }
+  const fruitColor=index%2?'#f4775e':'#ffd06e';
+  for(const [fx,fy,fz] of [[-.3,1.22,.32],[.28,1.06,.34],[.02,1.45,-.34]]){
+    sphere(pivot,[fx,fy,fz],[.075,.085,.075],fruitColor,smallSphereGeometry);
+  }
+  trees.push({pivot,phase:index*1.7,amount:.016+(index%3)*.004});
+}
+[
+  [-3.2,-.45,'pine'],[-2.75,-2.15,'round'],[-.65,-3.15,'pine'],
+  [2.78,-2.12,'round'],[3.15,.25,'pine'],[-2.75,2.0,'round'],[.05,2.95,'pine']
+].forEach((v,i)=>addTree(v[0],v[1],v[2],i));
+
+// A narrow curling cascade, with scrolling cel bands and bright foam rings.
+const waterfallHeight=4.22, waterfallWidth=1.75;
+const waterfallGeometry=new THREE.PlaneGeometry(waterfallWidth,waterfallHeight,16,30);
+const wp=waterfallGeometry.attributes.position;
+for(let i=0;i<wp.count;i++){
+  const x=wp.getX(i),y=wp.getY(i),v=(y+waterfallHeight*.5)/waterfallHeight;
+  wp.setX(i,x+.105*Math.sin((1-v)*4.2)+.045*Math.sin(v*10+x*3));
+  wp.setZ(i,.07*Math.sin(v*8+x*4));
+}
+waterfallGeometry.computeVertexNormals();
+const waterfallVertex=`uniform float uTime; varying vec2 vUv; varying vec3 vNormal; varying vec3 vViewPosition; void main(){vUv=uv;vec4 mv=modelViewMatrix*vec4(position,1.0);vNormal=normalize(normalMatrix*normal);vViewPosition=-mv.xyz;gl_Position=projectionMatrix*mv;}`;
+const waterfallFragment=`uniform float uTime; uniform vec3 uDeep; uniform vec3 uBright; uniform vec3 uLightDirection; varying vec2 vUv; varying vec3 vNormal; varying vec3 vViewPosition; void main(){float curl=sin(vUv.x*17.0+sin(vUv.y*9.0-uTime*1.8)*1.7+uTime*2.2);float streak=sin(vUv.y*42.0-uTime*4.5+sin(vUv.x*22.0)*1.1);float band=step(.0,curl*.72+streak*.28);float light=max(dot(normalize(vNormal),normalize(uLightDirection)),0.0);float toon=light>.55?1.0:(light>.18?.76:.54);vec3 color=mix(uDeep,uBright,.30+.48*band);color*=toon;float glint=smoothstep(.68,.96,streak)*smoothstep(.08,.82,vUv.x);color=mix(color,vec3(.78,1.0,.91),glint*.7);float edge=smoothstep(0.0,.14,vUv.x)*smoothstep(0.0,.11,1.0-vUv.x);color=mix(uDeep,color,edge);gl_FragColor=vec4(color,1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}`;
+const waterfallMaterial=new THREE.ShaderMaterial({uniforms:{uTime:{value:0},uDeep:{value:new THREE.Color('#248eaa')},uBright:{value:new THREE.Color('#70e4d0')},uLightDirection:{value:lightDirectionView}},vertexShader:waterfallVertex,fragmentShader:waterfallFragment,side:THREE.DoubleSide,toneMapped:true});
+allToonMaterials.push(waterfallMaterial);
+const waterfall=inkMesh(scene,waterfallGeometry,waterfallMaterial);
+waterfall.position.set(1.54,-1.01,4.33);
+// Dark blue ribbon edges keep the waterfall silhouette sharp against the rocks.
+for(const side of [-1,1]){
+  const points=[];
+  for(let i=0;i<=12;i++){
+    const t=i/12,y=1.1-t*4.22;
+    const x=1.54+side*(.82+.105*Math.sin(t*4.2));
+    points.push(new THREE.Vector3(x,y,4.39));
+  }
+  const edge=inkMesh(scene,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),24,.035,6,false),toon('#176f88'));
+}
+const foamRings=[];
+for(let i=0;i<5;i++){
+  const ring=inkMesh(scene,new THREE.TorusGeometry(.34,.044,6,22),toon(i%2?'#f8f2d7':'#c7fff0'));
+  ring.position.set(1.54,0,4.46);ring.scale.set(1.78,.70,1);ring.rotation.z=(i%2)*.18;
+  foamRings.push({mesh:ring,phase:i*.69});
+}
+const splash=inkMesh(scene,new THREE.TorusGeometry(.52,.06,7,24),toon('#7be6d3'));
+splash.position.set(1.55,-3.15,4.15);splash.scale.set(1.5,.5,1);splash.rotation.x=0;
+for(let i=0;i<6;i++){
+  const drop=sphere(scene,[1.55+Math.sin(i*1.9)*.46,-2.92+Math.cos(i*2.2)*.15,4.34],[.07,.10,.06],i%2?'#b8fff0':'#5ed4c8',smallSphereGeometry);
+  drop.rotation.z=.3*Math.sin(i);
+}
+
+// Drifting, cloud-puff silhouettes. The geometry itself is the asset.
+const clouds=[];
+function addCloud(x,y,z,scale,phase){
+  const cloud=makeGroup(scene,{x,y,z});
+  const puffs=[[-.64,0,0,.65],[0,.18,.02,.83],[.68,.02,0,.62],[-.22,-.12,.02,.72],[.48,-.15,.02,.52]];
+  puffs.forEach(([px,py,pz,s],i)=>{
+    const c=inkMesh(cloud,new THREE.IcosahedronGeometry(1,1),toon(i%2?'#fff8e8':'#fffdf3'),{ink:cloudInk});
+    c.position.set(px*s,py*s,pz);c.scale.set(s*.72,s*.52,s*.38);
+  });
+  cloud.scale.setScalar(scale);
+  clouds.push({group:cloud,baseX:x,baseY:y,phase,drift:.24+(phase%3)*.08});
+}
+addCloud(-5.2,4.3,-2.8,.92,.2);
+addCloud(5.0,4.9,-4.6,.82,1.7);
+addCloud(-2.5,5.35,-5.2,.56,3.1);
+addCloud(5.9,2.9,-1.7,.62,4.2);
+
+// Faceted floating crystals under the island, visible against the warm sky.
+for(let i=0;i<5;i++){
+  const x=-2.1+i*1.05,z=-.5+(i%3)*.85,y=-3.0-(i%2)*.3;
+  const crystal=inkMesh(scene,new THREE.OctahedronGeometry(.42+(i%2)*.13,0),toon(i%2?'#53c4c1':'#a58bd4'));
+  crystal.position.set(x,y,z);crystal.scale.set(.65,1.25,.65);crystal.rotation.set(.15*i,.45*i,.22*i);
+}
+
+// Luma: layered shell, dark glass face, bright eyes, little boots and articulated arms.
+const robot=makeGroup(scene,{x:-1.15,y:groundTop,z:.45});
+robot.userData={outlineMaterial:robotInk,targetX:-1.15,targetZ:.45,vx:0,vz:0,vy:0,onGround:true,ground:groundTop,landing:0,hop:0,blink:0,blinkTimer:2.2,blinkNext:3.7};
+const robotShell=toon('#d9f0e4');
+const robotShellBlue=toon('#a7d9d1');
+const robotRootShell=inkMesh(robot,new THREE.SphereGeometry(.38,20,14),toon('#63b3ac'));
+robotRootShell.position.set(0,.46,0);robotRootShell.scale.set(.45,.48,.39);
+const torso=inkMesh(robot,new THREE.SphereGeometry(1,22,16),robotShell);
+torso.position.set(0,.48,0);torso.scale.set(.34,.39,.29);
+const chest=inkMesh(robot,new THREE.SphereGeometry(1,16,12),toon('#8ed0c4'));
+chest.position.set(0,.47,.245);chest.scale.set(.14,.16,.055);
+sphere(robot,[-.05,.49,.302],[.034,.034,.024],'#fff0bd',smallSphereGeometry);
+sphere(robot,[.06,.49,.302],[.034,.034,.024],'#f47c62',smallSphereGeometry);
+const headPivot=makeGroup(robot,{x:0,y:.91,z:0});
+const head=inkMesh(headPivot,new THREE.SphereGeometry(1,24,18),robotShell);
+head.scale.set(.50,.46,.42);
+const earLeft=inkMesh(headPivot,new THREE.SphereGeometry(1,14,10),robotShellBlue);earLeft.position.set(-.48,.01,0);earLeft.scale.set(.16,.20,.17);
+const earRight=inkMesh(headPivot,new THREE.SphereGeometry(1,14,10),robotShellBlue);earRight.position.set(.48,.01,0);earRight.scale.set(.16,.20,.17);
+const antennaStem=inkMesh(headPivot,new THREE.CylinderGeometry(.035,.045,.25,7,1),toon('#e9a75e'));antennaStem.position.set(0,.48,0);
+sphere(headPivot,[0,.62,0],[.11,.11,.11],'#f27b61',smallSphereGeometry);
+const visor=inkMesh(headPivot,new THREE.SphereGeometry(1,22,14),toon('#284654'));
+visor.position.set(0,-.015,.345);visor.scale.set(.405,.285,.105);
+const eyes=[];
+for(const side of [-1,1]){
+  const eye=makeGroup(headPivot,{x:side*.17,y:-.01,z:.425});
+  const white=inkMesh(eye,new THREE.SphereGeometry(1,18,14),toon('#fff8df'));
+  white.scale.set(.128,.146,.072);
+  const gaze=makeGroup(eye,{x:0,y:0,z:.061});
+  const iris=inkMesh(gaze,new THREE.SphereGeometry(1,16,12),toon('#4bbdb1'));
+  iris.scale.set(.080,.094,.046);
+  const pupil=inkMesh(gaze,new THREE.SphereGeometry(1,14,10),toon('#163d4d'));
+  pupil.position.set(0,-.004,.033);pupil.scale.set(.047,.062,.033);
+  const glint=sphere(gaze,[-.020,.034,.062],[.022,.025,.014],'#fffef4',smallSphereGeometry);
+  eyes.push({white,gaze});
+}
+const armPivots=[];
+for(const side of [-1,1]){
+  const pivot=makeGroup(robot,{x:side*.38,y:.63,z:0});
+  const upper=inkMesh(pivot,new THREE.SphereGeometry(1,16,12),robotShellBlue);upper.position.set(side*.08,-.12,0);upper.scale.set(.14,.23,.14);
+  const cuff=inkMesh(pivot,new THREE.CylinderGeometry(.105,.13,.14,9,1),toon('#f0b864'));cuff.position.set(side*.13,-.31,0);cuff.rotation.z=side*.18;
+  const hand=inkMesh(pivot,new THREE.SphereGeometry(1,14,10),toon('#e7f5df'));hand.position.set(side*.14,-.42,.02);hand.scale.set(.13,.12,.14);
+  armPivots.push({pivot,side});
+}
+const legPivots=[];
+for(const side of [-1,1]){
+  const leg=makeGroup(robot,{x:side*.17,y:.20,z:0});
+  const shin=inkMesh(leg,new THREE.SphereGeometry(1,14,10),robotShellBlue);shin.position.set(0,-.08,0);shin.scale.set(.11,.16,.12);
+  const boot=inkMesh(leg,new THREE.SphereGeometry(1,16,12),toon('#f1bd68'));boot.position.set(0,-.17,.07);boot.scale.set(.16,.09,.21);
+  legPivots.push({pivot:leg,side});
+}
+const backpack=inkMesh(robot,new THREE.SphereGeometry(1,16,12),toon('#f0b864'));
+backpack.position.set(0,.46,-.26);backpack.scale.set(.23,.26,.16);
+sphere(backpack.parent,[0,.50,-.415],[.09,.10,.04],'#f47c62',smallSphereGeometry);
+
+// A transparent, non-rendering pick surface maps clicks anywhere on the meadow.
+const pickSurface=new THREE.Mesh(new THREE.CircleGeometry(4.32,64),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false,colorWrite:false,side:THREE.DoubleSide}));
+pickSurface.rotation.x=-Math.PI/2;pickSurface.position.y=groundTop+.012;pickSurface.renderOrder=-5;scene.add(pickSurface);
+const raycaster=new THREE.Raycaster();
+const pointer=new THREE.Vector2(-.4,.1);
+let pointerInside=false;
+const startPosition=new THREE.Vector2(-1.15,.45);
+let ambiencePaused=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(ambiencePaused){ambienceButton.setAttribute('aria-pressed','true');ambienceButton.innerHTML='<span>Resume the ambience</span><span aria-hidden="true">▶</span>';statusEl.textContent='A little quiet now';}
+let cloudsVisible=true;
+let elapsed=0;
+let stateTimer=0;
+let nextWanderAt=4.5;
+let hopCount=0;
+const dustEffects=[];
+const dustGeometry=new THREE.SphereGeometry(1,12,9);
+function setState(text){statusEl.textContent=text;stateTimer=1.25;}
+function spawnDust(x,z){
+  const group=makeGroup(scene,{x,y:groundTop+.06,z});
+  const uniqueInk=makeInkMaterial(1.45,1);
+  const uniqueMat=toon('#f6c77d',{unique:true,opacity:1});
+  for(let i=0;i<5;i++){
+    const a=i/5*Math.PI*2;
+    const puff=inkMesh(group,dustGeometry,uniqueMat,{ink:uniqueInk});
+    puff.position.set(Math.cos(a)*(.14+(i%2)*.06),.02+(i%3)*.035,Math.sin(a)*.11);
+    puff.scale.set(.16+(i%3)*.04,.15+(i%2)*.05,.13);
+  }
+  dustEffects.push({group,ink:uniqueInk,mat:uniqueMat,age:0,duration:.68});
+}
+function sendRobotTo(x,z,fromKeyboard=false,automatic=false){
+  const d=robot.userData;
+  const maxRadius=4.0,dist=Math.hypot(x,z);
+  if(dist>maxRadius){x*=maxRadius/dist;z*=maxRadius/dist;}
+  const dx=x-robot.position.x,dz=z-robot.position.z;
+  if(Math.hypot(dx,dz)<.24 && robot.position.y<=groundTop+.1){
+    x+=.42;z-=.22;
+    const length=Math.hypot(x,z);if(length>maxRadius){x*=maxRadius/length;z*=maxRadius/length;}
+  }
+  d.targetX=x;d.targetZ=z;d.vx+=dx*.48;d.vz+=dz*.48;d.vy=Math.max(d.vy,5.3);d.onGround=false;d.landing=0;d.hop=1;
+  hopCount++;
+  spawnDust(robot.position.x,robot.position.z);
+  setState(fromKeyboard?'Off on an adventure':'On my way');
+  nextWanderAt=elapsed+(automatic?7+Math.random()*4:9);
+}
+function randomDestination(automatic=false){
+  const a=Math.random()*Math.PI*2,r=.55+Math.sqrt(Math.random())*3.45;
+  sendRobotTo(Math.cos(a)*r,Math.sin(a)*r,true,automatic);
+}
+function resetRobot(){
+  const d=robot.userData;
+  nextWanderAt=elapsed+9;
+  d.targetX=startPosition.x;d.targetZ=startPosition.y;d.vx=0;d.vz=0;d.vy=5.3;d.onGround=false;d.landing=0;d.hop=1;
+  spawnDust(robot.position.x,robot.position.z);setState('Homeward bound');
+}
+function toggleAmbience(){
+  ambiencePaused=!ambiencePaused;
+  ambienceButton.setAttribute('aria-pressed',String(ambiencePaused));
+  ambienceButton.innerHTML=ambiencePaused?'<span>Resume the ambience</span><span aria-hidden="true">▶</span>':'<span>Pause the ambience</span><span aria-hidden="true">Ⅱ</span>';
+  setState(ambiencePaused?'A little quiet now':'Taking it easy');
+}
+function toggleClouds(){
+  cloudsVisible=!cloudsVisible;clouds.forEach(c=>c.group.visible=cloudsVisible);
+  cloudButton.setAttribute('aria-pressed',String(cloudsVisible));
+  cloudButton.innerHTML=cloudsVisible?'<span>Hide the clouds</span><span aria-hidden="true">☁</span>':'<span>Bring back the clouds</span><span aria-hidden="true">☁</span>';
+}
+homeButton.addEventListener('click',resetRobot);
+ambienceButton.addEventListener('click',toggleAmbience);
+cloudButton.addEventListener('click',toggleClouds);
+
+const pointerDown={x:0,y:0,moved:false};
+canvas.addEventListener('pointermove',event=>{
+  const rect=canvas.getBoundingClientRect();
+  pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
+  pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
+  pointerInside=event.clientX>=rect.left&&event.clientX<=rect.right&&event.clientY>=rect.top&&event.clientY<=rect.bottom;
+});
+canvas.addEventListener('pointerleave',()=>{pointerInside=false;});
+canvas.addEventListener('pointerdown',event=>{pointerDown.x=event.clientX;pointerDown.y=event.clientY;pointerDown.moved=false;canvas.focus({preventScroll:true});});
+canvas.addEventListener('pointerup',event=>{
+  if(Math.hypot(event.clientX-pointerDown.x,event.clientY-pointerDown.y)>7)return;
+  const rect=canvas.getBoundingClientRect();
+  pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
+  pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
+  raycaster.setFromCamera(pointer,camera);
+  const hits=raycaster.intersectObject(pickSurface,false);
+  if(hits.length){const p=hits[0].point;sendRobotTo(p.x,p.z);}
+});
+canvas.addEventListener('keydown',event=>{
+  if(event.key==='Enter'){event.preventDefault();randomDestination();}
+  if(event.key==='Home'){event.preventDefault();resetRobot();}
+  if(event.code==='Space'){event.preventDefault();toggleAmbience();}
+});
+
+function resize(){
+  const width=Math.max(1,viewport.clientWidth),height=Math.max(1,viewport.clientHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.setSize(width,height,false);
+  camera.aspect=width/height;
+  if(camera.aspect<.82)camera.fov=44;else if(camera.aspect<1.05)camera.fov=43;else camera.fov=42;
+  camera.updateProjectionMatrix();
+  renderer.getDrawingBufferSize(physicalSize);
+  outlineTarget.setSize(physicalSize.x,physicalSize.y);
+  outlineTarget.depthTexture.image.width=physicalSize.x;outlineTarget.depthTexture.image.height=physicalSize.y;
+  outlinePassMaterial.uniforms.uResolution.value.copy(physicalSize);
+  outlinePassMaterial.uniforms.uWidth.value=1.35*Math.min(window.devicePixelRatio||1,2);
+  for(const mat of inkMaterials){mat.uniforms.uResolution.value.copy(physicalSize);mat.uniforms.uWidth.value=mat.userData.baseWidth*Math.min(window.devicePixelRatio||1,2);}
+}
+new ResizeObserver(resize).observe(viewport);
+window.addEventListener('resize',resize,{passive:true});
+resize();
+
+const tempVec=new THREE.Vector3();
+function animate(){
+  const dt=Math.min(clock.getDelta(),.045);elapsed+=dt;
+  if(!ambiencePaused&&robot.userData.onGround&&elapsed>=nextWanderAt)randomDestination(true);
+  sky.position.copy(camera.position);
+  camera.updateMatrixWorld();
+  lightDirectionView.copy(lightDirectionWorld).applyMatrix3(viewNormalMatrix.getNormalMatrix(camera.matrixWorldInverse)).normalize();
+  for(const mat of allToonMaterials){if(mat.uniforms.uLightDirection)mat.uniforms.uLightDirection.value=lightDirectionView;}
+  if(!ambiencePaused){
+    for(const tree of trees){tree.pivot.rotation.z=Math.sin(elapsed*1.8+tree.phase)*tree.amount;tree.pivot.rotation.x=Math.cos(elapsed*1.3+tree.phase)*tree.amount*.45;}
+    for(const cloud of clouds){cloud.group.position.x=cloud.baseX+Math.sin(elapsed*.16+cloud.phase)*cloud.drift;cloud.group.position.y=cloud.baseY+Math.sin(elapsed*.55+cloud.phase)*.12;}
+    waterfallMaterial.uniforms.uTime.value=elapsed;
+    foamRings.forEach(({mesh,phase})=>{
+      const progress=(elapsed*.78+phase)%3.65;
+      mesh.position.y=.70-progress;
+      mesh.scale.x=1.40+.18*Math.sin(elapsed*3+phase);
+      mesh.rotation.z=.16*Math.sin(elapsed*1.8+phase);
+    });
+    splash.scale.x=1.60+.11*Math.sin(elapsed*2.3);
+  }
+  const d=robot.userData;
+  const errX=d.targetX-robot.position.x,errZ=d.targetZ-robot.position.z;
+  d.vx+=(errX*13.5-d.vx*5.7)*dt;
+  d.vz+=(errZ*13.5-d.vz*5.7)*dt;
+  robot.position.x+=d.vx*dt;robot.position.z+=d.vz*dt;
+  if(!d.onGround){d.vy-=14.2*dt;robot.position.y+=d.vy*dt;}
+  if(robot.position.y<=groundTop){
+    if(!d.onGround&&d.vy<-.4){
+      robot.position.y=groundTop;
+      if(Math.abs(d.vy)>1.35){d.vy=-d.vy*.23;d.landing=.22;spawnDust(robot.position.x,robot.position.z);}
+      else{d.vy=0;d.onGround=true;d.hop=0;setState('Taking it easy');}
+    }else if(d.onGround){robot.position.y=groundTop;d.vy=0;}
+  }
+  const planarSpeed=Math.hypot(d.vx,d.vz);
+  const moving=Math.hypot(errX,errZ)>.12||planarSpeed>.35;
+  if(planarSpeed>.06){const yaw=Math.atan2(d.vx,d.vz);let diff=yaw-robot.rotation.y;diff=Math.atan2(Math.sin(diff),Math.cos(diff));robot.rotation.y+=diff*Math.min(1,dt*7);}
+  const faceCameraYaw=Math.atan2(camera.position.x-robot.position.x,camera.position.z-robot.position.z)-robot.rotation.y;
+  let headYawDelta=faceCameraYaw-headPivot.rotation.y;headYawDelta=Math.atan2(Math.sin(headYawDelta),Math.cos(headYawDelta));
+  headPivot.rotation.y+=headYawDelta*Math.min(1,dt*6);
+  const gait=Math.sin(elapsed*13)*Math.min(.85,planarSpeed*.12);
+  if(!ambiencePaused){
+    headPivot.rotation.z=Math.sin(elapsed*1.4)*.025;
+    torso.rotation.z=Math.sin(elapsed*2.2)*.018;
+  }
+  armPivots.forEach(({pivot,side},i)=>{pivot.rotation.x=(moving?gait*side*.58:0)+(d.hop>0?-.22:0);pivot.rotation.z=side*(.08+Math.sin(elapsed*1.6+i)*.025);});
+  legPivots.forEach(({pivot,side})=>{pivot.rotation.x=moving?-gait*side*.65:0;});
+  const blinkTarget=d.blink>0?Math.max(.08,1-d.blink*7):1;
+  if(!ambiencePaused){
+    d.blinkTimer+=dt;
+    if(d.blinkTimer>d.blinkNext){d.blink=.13;d.blinkTimer=0;d.blinkNext=2.5+Math.random()*2.4;}
+  }
+  d.blink=Math.max(0,d.blink-dt);
+  const blinkScale=d.blink>0?Math.max(.08,1-Math.sin((.13-d.blink)/.13*Math.PI)*.92):1;
+  eyes.forEach(({white,gaze})=>{
+    white.scale.y=.146*blinkScale;
+    const gx=pointerInside?pointer.x*.062:0,gy=pointerInside?pointer.y*.043:0;
+    gaze.position.x+=(gx-gaze.position.x)*Math.min(1,dt*8);
+    gaze.position.y+=(gy-gaze.position.y)*Math.min(1,dt*8);
+  });
+  const stretch=d.onGround?0:Math.max(-.08,Math.min(.17,d.vy*.025));
+  d.landing=Math.max(0,d.landing-dt);
+  const squash=d.landing>0?-.24*(d.landing/.22):0;
+  const idleBob=d.onGround&&!ambiencePaused?Math.sin(elapsed*3.0)*.012:0;
+  if(d.onGround)robot.position.y=groundTop+idleBob;
+  robot.scale.set(1-squash*.43-stretch*.34,1+squash+stretch,1-squash*.36-stretch*.26);
+  if(stateTimer>0){stateTimer-=dt;if(stateTimer<=0&&d.onGround)statusEl.textContent='Taking it easy';}
+  for(let i=dustEffects.length-1;i>=0;i--){
+    const effect=dustEffects[i];effect.age+=dt;
+    const p=Math.min(1,effect.age/effect.duration),scale=.25+p*1.4;
+    effect.group.scale.set(scale,.65+scale*.12,scale);
+    effect.group.position.y=groundTop+.06+p*.13;
+    effect.ink.uniforms.uOpacity.value=1-p;
+    effect.mat.uniforms.uOpacity.value=1-p;
+    if(p>=1){scene.remove(effect.group);effect.mat.dispose();effect.ink.dispose();dustEffects.splice(i,1);}
+  }
+  renderer.setRenderTarget(outlineTarget);
+  renderer.clear(true,true,true);
+  renderer.render(scene,camera);
+  renderer.setRenderTarget(null);
+  renderer.render(postScene,postCamera);
+}
+renderer.setAnimationLoop(animate);
+
+// Match the visible sky to the viewport even while the page is resized.
+window.addEventListener('pagehide',()=>renderer.setAnimationLoop(null),{once:true});
+</script>
+</body>
+</html>
