@@ -67,6 +67,7 @@ C = {
 FONT = "AuditSans"
 FONT_B = "AuditSans-Bold"
 FONT_I = "AuditSans-Italic"
+FONT_SUPER = "AuditSans-Superscript"
 
 
 def _font_path(candidates: Iterable[str]) -> str | None:
@@ -88,6 +89,14 @@ def register_fonts() -> None:
         if path is None:
             raise RuntimeError(f"Could not locate a TrueType font for {name}; tried {options}")
         pdfmetrics.registerFont(TTFont(name, path))
+    notation_path = _font_path([
+        str(win / "ARIALUNI.ttf"),
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf",
+    ])
+    if notation_path is None:
+        raise RuntimeError("Could not locate a font with superscript minus support")
+    pdfmetrics.registerFont(TTFont(FONT_SUPER, notation_path))
     pdfmetrics.registerFontFamily(FONT, normal=FONT, bold=FONT_B, italic=FONT_I, boldItalic=FONT_B)
 
 
@@ -102,6 +111,7 @@ P_WHITE = ParagraphStyle("white", fontName=FONT, fontSize=9.1, leading=13.0, tex
 def paragraph(c: canvas.Canvas, text: str, x: float, top: float, width: float,
               style: ParagraphStyle = P_BODY, max_height: float | None = None) -> float:
     """Draw a fixed-width paragraph from its top edge; return its rendered height."""
+    text = text.replace("⁻⁵", f'<font name="{FONT_SUPER}">⁻⁵</font>')
     p = Paragraph(text, style)
     _, h = p.wrap(width, 1000)
     if max_height is not None and h > max_height + 0.01:
@@ -113,13 +123,32 @@ def paragraph(c: canvas.Canvas, text: str, x: float, top: float, width: float,
 def txt(c: canvas.Canvas, x: float, y: float, value: str, size: float = 9,
         color: colors.Color | None = None, font: str = FONT, align: str = "left") -> None:
     c.setFillColor(color or C["text"])
-    c.setFont(font, size)
-    if align == "right":
-        c.drawRightString(x, y, value)
-    elif align == "center":
-        c.drawCentredString(x, y, value)
+    if "⁻⁵" in value:
+        runs = []
+        parts = value.split("⁻⁵")
+        for i, part in enumerate(parts):
+            if part:
+                runs.append((part, font))
+            if i < len(parts) - 1:
+                runs.append(("⁻⁵", FONT_SUPER))
+        width = sum(pdfmetrics.stringWidth(text, run_font, size) for text, run_font in runs)
+        box_width = width + 0.1
+        start_x = x - box_width if align == "right" else x - box_width / 2 if align == "center" else x
+        markup = value.replace("⁻⁵", f'<font name="{FONT_SUPER}">⁻⁵</font>')
+        style = ParagraphStyle("inline-notation", fontName=font, fontSize=size, leading=size,
+                               textColor=color or C["text"])
+        p = Paragraph(markup, style)
+        p.wrapOn(c, box_width, size)
+        p.drawOn(c, start_x, y)
+        return
     else:
-        c.drawString(x, y, value)
+        c.setFont(font, size)
+        if align == "right":
+            c.drawRightString(x, y, value)
+        elif align == "center":
+            c.drawCentredString(x, y, value)
+        else:
+            c.drawString(x, y, value)
 
 
 def line(c: canvas.Canvas, x1: float, y1: float, x2: float, y2: float,
@@ -297,7 +326,7 @@ def draw_kpis(c: canvas.Canvas) -> None:
     values = [
         (str(METRICS["count"]), "OBJECTS IN SAMPLE", C["navy"]),
         (f"{METRICS['fresh_pct']}%", "PACKETS ≤ 15 MIN", C["teal"]),
-        (f"{METRICS['median_pc']:.1f} × 10^-5", "MEDIAN Pc ESTIMATE", C["blue"]),
+        (f"{METRICS['median_pc']:.1f} × 10⁻⁵", "MEDIAN Pc ESTIMATE", C["blue"]),
         (str(METRICS["elevated"]), "ELEVATED FLAGS", C["red"]),
     ]
     for i, (value, label, accent) in enumerate(values):
@@ -311,7 +340,8 @@ def draw_kpis(c: canvas.Canvas) -> None:
 
 
 def draw_brief_card(c: canvas.Canvas, x: float, y: float, w: float, h: float,
-                    title: str, items: list[tuple[str, str]], accent: colors.Color) -> None:
+                    title: str, items: list[tuple[str, str]], accent: colors.Color,
+                    last_item_gap: float = 0) -> None:
     panel(c, x, y, w, h)
     txt(c, x + 16, y + h - 24, title, 9.2, C["navy"], FONT_B)
     c.setFillColor(accent)
@@ -319,7 +349,7 @@ def draw_brief_card(c: canvas.Canvas, x: float, y: float, w: float, h: float,
     top = y + h - 53
     block_h = 71
     for idx, (label, body) in enumerate(items):
-        yy = top - idx * block_h
+        yy = top - idx * block_h - (last_item_gap if idx == len(items) - 1 else 0)
         txt(c, x + 16, yy, label.upper(), 6.5, accent, FONT_B)
         bh = paragraph(c, body, x + 16, yy - 9, w - 32, P_SMALL, 49)
         if idx < len(items) - 1:
@@ -341,10 +371,10 @@ def page1(c: canvas.Canvas) -> None:
     ]
     right_items = [
         ("Telemetry", f"{METRICS['fresh']} of {METRICS['count']} records are at most 15 minutes old in the sample ({METRICS['fresh_pct']}%). The oldest sample packet is {METRICS['oldest']} minutes old."),
-        ("Risk signal", f"The synthetic weekly median falls from {PC_TREND[0]:.1f} to {PC_TREND[-1]:.1f} × 10^-5. It is illustrative, not a forecast or conjunction assessment."),
+        ("Risk signal", f"The synthetic weekly median falls from {PC_TREND[0]:.1f} to {PC_TREND[-1]:.1f} × 10⁻⁵. It is illustrative, not a forecast or conjunction assessment."),
         ("Use limitation", "Use this report to review a reporting and QA workflow only. Do not use it for flight dynamics, conjunction response, safety decisions, or investment decisions."),
     ]
-    draw_brief_card(c, x1, y, w, h, "SCOPE & METHOD", left_items, C["teal"])
+    draw_brief_card(c, x1, y, w, h, "SCOPE & METHOD", left_items, C["teal"], last_item_gap=8)
     draw_brief_card(c, x2, y, w, h, "WHAT THE SAMPLE SAYS", right_items, C["blue"])
     page_footer(c, 1, inverse=False)
 
@@ -391,7 +421,7 @@ def draw_chart_panel(c: canvas.Canvas, x: float, y: float, w: float, h: float, k
         c.rotate(90)
         txt(c, 0, 0, "Inclination (°)", 6.2, C["muted"], FONT, "center")
         c.restoreState()
-        legend_y = y + 57
+        legend_y = y + 40
         items = [("LOW", C["teal"]), ("MID", C["blue"]), ("POLAR", C["violet"])]
         start = x + 47
         for label, col in items:
@@ -440,9 +470,9 @@ def draw_chart_panel(c: canvas.Canvas, x: float, y: float, w: float, h: float, k
         c.saveState()
         c.translate(x + 14, py + ph / 2)
         c.rotate(90)
-        txt(c, 0, 0, "Median Pc (×10^-5)", 6.0, C["muted"], FONT, "center")
+        txt(c, 0, 0, "Median Pc (×10⁻⁵)", 6.0, C["muted"], FONT, "center")
         c.restoreState()
-        legend_y = y + 57
+        legend_y = y + 40
         c.setStrokeColor(C["teal"])
         c.setLineWidth(1.4)
         c.line(x + 24, legend_y + 2, x + 43, legend_y + 2)
@@ -501,7 +531,7 @@ def page2(c: canvas.Canvas) -> None:
     decline = (PC_TREND[0] - PC_TREND[-1]) / PC_TREND[0] * 100
     draw_analysis_card(
         c, M + aw + gap, ay, aw, ah, "02", "Conjunction-risk signal", "Synthetic trend",
-        f"The weekly sample median moves from {PC_TREND[0]:.1f} to {PC_TREND[-1]:.1f} × 10^-5 (−{decline:.0f}%). The fitted line summarizes the supplied example series only; it is not a probability forecast or a measured risk reduction.", C["blue"])
+        f"The weekly sample median moves from {PC_TREND[0]:.1f} to {PC_TREND[-1]:.1f} × 10⁻⁵ (−{decline:.0f}%). The fitted line summarizes the supplied example series only; it is not a probability forecast or a measured risk reduction.", C["blue"])
     page_footer(c, 2)
 
 # --------------------------------- page 3 --------------------------------
@@ -520,7 +550,7 @@ def page3(c: canvas.Canvas) -> None:
     txt(c, M, 744, "Telemetry sample ledger", 21, C["navy"], FONT_B)
     txt(c, M, 724, "16 representative records of 36 · sorted by status severity, then identifier · gates are defined below.", 8.0, C["muted"], FONT)
     pill(c, M, 686, "FIXED-SEED SAMPLE", C["blue_bg"], C["blue"], 6.1, 8, 16)
-    txt(c, W - M, 691, "Pc is displayed in units of 10^-5", 7.1, C["muted"], FONT_I, "right")
+    txt(c, W - M, 691, "Pc is displayed in units of 10⁻⁵", 7.1, C["muted"], FONT_I, "right")
 
     x0, top = M, 667
     widths = [83, 56, 58, 78, 64, 82, CONTENT_W - (83 + 56 + 58 + 78 + 64 + 82)]
@@ -529,7 +559,7 @@ def page3(c: canvas.Canvas) -> None:
     x = x0
     c.setFillColor(C["navy"])
     c.roundRect(x0, top - header_h, CONTENT_W, header_h, 5, fill=1, stroke=0)
-    headers = ["OBJECT ID", "ALT (KM)", "INC (°)", "ΔALT (KM/D)", "AGE (MIN)", "Pc × 10^-5", "STATUS"]
+    headers = ["OBJECT ID", "ALT (KM)", "INC (°)", "ΔALT (KM/D)", "AGE (MIN)", "Pc × 10⁻⁵", "STATUS"]
     for i, (head, cw) in enumerate(zip(headers, widths)):
         if i == 0 or i == 6:
             txt(c, x + 9, top - 19.5, head, 6.0, C["white"], FONT_B)
@@ -780,6 +810,9 @@ def build_pdf(output: Path) -> None:
         raise RuntimeError(f"PDF text verification failed; missing: {missing}")
     if "\x00" in full_text:
         raise RuntimeError("Unexpected null character in extracted PDF text")
+    notation_count = full_text.count("10⁻⁵")
+    if notation_count != 6 or "10^-5" in full_text:
+        raise RuntimeError(f"PDF notation verification failed; expected six 10⁻⁵ labels and no ASCII 10^-5, found {notation_count}")
     print(f"Built: {output}")
     print(f"Pages: {len(reader.pages)} (exact)")
     print(f"Objects: {METRICS['count']} | fresh ≤15 min: {METRICS['fresh']}/{METRICS['count']} ({METRICS['fresh_pct']}%) | elevated: {METRICS['elevated']}")
