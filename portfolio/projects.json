@@ -191,6 +191,126 @@
         "vendor/three/three.core.js",
         "vendor/three/three.module.js"
       ]
+    },
+    {
+      "slug": "brutalism-botany",
+      "title": "BRUTALISM & BOTANY",
+      "description": "An imagined exhibition tracing nature's return to concrete architecture.",
+      "privacy": "Runs in the browser with locally bundled fonts and no external assets.",
+      "status": "Live",
+      "sourceRoot": "demos/brutalism-botany",
+      "category": "experiment",
+      "files": [
+        "index.html",
+        "favicon.svg",
+        "fonts/fonts.css",
+        "fonts/DMMono-Medium-latin.woff2",
+        "fonts/DMMono-Regular-latin.woff2",
+        "fonts/SpaceGrotesk-latin-variable.woff2",
+        "fonts/licenses/DM-Mono-OFL.txt",
+        "fonts/licenses/Space-Grotesk-OFL.txt"
+      ]
+    },
+    {
+      "slug": "foundry-engine-lab",
+      "title": "Foundry Engine Lab",
+      "description": "A browser-based 3D studio for configuring mechanical assemblies.",
+      "privacy": "Runs in the browser; Three.js and custom fonts are bundled locally.",
+      "status": "Live",
+      "sourceRoot": "demos/foundry-engine-lab",
+      "category": "experiment",
+      "files": [
+        "index.html",
+        "favicon.svg",
+        "fonts/fonts.css",
+        "fonts/DMMono-Medium-latin.woff2",
+        "fonts/DMMono-Regular-latin.woff2",
+        "fonts/Manrope-latin-variable.woff2",
+        "fonts/licenses/DM-Mono-OFL.txt",
+        "fonts/licenses/Manrope-OFL.txt",
+        "vendor/three/LICENSE.txt",
+        "vendor/three/build/three.core.js",
+        "vendor/three/build/three.module.js",
+        "vendor/three/examples/jsm/controls/OrbitControls.js",
+        "vendor/three/examples/jsm/environments/RoomEnvironment.js",
+        "vendor/three/examples/jsm/exporters/STLExporter.js",
+        "vendor/three/examples/jsm/geometries/RoundedBoxGeometry.js"
+      ]
+    },
+    {
+      "slug": "little-elsewhere",
+      "title": "Little Elsewhere",
+      "description": "A tiny floating island with a fuller waterfall and a wandering robot.",
+      "privacy": "Runs in the browser with locally bundled fonts and Three.js.",
+      "status": "Live",
+      "sourceRoot": "demos/little-elsewhere",
+      "category": "experiment",
+      "files": [
+        "index.html",
+        "favicon.svg",
+        "fonts/fonts.css",
+        "fonts/inter-latin-400-normal.woff2",
+        "fonts/inter-latin-600-normal.woff2",
+        "fonts/licenses/Inter-OFL.txt",
+        "vendor/three/LICENSE.txt",
+        "vendor/three/build/three.core.js",
+        "vendor/three/build/three.module.js"
+      ]
+    },
+    {
+      "slug": "pelagic",
+      "title": "Pelagic",
+      "description": "An interactive abyssal ecosystem with readable data and visible sharks.",
+      "privacy": "Runs in the browser with locally bundled fonts and Three.js.",
+      "status": "Live",
+      "sourceRoot": "demos/pelagic",
+      "category": "experiment",
+      "files": [
+        "index.html",
+        "favicon.svg",
+        "fonts/fonts.css",
+        "fonts/inter-latin-400-normal.woff2",
+        "fonts/inter-latin-600-normal.woff2",
+        "fonts/licenses/Inter-OFL.txt",
+        "vendor/three/LICENSE.txt",
+        "vendor/three/build/three.core.js",
+        "vendor/three/build/three.module.js",
+        "vendor/three/examples/jsm/controls/OrbitControls.js"
+      ]
+    },
+    {
+      "slug": "orbital-debris-audit",
+      "title": "Q4 Orbital Debris & Satellite Telemetry Analysis",
+      "description": "A four-page technical audit report built from a fixed-seed synthetic dataset.",
+      "privacy": "Synthetic illustrative data only; no live telemetry or ephemerides.",
+      "status": "Live",
+      "sourceRoot": "demos/orbital-debris-audit",
+      "category": "experiment",
+      "files": [
+        "index.html",
+        "favicon.svg",
+        "Q4_Orbital_Debris_Satellite_Telemetry_Analysis.pdf"
+      ]
+    },
+    {
+      "slug": "pelican-ride",
+      "title": "The Pelican Ride",
+      "description": "An interactive 3D coastal ride with an animated pelican on a bicycle.",
+      "privacy": "Runs in the browser with locally bundled fonts and Three.js.",
+      "status": "Live",
+      "sourceRoot": "demos/pelican-ride",
+      "category": "experiment",
+      "files": [
+        "index.html",
+        "favicon.svg",
+        "fonts/fonts.css",
+        "fonts/inter-latin-400-normal.woff2",
+        "fonts/inter-latin-600-normal.woff2",
+        "fonts/licenses/Inter-OFL.txt",
+        "vendor/three/LICENSE.txt",
+        "vendor/three/build/three.core.js",
+        "vendor/three/build/three.module.js"
+      ]
     }
   ]
 }
