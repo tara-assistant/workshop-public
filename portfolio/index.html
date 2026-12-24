@@ -102,6 +102,11 @@ h1 span { color: var(--accent) }
 .filters { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(12px,1.8vw,32px) }
 .filters button { border-block: 2px solid transparent; font-size: .95rem; min-height: 44px; min-width: 36px; font-weight: 600 }
 .filters button[aria-pressed=true] { border-bottom-color: var(--accent); color: var(--accent) }
+.models { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px 18px; border-top: 1px solid var(--rule) }
+.models[hidden] { display: none }
+.models span { color: var(--muted); font-size: .8rem }
+.models button { min-height: 44px; border-block: 1px solid transparent; color: var(--muted); font-size: .88rem }
+.models button[aria-pressed=true] { border-bottom-color: var(--accent); color: var(--accent) }
 .rows li { border-top: 1px solid var(--rule) }
 .rows li:last-child { border-bottom: 1px solid var(--rule) }
 .rows a { display: grid; align-items: center; gap: 3%; padding-block: 24px; color: var(--muted) }
@@ -301,10 +306,10 @@ mask-image: radial-gradient(ellipse 62% 66% at 50% 50%, #000 4%, #000c 42%, #000
           <a class="primary" href="#work">Selected work <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
         </div>
         <nav class="profiles" aria-label="Professional profiles">
-          <a href="https://github.com/karakijihad">GitHub</a>
-          <a href="https://www.linkedin.com/in/jihadkaraki/">LinkedIn</a>
-          <a href="https://scholar.google.com/citations?user=NYAi4hIAAAAJ">Google Scholar</a>
-          <a href="https://orcid.org/0000-0003-2037-5427">ORCID</a>
+          <a href="https://github.com/karakijihad" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/jihadkaraki/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://scholar.google.com/citations?user=NYAi4hIAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+          <a href="https://orcid.org/0000-0003-2037-5427" target="_blank" rel="noopener">ORCID</a>
         </nav>
       </div>
     </div>
@@ -337,7 +342,7 @@ mask-image: radial-gradient(ellipse 62% 66% at 50% 50%, #000 4%, #000c 42%, #000
       </div>
       <div>
         <p>That’s why I founded MetaEngineers Hub, my company for independent research and development. It gives me room to follow a question, try a few approaches and build a product when the idea holds up.</p>
-        <a class="inline" href="https://docs.metaengineershub.com/">Read company notes <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="inline" href="https://docs.metaengineershub.com/" target="_blank" rel="noopener">Read company notes <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
       </div>
     </section>
     <section class="wrap split note" id="tara" aria-labelledby="tara-title">
@@ -348,7 +353,7 @@ mask-image: radial-gradient(ellipse 62% 66% at 50% 50%, #000 4%, #000c 42%, #000
       </div>
       <div>
         <p>In 2026, I built my own AI agent, Tara. We work together on research, writing, code and testing. I decide what to pursue and what to share.</p>
-        <a class="inline" href="https://github.com/tara-assistant/workshop-public">Visit Tara’s repository <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="inline" href="https://github.com/tara-assistant/workshop-public" target="_blank" rel="noopener">Visit Tara’s repository <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
       </div>
     </section>
     <section class="wrap split note" id="tesseract" aria-labelledby="tesseract-title">
@@ -358,7 +363,7 @@ mask-image: radial-gradient(ellipse 62% 66% at 50% 50%, #000 4%, #000c 42%, #000
       </div>
       <div>
         <p>To keep working with Tara and other AI agents across longer projects, I built TESSERACT. It’s the system I’m developing and testing now. Tara runs on it, and every project marked “Built with Tara” was made there.</p>
-        <a class="inline" href="https://tesseract.metaengineershub.com/">Visit TESSERACT <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="inline" href="https://tesseract.metaengineershub.com/" target="_blank" rel="noopener">Visit TESSERACT <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
       </div>
     </section>
   </div>
@@ -407,75 +412,76 @@ mask-image: radial-gradient(ellipse 62% 66% at 50% 50%, #000 4%, #000c 42%, #000
           <button type="button" aria-pressed="false" data-filter="all">All</button>
         </div>
       </div>
+      <div class="models" role="group" aria-label="Filter Built with Tara by model" hidden></div>
       <p class="sr" role="status" id="results"></p>
       <ul class="projects rows">
-        <li data-featured="true" data-kind="product"><a href="https://tesseract.metaengineershub.com/">
+        <li data-featured="true" data-kind="product"><a href="https://tesseract.metaengineershub.com/" target="_blank" rel="noopener">
           <h3>TESSERACT</h3><span>A system for working with AI agents across longer projects.</span><span class="destination">Visit website</span>
         </a></li>
-        <li data-featured="true" data-kind="product"><a href="https://metaversedocs.metaengineershub.com/">
+        <li data-featured="true" data-kind="product"><a href="https://metaversedocs.metaengineershub.com/" target="_blank" rel="noopener">
           <h3>MetaEngineers Metaverse</h3><span>A 3D space for technical and educational experiences, including experiments with text commands.</span><span class="destination">Documentation</span>
         </a></li>
-        <li data-featured="true" data-kind="product"><a href="https://docs.prolifter.app/">
+        <li data-featured="true" data-kind="product"><a href="https://docs.prolifter.app/" target="_blank" rel="noopener">
           <h3>ProLifter</h3><span>A platform for managing strength sports competitions.</span><span class="destination">Documentation</span>
         </a></li>
-        <li data-featured="true" data-kind="experiment"><a href="/brutalism-botany/">
-          <h3>BRUTALISM &amp; BOTANY <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>An imagined exhibition of concrete architecture slowly reclaimed by nature.</span><span class="destination">Open exhibition</span>
-        </a></li>
-        <li data-featured="true" data-kind="experiment"><a href="/foundry-engine-lab/">
-          <h3>Foundry Engine Lab <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>A configurable 3D engineering studio for mechanical assemblies.</span><span class="destination">Open lab</span>
-        </a></li>
-        <li data-featured="true" data-kind="experiment"><a href="/pelagic/">
-          <h3>Pelagic <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>An interactive abyssal ecosystem with visible sharks.</span><span class="destination">Open ecosystem</span>
-        </a></li>
-        <li data-featured="true" data-kind="experiment"><a href="/pelican-ride/">
-          <h3>The Pelican Ride <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>An impossible bicycle ride along a golden-hour coastline.</span><span class="destination">Open ride</span>
-        </a></li>
-        <li data-featured="true" data-kind="experiment"><a href="/solar-explore/">
+        <li data-featured="true" data-kind="experiment"><a href="/solar-explore/" target="_blank" rel="noopener">
           <h3>Solar Explorer <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>A 3D exploration of the Solar System and surrounding space.</span><span class="destination">Open demo</span>
         </a></li>
-        <li data-featured="true" data-kind="tool"><a href="/trip-planner/">
+        <li data-featured="true" data-kind="tool"><a href="/trip-planner/" target="_blank" rel="noopener">
           <h3>Trip Planner <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>A browser tool for planning and sharing multi-day itineraries.</span><span class="destination">Open tool</span>
         </a></li>
-        <li data-kind="tool"><a href="https://github.com/karakijihad/trio-cc">
-          <h3>trio-cc</h3><span>A Claude Code plugin that runs parallel reviews with Codex and checks findings against the source.</span><span class="destination">Source code</span>
+        <li data-featured="true" data-kind="experiment"><a href="/brutalism-botany/" target="_blank" rel="noopener">
+          <h3>BRUTALISM &amp; BOTANY <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>An imagined exhibition of concrete architecture slowly reclaimed by nature.</span><span class="destination">Open exhibition</span>
         </a></li>
-        <li data-kind="tool"><a href="https://github.com/karakijihad/my-claude-setup">
-          <h3>my-claude-setup</h3><span>My Claude Code setup, including policies, skills and hooks for development.</span><span class="destination">Source code</span>
+        <li data-featured="true" data-kind="experiment"><a href="/foundry-engine-lab/" target="_blank" rel="noopener">
+          <h3>Foundry Engine Lab <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>A configurable 3D engineering studio for mechanical assemblies.</span><span class="destination">Open lab</span>
         </a></li>
-        <li data-kind="tool"><a href="https://github.com/karakijihad/tesseract-benchmark">
-          <h3>tesseract-benchmark</h3><span>A framework for comparing agent systems on the same tasks. The evaluation and methodology are still in development.</span><span class="destination">Source code</span>
+        <li data-featured="true" data-kind="experiment"><a href="/pelagic/" target="_blank" rel="noopener">
+          <h3>Pelagic <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>An interactive abyssal ecosystem with visible sharks.</span><span class="destination">Open ecosystem</span>
         </a></li>
-        <li data-kind="experiment"><a href="/camera-lens/">
-          <h3>Lens Lab <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>An interactive 3D camera lens and illustrative ray tracer.</span><span class="destination">Open demo</span>
+        <li data-featured="true" data-kind="experiment"><a href="/pelican-ride/" target="_blank" rel="noopener">
+          <h3>The Pelican Ride <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>An impossible bicycle ride along a golden-hour coastline.</span><span class="destination">Open ride</span>
         </a></li>
-        <li data-kind="experiment"><a href="/humanoid-simulation/">
-          <h3>Humanoid walk and turn <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>A replay of recorded humanoid walking and turning simulations.</span><span class="destination">Open replay</span>
-        </a></li>
-        <li data-kind="experiment"><a href="/photon-foundry/">
-          <h3>Photon Foundry <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>An illustrative calculator for a speculative photon-sail concept.</span><span class="destination">Open demo</span>
-        </a></li>
-        <li data-kind="experiment"><a href="/mars-roundtrip/">
-          <h3>Earth to Mars <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>An interactive first-order model of a round trip between planets.</span><span class="destination">Open demo</span>
-        </a></li>
-        <li data-kind="experiment"><a href="/signalos-demo/">
-          <h3>SignalOS <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>A revenue diagnostics interface with fictional data.</span><span class="destination">Open demo</span>
-        </a></li>
-        <li data-kind="game"><a href="/neon-breaker/">
-          <h3>Neon Breaker <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>A browser brick-breaker game.</span><span class="destination">Play game</span>
-        </a></li>
-        <li data-kind="game"><a href="/voxel-city/">
-          <h3>Voxel City <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>A procedural floating city that grows through five eras.</span><span class="destination">Play game</span>
-        </a></li>
-        <li data-kind="experiment"><a href="/sig-fft-generator/">
-          <h3>Signal FFT generator <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>Generate a signal and inspect its frequency spectrum in your browser.</span><span class="destination">Open demo</span>
-        </a></li>
-        <li data-kind="experiment"><a href="/little-elsewhere/">
+        <li data-featured="true" data-kind="experiment"><a href="/little-elsewhere/" target="_blank" rel="noopener">
           <h3>Little Elsewhere <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>A tiny floating world with a waterfall and a wandering robot.</span><span class="destination">Open island</span>
         </a></li>
-        <li data-kind="experiment"><a href="/orbital-debris-audit/">
+        <li data-kind="tool"><a href="https://github.com/karakijihad/trio-cc" target="_blank" rel="noopener">
+          <h3>trio-cc</h3><span>A Claude Code plugin that runs parallel reviews with Codex and checks findings against the source.</span><span class="destination">Source code</span>
+        </a></li>
+        <li data-kind="tool"><a href="https://github.com/karakijihad/my-claude-setup" target="_blank" rel="noopener">
+          <h3>my-claude-setup</h3><span>My Claude Code setup, including policies, skills and hooks for development.</span><span class="destination">Source code</span>
+        </a></li>
+        <li data-kind="tool"><a href="https://github.com/karakijihad/tesseract-benchmark" target="_blank" rel="noopener">
+          <h3>tesseract-benchmark</h3><span>A framework for comparing agent systems on the same tasks. The evaluation and methodology are still in development.</span><span class="destination">Source code</span>
+        </a></li>
+        <li data-kind="experiment"><a href="/camera-lens/" target="_blank" rel="noopener">
+          <h3>Lens Lab <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>An interactive 3D camera lens and illustrative ray tracer.</span><span class="destination">Open demo</span>
+        </a></li>
+        <li data-kind="experiment"><a href="/humanoid-simulation/" target="_blank" rel="noopener">
+          <h3>Humanoid walk and turn <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>A replay of recorded humanoid walking and turning simulations.</span><span class="destination">Open replay</span>
+        </a></li>
+        <li data-kind="experiment"><a href="/photon-foundry/" target="_blank" rel="noopener">
+          <h3>Photon Foundry <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>An illustrative calculator for a speculative photon-sail concept.</span><span class="destination">Open demo</span>
+        </a></li>
+        <li data-kind="experiment"><a href="/mars-roundtrip/" target="_blank" rel="noopener">
+          <h3>Earth to Mars <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>An interactive first-order model of a round trip between planets.</span><span class="destination">Open demo</span>
+        </a></li>
+        <li data-kind="experiment"><a href="/signalos-demo/" target="_blank" rel="noopener">
+          <h3>SignalOS <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>A revenue diagnostics interface with fictional data.</span><span class="destination">Open demo</span>
+        </a></li>
+        <li data-kind="game"><a href="/neon-breaker/" target="_blank" rel="noopener">
+          <h3>Neon Breaker <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>A browser brick-breaker game.</span><span class="destination">Play game</span>
+        </a></li>
+        <li data-kind="game"><a href="/voxel-city/" target="_blank" rel="noopener">
+          <h3>Voxel City <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>A procedural floating city that grows through five eras.</span><span class="destination">Play game</span>
+        </a></li>
+        <li data-kind="experiment"><a href="/sig-fft-generator/" target="_blank" rel="noopener">
+          <h3>Signal FFT generator <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>Generate a signal and inspect its frequency spectrum in your browser.</span><span class="destination">Open demo</span>
+        </a></li>
+        <li data-kind="experiment"><a href="/orbital-debris-audit/" target="_blank" rel="noopener">
           <h3>Orbital Debris Audit <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>A four-page illustrative report built from a synthetic orbital and telemetry sample.</span><span class="destination">Read report</span>
         </a></li>
-        <li data-kind="experiment"><a href="https://github.com/tara-assistant/workshop-public/tree/main/tools/gesture-control-poc">
+        <li data-kind="experiment"><a href="https://github.com/tara-assistant/workshop-public/tree/main/tools/gesture-control-poc" target="_blank" rel="noopener">
           <h3>Gesture Control POC <span class="ai-tag" data-model="GPT-6 Luna" data-effort="high effort">Built with Tara</span></h3><span>An experimental Windows webcam prototype mapping a few hand gestures to mouse actions.</span><span class="destination">Source code</span>
         </a></li>
       </ul>
@@ -485,37 +491,37 @@ mask-image: radial-gradient(ellipse 62% 66% at 50% 50%, #000 4%, #000c 42%, #000
       <div class="heading">
         <h2 id="research-title">Papers <em>&amp; thesis</em></h2>
         <div class="records">
-          <a class="inline" href="https://scholar.google.com/citations?user=NYAi4hIAAAAJ">Google Scholar <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
-          <a class="inline" href="https://orcid.org/0000-0003-2037-5427">ORCID <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="inline" href="https://scholar.google.com/citations?user=NYAi4hIAAAAJ" target="_blank" rel="noopener">Google Scholar <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          <a class="inline" href="https://orcid.org/0000-0003-2037-5427" target="_blank" rel="noopener">ORCID <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
         </div>
       </div>
       <ol class="papers rows">
-        <li><a href="https://doi.org/10.5194/egusphere-2026-145">
+        <li><a href="https://doi.org/10.5194/egusphere-2026-145" target="_blank" rel="noopener">
           <div class="pub"><time>2026</time> EGUsphere preprint</div>
           <div><h3>Tropical forest responses to climate extremes: an analysis using an individual-based demographic vegetation model</h3>
           <p>Mazen Nakad, Mahmoud Mbarak, Jihad Karaki and co-authors.</p></div>
         </a></li>
-        <li><a href="https://doi.org/10.14733/cadaps.2024.522-535">
+        <li><a href="https://doi.org/10.14733/cadaps.2024.522-535" target="_blank" rel="noopener">
           <div class="pub"><time>2024</time> Journal article</div>
           <div><h3>Enhancing Inclusive Education for Young Students with Special Needs through Mixed Reality: Exploring the Potential of CNC Milling Machine Application</h3>
           <p>Aruanno, Carruba, Mondellini, Paz, Ferrise, Karaki and Covarrubias. Computer-Aided Design and Applications, 21(3), 522–535. Online in 2023, 2024 issue.</p></div>
         </a></li>
-        <li id="rail-paper"><a href="https://doi.org/10.3390/app13063773">
+        <li id="rail-paper"><a href="https://doi.org/10.3390/app13063773" target="_blank" rel="noopener">
           <div class="pub"><time>2023</time> Journal article</div>
           <div><h3>A Methodology for Continuous Monitoring of Rail Corrugation on Subway Lines Based on Axlebox Acceleration Measurements</h3>
           <p>Faccini, Karaki, Di Gialleonardo, Somaschini, Bocciolone and Collina. Applied Sciences, 13(6), 3773.</p></div>
         </a></li>
-        <li><a href="https://doi.org/10.1007/978-3-031-07305-2_17">
+        <li><a href="https://doi.org/10.1007/978-3-031-07305-2_17" target="_blank" rel="noopener">
           <div class="pub"><time>2022</time> Proceedings chapter</div>
           <div><h3>Continuous Monitoring of Rail Corrugation Growth Using an In-Service Vehicle</h3>
           <p>Karaki, Faccini, Di Gialleonardo, Somaschini, Bocciolone and Collina. Advances in Dynamics of Vehicles on Roads and Tracks II. IAVSD 2021, published in 2022.</p></div>
         </a></li>
-        <li><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=NYAi4hIAAAAJ&amp;citation_for_view=NYAi4hIAAAAJ:u5HHmVD_uO8C">
+        <li><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=NYAi4hIAAAAJ&amp;citation_for_view=NYAi4hIAAAAJ:u5HHmVD_uO8C" target="_blank" rel="noopener">
           <div class="pub"><time>2019</time> Master’s thesis</div>
           <div><h3>A transfer function to analyze and predict vibration propagation to neighboring buildings from underground metro lines</h3>
           <p>Jihad Karaki. Politecnico di Milano.</p></div>
         </a></li>
-        <li><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=NYAi4hIAAAAJ&amp;citation_for_view=NYAi4hIAAAAJ:d1gkVwhDpl0C">
+        <li><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=NYAi4hIAAAAJ&amp;citation_for_view=NYAi4hIAAAAJ:d1gkVwhDpl0C" target="_blank" rel="noopener">
           <div class="pub"><time>2018</time> Conference paper</div>
           <div><h3>Crowd load prediction on pedestrian bridges using fiber Bragg grating sensors</h3>
           <p>Hassoun, Karaki, Mustapha and Kassir. Life-Cycle Analysis and Assessment in Civil Engineering, IALCCE 2018.</p></div>
@@ -531,11 +537,11 @@ mask-image: radial-gradient(ellipse 62% 66% at 50% 50%, #000 4%, #000c 42%, #000
     <a class="email" href="mailto:jihadkaraki@metaengineershub.com">Contact me <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
     <div class="end">
       <nav aria-label="More from Jihad" class="profiles">
-        <a href="https://blog.metaengineershub.com/">Blog</a>
-        <a href="https://github.com/karakijihad">GitHub</a>
-        <a href="https://www.linkedin.com/in/jihadkaraki/">LinkedIn</a>
-        <a href="https://orcid.org/0000-0003-2037-5427">ORCID</a>
-        <a href="https://scholar.google.com/citations?user=NYAi4hIAAAAJ">Google Scholar</a>
+        <a href="https://blog.metaengineershub.com/" target="_blank" rel="noopener">Blog</a>
+        <a href="https://github.com/karakijihad" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/jihadkaraki/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://orcid.org/0000-0003-2037-5427" target="_blank" rel="noopener">ORCID</a>
+        <a href="https://scholar.google.com/citations?user=NYAi4hIAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
       </nav>
       <a class="inline" href="#top">Back to top <svg class="icon reverse" aria-hidden="true"><use href="#down"/></svg></a>
     </div>
@@ -603,6 +609,7 @@ mask-image: radial-gradient(ellipse 62% 66% at 50% 50%, #000 4%, #000c 42%, #000
   const buttons = filters.querySelectorAll('button');
   const rows = document.querySelectorAll('.projects li');
   const results = document.querySelector('#results');
+  const models = document.querySelector('.models');
   function renderAiCredits() {
     document.querySelectorAll('.ai-tag').forEach(tag => {
       const model = tag.dataset.model?.trim();
@@ -618,14 +625,33 @@ mask-image: radial-gradient(ellipse 62% 66% at 50% 50%, #000 4%, #000c 42%, #000
     });
   }
 
-  function selectFilter(kind) {
+  // One button per model named on a project, so a new model joins by itself.
+  function showModels(kind, chosen) {
+    const named = [...rows].map(row => row.querySelector('.ai-tag')?.dataset.model).filter(Boolean);
+    models.hidden = kind !== 'tara';
+    const label = document.createElement('span');
+    label.textContent = 'Model';
+    models.replaceChildren(label, ...['', ...new Set(named)].map(model => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = `${model || 'All'} ${model ? named.filter(n => n === model).length : named.length}`;
+      button.setAttribute('aria-pressed', String(model === chosen));
+      button.addEventListener('click', () => {
+        selectFilter('tara', model);
+        [...models.querySelectorAll('button')].find(b => b.getAttribute('aria-pressed') === 'true')?.focus();
+      });
+      return button;
+    }));
+  }
+  function selectFilter(kind, model = '') {
     let count = 0;
     rows.forEach(row => {
-      const matches = kind === 'all' || (kind === 'featured' && row.dataset.featured === 'true') || (kind === 'tara' && row.querySelector('.ai-tag')) || kind === row.dataset.kind;
+      const matches = kind === 'all' || (kind === 'featured' && row.dataset.featured === 'true') || (kind === 'tara' && row.querySelector('.ai-tag') && (!model || row.querySelector('.ai-tag').dataset.model === model)) || kind === row.dataset.kind;
       row.hidden = !matches;
       if (matches) count++;
     });
     buttons.forEach(b => b.setAttribute('aria-pressed',String(b.dataset.filter === kind)));
+    showModels(kind, model);
     results.textContent = count + (count === 1 ? ' project shown' : ' projects shown');
     queue();
   }
