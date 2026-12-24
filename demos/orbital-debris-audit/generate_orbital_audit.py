@@ -625,7 +625,7 @@ def page3(c: canvas.Canvas) -> None:
 def risk_color(score: int) -> colors.Color:
     if score >= 15:
         return HexColor("#E6A5A9")
-    if score >= 8:
+    if score >= 5:
         return HexColor("#F4D08A")
     return HexColor("#B8DCCB")
 
