@@ -11,7 +11,7 @@ const catalog = JSON.parse(await readFile(resolve(projectDir, 'projects.json'), 
 
 test('catalog has the exact reviewed source roots and content allowlist', () => {
   const files = [...validatePublicCatalog(catalog, repositoryRoot, projectDir)];
-  assert.equal(files.length, 148);
+  assert.equal(files.length, 162);
   assert.deepEqual(fixedPublicFiles, ['index.html', 'favicon.svg', 'tara/index.html']);
   assert(files.includes('favicon.svg'));
   assert(!files.some(file => file.startsWith('assets/')));
@@ -22,7 +22,7 @@ test('catalog has the exact reviewed source roots and content allowlist', () => 
     'demos/solar-explore', 'demos/sig-fft-generator', 'demos/signalos-demo', 'games/neon-breaker', 'games/voxel-city',
     'demos/camera-lens', 'demos/humanoid-simulation', 'demos/brutalism-botany',
     'demos/foundry-engine-lab', 'demos/little-elsewhere', 'demos/pelagic',
-    'demos/orbital-debris-audit', 'demos/pelican-ride'
+    'demos/orbital-debris-audit', 'demos/pelican-ride', 'demos/suspension-lab'
   ]);
   assert(files.includes('sig-fft-generator/index.html'));
   assert(files.includes('sig-fft-generator/fft-core.mjs'));
@@ -85,7 +85,7 @@ test('portfolio links to the reviewed project routes and has no private CV', asy
   assert.match(html, /id="tara"/);
   assert.match(html, /https:\/\/github\.com\/tara-assistant\/workshop-public/);
   for (const { slug } of catalog.projects) assert(html.includes(`href="/${slug}/"`), `Missing ${slug} link`);
-  const builtWithTara = ['brutalism-botany', 'foundry-engine-lab', 'little-elsewhere', 'pelagic', 'orbital-debris-audit', 'pelican-ride'];
+  const builtWithTara = ['brutalism-botany', 'foundry-engine-lab', 'little-elsewhere', 'pelagic', 'orbital-debris-audit', 'pelican-ride', 'suspension-lab'];
   const rows = [...html.matchAll(/<li\b[\s\S]*?<\/li>/g)].map(([row]) => row);
   for (const slug of builtWithTara) {
     const row = rows.find(item => item.includes(`href="/${slug}/"`));
