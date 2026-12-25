@@ -1,0 +1,8 @@
+{
+  "name": "axle-studio-suspension-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

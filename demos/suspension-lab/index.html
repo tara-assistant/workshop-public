@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1116">
+  <meta name="description" content="An interactive 3D quarter-car suspension lab. Tune spring stiffness, damping, and speed, then watch the wheel cross a road bump.">
+  <title>Suspension Lab · Axle Studio</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-lockup" aria-label="Axle Studio">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-name">AXLE <span>STUDIO</span></span>
+      </div>
+      <div class="title-lockup">
+        <div class="eyebrow">DYNAMICS WORKBENCH <span class="eyebrow-dot"></span> PASSIVE SUSPENSION</div>
+        <h1>Suspension lab</h1>
+      </div>
+      <div class="top-meta"><span class="live-indicator"></span><span>REAL-TIME MODEL</span><span class="meta-divider"></span><span>2 DOF</span></div>
+    </header>
+
+    <main class="workspace">
+      <section class="visual-column" aria-label="Three-dimensional suspension simulation">
+        <div class="scene-frame">
+          <canvas id="sceneCanvas" aria-label="Interactive 3D view of a car suspension and road bump. Drag to orbit, scroll to zoom."></canvas>
+          <div class="scene-vignette" aria-hidden="true"></div>
+          <div class="scene-topline">
+            <div class="scene-tag"><span class="tag-mark"></span><span>QUARTER-CAR CUTAWAY</span></div>
+            <div class="bump-tag"><span class="bump-mark"></span><span>ROAD EVENT</span><strong>80 mm · 1.8 m</strong></div>
+          </div>
+          <div class="scene-readout"><span class="readout-label">SIM TIME</span><strong id="simTime">0.00</strong><span class="readout-unit">s</span></div>
+          <div class="scene-actions">
+            <button class="primary-button" id="playButton" type="button" aria-label="Run the bump simulation"><span class="play-icon" aria-hidden="true"></span><span id="playLabel">Run bump</span><kbd>SPACE</kbd></button>
+            <button class="icon-button" id="resetButton" type="button" aria-label="Reset simulation" title="Reset simulation (R)"><span class="reset-icon" aria-hidden="true"></span></button>
+          </div>
+          <div class="scene-caption"><span class="caption-line"></span><span>DRAG TO ORBIT <b>·</b> SCROLL TO ZOOM</span></div>
+        </div>
+
+      </section>
+
+      <aside class="control-rail" aria-label="Suspension controls and measurements">
+        <section class="tuning-panel" aria-labelledby="tuningTitle">
+          <div class="panel-heading"><div><div class="eyebrow">SETUP</div><h2 id="tuningTitle">Tune the ride</h2></div><span class="panel-index">01 <i>/</i> 03</span></div>
+
+          <div class="control-group">
+            <div class="control-label-row"><label for="springInput">Spring stiffness</label><output id="springValue" for="springInput">25.0</output></div>
+            <div class="range-line"><input id="springInput" type="range" min="10" max="45" step="0.5" value="25" aria-describedby="springUnit"><span class="range-end">SOFT</span><span class="range-end">FIRM</span></div>
+            <div class="control-meta"><span id="springUnit">kN/m</span><span>STATIC SAG <b id="staticSag">117.7 mm</b></span></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row"><label for="damperInput">Damper coefficient</label><output id="damperValue" for="damperInput">1,500</output></div>
+            <div class="range-line"><input id="damperInput" type="range" min="300" max="3500" step="50" value="1500" aria-describedby="damperUnit"><span class="range-end">LIGHT</span><span class="range-end">HEAVY</span></div>
+            <div class="control-meta"><span id="damperUnit">N·s/m</span><span>WHEEL MASS <b>40 kg</b></span></div>
+          </div>
+
+          <div class="control-group speed-group">
+            <div class="control-label-row"><label for="speedInput">Vehicle speed</label><output id="speedValue" for="speedInput">54</output></div>
+            <div class="range-line"><input id="speedInput" type="range" min="18" max="108" step="3" value="54" aria-describedby="speedUnit"><span class="range-end">SLOW</span><span class="range-end">FAST</span></div>
+            <div class="control-meta"><span id="speedUnit">km/h</span><span><b id="speedMeters">15.0 m/s</b> THROUGH THE BUMP</span></div>
+          </div>
+
+          <div class="tune-foot"><span class="tune-foot-mark"></span>Changes apply instantly, even mid-run.</div>
+        </section>
+
+        <section class="readings-panel" aria-labelledby="readingsTitle">
+          <div class="panel-heading compact"><div><div class="eyebrow">MEASUREMENTS</div><h2 id="readingsTitle">At a glance</h2></div><span class="panel-index">02 <i>/</i> 03</span></div>
+          <div class="readings-grid">
+            <div class="reading"><span class="reading-label">BODY MOVEMENT</span><strong id="bodyMovement">0.0</strong><span class="reading-unit">mm</span></div>
+            <div class="reading"><span class="reading-label">WHEEL MOVEMENT</span><strong id="wheelMovement">0.0</strong><span class="reading-unit">mm</span></div>
+            <div class="reading wide-reading"><span class="reading-label">SUSPENSION TRAVEL</span><strong id="suspensionTravel">0.0</strong><span class="reading-unit">mm <i>from setup rest</i></span></div>
+          </div>
+          <div class="model-status"><span class="status-pulse" id="statusPulse"></span><span id="statusText">Resting at static ride height</span></div>
+        </section>
+
+        <details class="assumptions-panel">
+          <summary><span class="assumption-chevron"></span><span>MODEL & ASSUMPTIONS</span><span class="panel-index">03 <i>/</i> 03</span></summary>
+          <div class="assumption-content">
+            <p>Two vertical masses, with coordinates relative to the 25 kN/m reference setup. The spring keeps its free length as stiffness changes, so static sag changes too. The tire is one-sided: it can unload, never pull. The bump is a smooth half-cosine.</p>
+            <div class="assumption-row"><span>SPRUNG / UNSPRUNG</span><b>300 / 40 kg</b></div>
+            <div class="assumption-row"><span>TIRE STIFFNESS</span><b>200 kN/m</b></div>
+            <div class="assumption-row"><span>MODEL OMITS</span><b>Pitch, roll, tire damping</b></div>
+          </div>
+        </details>
+      </aside>
+      <section class="response-section" aria-labelledby="responseTitle">
+        <div class="response-heading">
+          <div><div class="eyebrow">LIVE TRACE <span class="eyebrow-dot"></span> VERTICAL DISPLACEMENT</div><h2 id="responseTitle">How it rides</h2></div>
+          <span class="chart-window">LAST 3.0 s <span>·</span> mm</span>
+        </div>
+        <div class="chart-wrap"><canvas id="responseChart" aria-label="Live graph of body and wheel displacement, in millimetres, relative to the current setup"></canvas></div>
+        <div class="chart-legend"><span><i class="legend-swatch sprung"></i>BODY / SPRUNG MASS</span><span><i class="legend-swatch wheel"></i>WHEEL / UNSPRUNG MASS</span><span class="legend-baseline"><i></i>SETUP EQUILIBRIUM</span></div>
+      </section>
+      <div class="model-note"><span class="note-glyph">i</span><p><strong>Quarter-car model.</strong> One body corner and one wheel. Positive displacement is up; measurements and trace use the current setup's flat-road equilibrium. The spring changes static sag as well as ride response.</p></div>
+    </main>
+    <footer class="footer"><span>AXLE STUDIO <b>·</b> ENGINEERING PLAYGROUND</span><span>SI UNITS <b>·</b> FIXED-STEP INTEGRATION</span></footer>
+  </div>
+  <noscript>This interactive suspension lab requires JavaScript enabled.</noscript>
+</body>
+</html>

@@ -80,10 +80,10 @@ function renderCredits(entries) {
 
 const expected = {
   featured: ['TESSERACT', 'MetaEngineers Metaverse', 'ProLifter', 'Solar Explorer', 'Trip Planner', 'BRUTALISM & BOTANY', 'Foundry Engine Lab', 'Pelagic', 'The Pelican Ride', 'Little Elsewhere'],
-  tara: ['Solar Explorer', 'Trip Planner', 'BRUTALISM & BOTANY', 'Foundry Engine Lab', 'Pelagic', 'The Pelican Ride', 'Little Elsewhere', 'Lens Lab', 'Humanoid walk and turn', 'Photon Foundry', 'Earth to Mars', 'SignalOS', 'Neon Breaker', 'Voxel City', 'Signal FFT generator', 'Orbital Debris Audit', 'Gesture Control POC'],
+  tara: ['Solar Explorer', 'Trip Planner', 'BRUTALISM & BOTANY', 'Foundry Engine Lab', 'Pelagic', 'The Pelican Ride', 'Little Elsewhere', 'Suspension Lab', 'Lens Lab', 'Humanoid walk and turn', 'Photon Foundry', 'Earth to Mars', 'SignalOS', 'Neon Breaker', 'Voxel City', 'Signal FFT generator', 'Orbital Debris Audit', 'Gesture Control POC'],
   product: ['TESSERACT', 'MetaEngineers Metaverse', 'ProLifter'],
   tool: ['Trip Planner', 'trio-cc', 'my-claude-setup', 'tesseract-benchmark'],
-  experiment: ['Solar Explorer', 'BRUTALISM & BOTANY', 'Foundry Engine Lab', 'Pelagic', 'The Pelican Ride', 'Little Elsewhere', 'Lens Lab', 'Humanoid walk and turn', 'Photon Foundry', 'Earth to Mars', 'SignalOS', 'Signal FFT generator', 'Orbital Debris Audit', 'Gesture Control POC'],
+  experiment: ['Solar Explorer', 'BRUTALISM & BOTANY', 'Foundry Engine Lab', 'Pelagic', 'The Pelican Ride', 'Little Elsewhere', 'Suspension Lab', 'Lens Lab', 'Humanoid walk and turn', 'Photon Foundry', 'Earth to Mars', 'SignalOS', 'Signal FFT generator', 'Orbital Debris Audit', 'Gesture Control POC'],
   game: ['Neon Breaker', 'Voxel City']
 };
 
@@ -99,14 +99,14 @@ test('Featured is first and remains the default; categories stay separate', () =
     for (const button of runtime.buttons) assert.equal(button.attributes['aria-pressed'], String(button.dataset.filter === id));
   }
   runtime.choose('all');
-  assert.equal(runtime.visible().length, 23);
+  assert.equal(runtime.visible().length, 24);
   assert(!runtime.visible().includes('MetaEngineers Hub'));
 });
 
 test('the Tara permalink selects its tab and new labelled projects join automatically', () => {
   const runtime = createRuntime('?work=tara');
   assert.deepEqual(runtime.visible(), expected.tara);
-  assert.equal(runtime.results.textContent, '17 projects shown');
+  assert.equal(runtime.results.textContent, '18 projects shown');
   assert.equal(runtime.buttons.find(button => button.dataset.filter === 'tara').attributes['aria-pressed'], 'true');
 
   const future = { title: 'Future project', dataset: { kind: 'experiment' }, tagged: true, hidden: false,
@@ -116,17 +116,17 @@ test('the Tara permalink selects its tab and new labelled projects join automati
   runtime.rows.push(future, untagged);
   runtime.choose('tara');
   assert.deepEqual(runtime.visible(), [...expected.tara, 'Future project']);
-  assert.equal(runtime.results.textContent, '18 projects shown');
+  assert.equal(runtime.results.textContent, '19 projects shown');
 
   const choices = () => runtime.models.querySelectorAll().map(button => button.textContent);
-  assert.deepEqual(choices(), ['All 18', 'GPT-6 Luna 17', 'Another Model 1']);
+  assert.deepEqual(choices(), ['All 19', 'GPT-6 Luna 18', 'Another Model 1']);
   runtime.models.querySelectorAll()[2].click();
   assert.deepEqual(runtime.visible(), ['Future project']);
   assert.deepEqual(runtime.models.querySelectorAll().map(button => button.getAttribute('aria-pressed')), ['false', 'false', 'true']);
   runtime.choose('featured');
   assert.equal(runtime.models.hidden, true);
   runtime.choose('tara');
-  assert.equal(runtime.visible().length, 18, 'coming back shows every model again');
+  assert.equal(runtime.visible().length, 19, 'coming back shows every model again');
 });
 
 test('every link that leaves the page opens in a new tab', async () => {
@@ -137,11 +137,11 @@ test('every link that leaves the page opens in a new tab', async () => {
 
 test('every Tara label shows its model and effort, including future tagged projects', () => {
   const tagged = parsedRows.filter(row => row.tagged);
-  assert.equal(tagged.length, 17);
+  assert.equal(tagged.length, 18);
   assert(tagged.every(row => row.model === 'GPT-6 Luna' && row.effort === 'high effort'));
 
   const rendered = renderCredits(tagged);
-  assert.equal(rendered.length, 17);
+  assert.equal(rendered.length, 18);
   assert.equal(rendered[0].className, 'ai-credit');
   assert.equal(rendered[0].children[1].className, 'ai-meta');
   assert.equal(rendered[0].children[1].textContent, 'GPT-6 Luna, high effort.');

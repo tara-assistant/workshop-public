@@ -311,6 +311,31 @@
         "vendor/three/build/three.core.js",
         "vendor/three/build/three.module.js"
       ]
+    },
+    {
+      "slug": "suspension-lab",
+      "title": "Suspension Lab",
+      "description": "An interactive 3D model of one wheel and its suspension crossing a road bump.",
+      "privacy": "Runs in the browser with locally bundled Three.js.",
+      "status": "Live",
+      "sourceRoot": "demos/suspension-lab",
+      "category": "experiment",
+      "files": [
+        "index.html",
+        "favicon.svg",
+        "styles.css",
+        "src/chart.js",
+        "src/main.js",
+        "src/scene.js",
+        "src/simulation.js",
+        "src/studio.js",
+        "vendor/three/LICENSE.txt",
+        "vendor/three/build/three.core.js",
+        "vendor/three/build/three.module.js",
+        "vendor/three/examples/jsm/controls/OrbitControls.js",
+        "vendor/three/examples/jsm/environments/RoomEnvironment.js",
+        "vendor/three/examples/jsm/geometries/RoundedBoxGeometry.js"
+      ]
     }
   ]
 }
